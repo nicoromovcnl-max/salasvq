@@ -117,4 +117,6 @@ $url_chandrio     = salasvq_option( 'url_chandrio', '#' );
 			</div>
 		<?php endif; ?>
 	</div>
+
+	<img class="site-footer__mascota-runner" src="<?php echo esc_url( SALASVQ_URI . '/assets/img/mascota/rata-correr.png' ); ?>" alt="" aria-hidden="true" loading="lazy">
 </footer>
