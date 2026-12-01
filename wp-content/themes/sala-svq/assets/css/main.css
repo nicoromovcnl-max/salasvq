@@ -217,16 +217,10 @@ body {
 	padding: 0.15em 0.1em;
 }
 
-.mark--yellow::before {
-	content: "";
-	position: absolute;
-	left: -0.3em;
-	right: -0.3em;
-	bottom: 0.05em;
-	top: 0.25em;
-	background: var(--yellow);
-	z-index: -1;
-	transform: rotate(-0.6deg);
+/* Antes era una caja roja girada detrás del texto: recurso repetido en
+   cada sección que delataba la plantilla. Ahora solo es texto en rojo. */
+.mark--yellow {
+	color: var(--yellow);
 }
 
 .btn {
@@ -289,12 +283,10 @@ body {
 
 .demo-notice {
 	font-size: var(--fs-small);
-	text-transform: uppercase;
-	letter-spacing: 0.05em;
-	color: var(--black);
-	background: var(--yellow);
-	display: inline-block;
-	padding: 0.4em 0.8em;
+	letter-spacing: 0.02em;
+	opacity: 0.55;
+	display: block;
+	padding: 0;
 	margin: 0 var(--gutter) 1.5rem;
 }
 
@@ -454,8 +446,10 @@ body {
 }
 
 .site-header__logo-img {
-	max-height: 2.4rem;
-	width: auto;
+	/* El SVG no trae width/height propios: sin tamaño explícito se queda en 0×0. */
+	display: block;
+	width: 2.75rem;
+	height: 2.75rem;
 }
 
 .site-header__nav {
@@ -561,6 +555,11 @@ body {
 
 .hero__kicker {
 	margin-bottom: clamp(1rem, 2vw, 1.75rem);
+	font-size: var(--fs-small);
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--yellow);
 }
 
 .hero__titular {
@@ -1163,8 +1162,9 @@ body {
 }
 
 .site-footer__logo-img {
+	display: block;
+	width: 4rem;
 	height: 4rem;
-	width: auto;
 }
 
 .site-footer__address {
@@ -1397,16 +1397,6 @@ body {
 	position: relative;
 }
 
-.event-card--destacado .event-card__body::before {
-	content: "DESTACADO";
-	position: absolute;
-	top: clamp(1.5rem, 3vw, 3rem);
-	right: clamp(1.5rem, 3vw, 3rem);
-	font-size: var(--fs-small);
-	font-weight: 800;
-	letter-spacing: 0.12em;
-	opacity: 0.4;
-}
 
 .event-card--destacado .event-card__title {
 	font-size: clamp(2rem, 3.8vw, 3.6rem);
@@ -3177,18 +3167,19 @@ body {
 	   que sigue siendo responsive sin romper la alineación de los frames
 	   (con porcentajes + steps(8) cada paso NO cae en el borde exacto del
 	   frame — se ven dos ratas mezcladas; en píxeles reales sí cuadra). */
-	--frame-w: clamp(38px, 3.6vw, 52px);
+	--frame-w: clamp(44px, 4vw, 58px);
 	position: absolute;
 	bottom: 4px;
 	left: 0;
 	width: var(--frame-w);
-	aspect-ratio: 280 / 600;
+	aspect-ratio: 280 / 240;
 	pointer-events: none;
+	transform: translateX(-80px);
 	will-change: transform, background-position;
 	background-repeat: no-repeat;
 	background-size: calc(var(--frame-w) * 8) 100%;
 	animation:
-		mascota-run 16s linear infinite,
+		mascota-run 48s linear infinite 6s,
 		mascota-walk-frames 0.8s steps(8) infinite;
 }
 
@@ -3196,8 +3187,11 @@ body {
    sentido (sin voltearse): sale por la derecha y reaparece por la
    izquierda. vw, no %: en translateX el % es del ancho de la propia rata. */
 @keyframes mascota-run {
-	from { transform: translateX(-60px); }
-	to   { transform: translateX(calc(100vw + 10px)); }
+	/* Cruza en ~16s (primer tercio) y espera fuera de pantalla el resto:
+	   aparece de vez en cuando, no todo el rato. */
+	0%   { transform: translateX(-80px); }
+	33%  { transform: translateX(calc(100vw + 20px)); }
+	100% { transform: translateX(calc(100vw + 20px)); }
 }
 
 @keyframes mascota-walk-frames {
@@ -3304,4 +3298,22 @@ body {
 	letter-spacing: 0.03em;
 	border-bottom: 1.5px solid var(--pink);
 	padding-bottom: 0.1em;
+}
+
+/* Categoría del evento como línea de texto, no como caja de color encima
+   de la foto (recurso de plantilla). */
+.event-card__cat {
+	display: block;
+	font-size: var(--fs-small);
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--yellow);
+	margin-bottom: 0.4rem;
+}
+
+/* Sobre la tarjeta clara el rojo de marca no llega a contraste AA en
+   texto pequeño: tono más oscuro del mismo rojo. */
+.event-card .event-card__cat {
+	color: #c00d0d;
 }
