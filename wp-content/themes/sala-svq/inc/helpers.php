@@ -292,14 +292,22 @@ function salasvq_get_categorias() {
 		);
 	}
 
+	// Si una categoría real aún no tiene imagen propia, usa la foto de su
+	// equivalente demo antes que el SVG de relleno.
+	$demo_por_slug = array_column( salasvq_demo_categorias(), null, 'slug' );
+
 	$items = array();
 	foreach ( $terms as $term ) {
+		$imagen = get_term_meta( $term->term_id, 'imagen_categoria', true );
+		if ( ! $imagen ) {
+			$imagen = isset( $demo_por_slug[ $term->slug ] ) ? $demo_por_slug[ $term->slug ]['imagen'] : ( SALASVQ_URI . '/assets/img/demo/cat-' . $term->slug . '.svg' );
+		}
 		$items[] = array(
 			'slug'        => $term->slug,
 			'label'       => $term->name,
 			'color'       => get_term_meta( $term->term_id, 'color', true ) ?: 'grey',
 			'descripcion' => get_term_meta( $term->term_id, 'descripcion_categoria', true ) ?: $term->description,
-			'imagen'      => get_term_meta( $term->term_id, 'imagen_categoria', true ) ?: ( SALASVQ_URI . '/assets/img/demo/cat-' . $term->slug . '.svg' ),
+			'imagen'      => $imagen,
 			'url'         => get_term_link( $term ),
 		);
 	}

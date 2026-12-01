@@ -21,7 +21,6 @@ if ( empty( $evento ) ) {
 
 $size = isset( $size ) ? $size : 'compacto';
 
-$color_class    = 'tag--' . esc_attr( $evento['categoria']['color'] ?? 'grey' );
 $estado         = $evento['estado'] ?? '';
 $estado_slug    = sanitize_html_class( remove_accents( strtolower( str_replace( ' ', '-', $estado ) ) ) );
 $estado_visible = $estado && 'entradas-disponibles' !== $estado_slug;
@@ -40,7 +39,7 @@ if ( 'compacto' === $size ) :
 			</div>
 
 			<div class="event-row__body">
-				<span class="tag <?php echo esc_attr( $color_class ); ?> event-row__tag"><?php echo esc_html( $evento['categoria']['label'] ); ?></span>
+				<span class="event-card__cat event-row__tag"><?php echo esc_html( $evento['categoria']['label'] ); ?></span>
 				<h3 class="event-row__title"><?php echo esc_html( $evento['titulo'] ); ?></h3>
 				<?php if ( ! empty( $evento['subtitulo'] ) ) : ?>
 					<p class="event-row__subtitle"><?php echo esc_html( $evento['subtitulo'] ); ?></p>
@@ -76,11 +75,10 @@ endif;
 			<?php if ( $estado_visible ) : ?>
 				<span class="event-card__estado event-card__estado--<?php echo esc_attr( $estado_slug ); ?>"><?php echo esc_html( $estado ); ?></span>
 			<?php endif; ?>
-
-			<span class="tag <?php echo esc_attr( $color_class ); ?>"><?php echo esc_html( $evento['categoria']['label'] ); ?></span>
 		</div>
 
 		<div class="event-card__body">
+			<span class="event-card__cat"><?php echo esc_html( $evento['categoria']['label'] ); ?></span>
 			<h3 class="event-card__title"><?php echo esc_html( $evento['titulo'] ); ?></h3>
 			<?php if ( ! empty( $evento['subtitulo'] ) ) : ?>
 				<p class="event-card__subtitle"><?php echo esc_html( $evento['subtitulo'] ); ?></p>

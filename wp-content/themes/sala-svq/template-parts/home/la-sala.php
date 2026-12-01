@@ -26,7 +26,6 @@ $lineas    = array_filter( array_map( 'trim', explode( "\n", $titular ) ) );
 	</figure>
 
 	<div class="la-sala__copy">
-		<div class="section__index">02</div>
 
 		<h2 class="section__titular section__titular--tight">
 			<?php foreach ( $lineas as $linea ) : ?>

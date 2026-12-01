@@ -24,7 +24,6 @@ get_header();
 </section>
 
 <section class="section lasala-detalle">
-	<div class="section__index">01</div>
 	<h2 class="section__titular section__titular--tight"><span>UN ESCENARIO</span><span>PEQUEÑO</span></h2>
 	<p class="lasala-detalle__texto">Sala SVQ nació para ser un sitio de cercanía: aforo reducido, sonido cuidado y una programación que no distingue entre música, humor e improvisación. Aquí el público está a un metro del escenario, y eso cambia cómo se vive un concierto o un monólogo.</p>
 	<p class="lede lasala-detalle__pull">«El público está a un metro del escenario, y eso lo cambia todo.»</p>
@@ -68,7 +67,6 @@ get_header();
 </section>
 
 <section class="section lasala-datos">
-	<div class="section__index">02</div>
 	<h2 class="section__titular section__titular--inline">FICHA TÉCNICA</h2>
 	<div class="lasala-datos__grid">
 		<div class="lasala-datos__item">
@@ -97,7 +95,6 @@ get_header();
 
 <section class="alquiler" data-component="alquiler" id="alquila-la-sala">
 	<div class="alquiler__inner">
-		<div class="section__index">03</div>
 		<h2 class="alquiler__titular">ALQUILA<br>LA SALA</h2>
 
 		<p class="alquiler__pregunta">¿Tienes un proyecto, una presentación,<br>una fiesta o un evento?</p>

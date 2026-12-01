@@ -31,7 +31,6 @@ $filtros = array_merge(
 ?>
 <section class="section eventos" data-component="event-grid" id="agenda">
 	<div class="section__head">
-		<div class="section__index">01</div>
 
 		<h2 class="section__titular">
 			<?php foreach ( $lineas as $linea ) : ?>

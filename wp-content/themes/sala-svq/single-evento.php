@@ -91,7 +91,6 @@ while ( have_posts() ) :
 
 		<section class="section evento-poster__spread">
 			<div class="evento-poster__col-texto">
-				<div class="section__index">01</div>
 				<h2 class="evento-poster__label">Sobre el evento</h2>
 				<div class="evento-poster__texto"><?php the_content(); ?></div>
 
@@ -123,7 +122,6 @@ while ( have_posts() ) :
 		<?php if ( ! empty( $galeria ) ) : ?>
 			<section class="section evento-poster__galeria">
 				<div class="section__head section__head--simple">
-					<div class="section__index">02</div>
 					<h2 class="section__titular section__titular--inline">GALERÍA</h2>
 				</div>
 				<div class="gallery__track">
@@ -136,7 +134,6 @@ while ( have_posts() ) :
 
 		<section class="section evento-poster__relacionados">
 			<div class="section__head section__head--simple">
-				<div class="section__index">03</div>
 				<h2 class="section__titular section__titular--inline">TAMBIÉN TE PUEDE INTERESAR</h2>
 				<a class="section__link" href="<?php echo esc_url( home_url( '/agenda/' ) ); ?>"><span>Ver toda la agenda</span><span class="section__link-arrow">&rarr;</span></a>
 			</div>

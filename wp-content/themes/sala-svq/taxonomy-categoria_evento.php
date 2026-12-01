@@ -36,13 +36,11 @@ $resto       = array_slice( $eventos_cat['items'], 1, 6 );
 	<span class="cat-hero__index"><?php echo esc_html( mb_strtoupper( $term->name ) ); ?></span>
 	<h1 class="cat-hero__titular"><?php echo esc_html( mb_strtoupper( $term->name ) ); ?></h1>
 	<?php if ( 'impro' === $variant ) : ?>
-		<span class="cat-hero__stamp" aria-hidden="true">IMPROVISADO EN DIRECTO</span>
 	<?php endif; ?>
 </section>
 
 <?php if ( $destacado ) : ?>
 <section class="section cat-destacado cat-destacado--<?php echo esc_attr( $variant ); ?>" data-component="cat-destacado">
-	<div class="section__index">01</div>
 	<h2 class="section__titular section__titular--tight"><span>PRÓXIMO</span><span>DESTACADO</span></h2>
 
 	<article class="cat-destacado__card">
@@ -67,7 +65,6 @@ $resto       = array_slice( $eventos_cat['items'], 1, 6 );
 <?php if ( ! empty( $resto ) ) : ?>
 <section class="section cat-agenda" data-component="cat-agenda">
 	<div class="section__head section__head--simple">
-		<div class="section__index">02</div>
 		<h2 class="section__titular section__titular--inline">AGENDA · <?php echo esc_html( mb_strtoupper( $term->name ) ); ?></h2>
 	</div>
 	<div class="event-grid">
@@ -81,7 +78,6 @@ $resto       = array_slice( $eventos_cat['items'], 1, 6 );
 <?php endif; ?>
 
 <section class="section cat-editorial cat-editorial--<?php echo esc_attr( $variant ); ?>">
-	<div class="section__index">03</div>
 	<h2 class="section__titular section__titular--tight"><span>SOBRE</span><span><?php echo esc_html( mb_strtoupper( $term->name ) ); ?></span></h2>
 	<p class="cat-editorial__texto <?php echo 'escena' === $variant ? 'lede' : ''; ?>"><?php echo esc_html( $editorial ); ?></p>
 </section>

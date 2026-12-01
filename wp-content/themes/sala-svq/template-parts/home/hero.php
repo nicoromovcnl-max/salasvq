@@ -19,7 +19,6 @@ $texto    = $section['texto'] ?? 'Un espacio cercano y sin filtros para la músi
 $cta_texto = $section['cta_texto'] ?? 'Ver agenda';
 $cta_url   = ! empty( $section['cta_url'] ) ? $section['cta_url'] : home_url( '/agenda/' );
 $imagen    = ! empty( $section['imagen'] ) ? $section['imagen'] : salasvq_demo_photo( 'singer-portrait-1', 'hero.svg' );
-$sello     = $section['sello_texto'] ?? 'SALA SVQ · SEVILLA · PUMAREJO';
 
 $lineas = array_filter( array_map( 'trim', explode( "\n", $titular ) ) );
 
@@ -39,9 +38,9 @@ foreach ( salasvq_get_eventos( array( 'limit' => 4 ) )['items'] as $ev_rot ) {
 <section class="hero" data-component="hero">
 	<div class="hero__grid">
 		<div class="hero__copy">
-			<p class="hero__kicker"><span class="mark mark--yellow"><?php echo esc_html( $kicker ); ?></span></p>
+			<p class="hero__kicker"><?php echo esc_html( $kicker ); ?></p>
 
-			<div class="hero__titular-wrap" data-flashlight-text>
+			<div class="hero__titular-wrap">
 				<h1 class="hero__titular">
 					<?php foreach ( $lineas as $linea ) : ?>
 						<span class="hero__titular-line"><?php echo esc_html( $linea ); ?></span>
@@ -63,18 +62,6 @@ foreach ( salasvq_get_eventos( array( 'limit' => 4 ) )['items'] as $ev_rot ) {
 				<span class="hero__figure-tab"></span>
 			</figure>
 
-			<span class="hero__badge" data-hero-badge>01 / <?php echo esc_html( sprintf( '%02d', count( $rotacion ) ) ); ?></span>
-
-			<div class="hero__stamp" aria-hidden="true">
-				<svg viewBox="0 0 140 140" width="120" height="120">
-					<circle cx="70" cy="70" r="66" fill="none" stroke="currentColor" stroke-width="1"/>
-					<circle cx="70" cy="70" r="4" fill="currentColor"/>
-					<path id="salasvq-stamp-path" fill="none" d="M70,70 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0" />
-					<text font-size="9.6" letter-spacing="3">
-						<textPath href="#salasvq-stamp-path"><?php echo esc_html( $sello ); ?> · </textPath>
-					</text>
-				</svg>
-			</div>
 		</div>
 	</div>
 </section>

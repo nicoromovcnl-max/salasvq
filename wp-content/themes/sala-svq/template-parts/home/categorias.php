@@ -35,7 +35,6 @@ $categorias['items'] = array_slice( $categorias['items'], 0, 4 );
 ?>
 <section class="section categorias" data-component="category-grid">
 	<div class="section__head section__head--simple">
-		<div class="section__index">03</div>
 		<h2 class="section__titular section__titular--inline"><?php echo esc_html( $titular ); ?></h2>
 	</div>
 
