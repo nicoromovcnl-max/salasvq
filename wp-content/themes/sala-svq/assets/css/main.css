@@ -3177,27 +3177,30 @@ body {
 	   que sigue siendo responsive sin romper la alineación de los frames
 	   (con porcentajes + steps(8) cada paso NO cae en el borde exacto del
 	   frame — se ven dos ratas mezcladas; en píxeles reales sí cuadra). */
-	--frame-w: clamp(72px, 9vw, 120px);
+	--frame-w: clamp(38px, 3.6vw, 52px);
 	position: absolute;
-	bottom: 0;
+	bottom: 4px;
 	left: 0;
 	width: var(--frame-w);
-	aspect-ratio: 272 / 641;
+	aspect-ratio: 280 / 600;
 	pointer-events: none;
 	will-change: transform, background-position;
 	background-repeat: no-repeat;
 	background-size: calc(var(--frame-w) * 8) 100%;
 	animation:
-		mascota-run 16s linear infinite,
-		mascota-walk-frames 0.7s steps(8) infinite;
+		mascota-run 9s linear infinite,
+		mascota-walk-frames 0.5s steps(8) infinite;
 }
 
+/* Cruza el footer entero (vw, no %: en translateX el % es del ancho de
+   la propia rata). El sprite mira a la derecha: va a la derecha tal cual
+   y vuelve volteada. */
 @keyframes mascota-run {
-	0%   { transform: translateX(110%) scaleX(-1); }
-	49%  { transform: translateX(-20%) scaleX(-1); }
-	50%  { transform: translateX(-20%) scaleX(1); }
-	99%  { transform: translateX(110%) scaleX(1); }
-	100% { transform: translateX(110%) scaleX(-1); }
+	0%   { transform: translateX(-60px) scaleX(1); }
+	49%  { transform: translateX(calc(100vw + 10px)) scaleX(1); }
+	50%  { transform: translateX(calc(100vw + 10px)) scaleX(-1); }
+	99%  { transform: translateX(-60px) scaleX(-1); }
+	100% { transform: translateX(-60px) scaleX(1); }
 }
 
 @keyframes mascota-walk-frames {
