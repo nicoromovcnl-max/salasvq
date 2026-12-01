@@ -2,19 +2,23 @@
    SALA SVQ — Design tokens
    ========================================================================== */
 :root {
-	/* Paleta derivada del logo LA SALA SVQ: verde salvia + terracota.
-	   Los NOMBRES de variable se mantienen (--yellow/--pink) por compatibilidad
-	   con todos los componentes ya construidos (.btn--yellow, .tag--pink, etc.)
-	   pero los VALORES son ahora los del logo. Cambiar la marca = cambiar
-	   estos hex, nunca las clases. */
+	/* Paleta de marca: rojo + cian sobre base negra. Los NOMBRES de variable
+	   se mantienen (--yellow/--pink) por compatibilidad con todos los
+	   componentes ya construidos (.btn--yellow, .tag--pink, etc.) pero los
+	   VALORES son los de marca. Cambiar la marca = cambiar estos hex, nunca
+	   las clases. */
 	--paper: #f3efe8;
-	--black: #171512;
-	--yellow: #b8452f; /* acento principal — terracota */
-	--pink: #9fbfa9;   /* acento secundario — verde salvia */
-	--grey: #ded7c9;
+	--black: #0c0c0c;
+	--yellow: #fc1414; /* acento principal — rojo de marca */
+	--pink: #83fbf2;   /* acento secundario — cian de marca */
+	--grey: #2b2b2b;
+	--cyan: #83fbf2;
 
-	--ink: var(--black);
-	--bg: var(--paper);
+	/* La web es negra por defecto, no de papel: --bg/--ink son el fondo y
+	   el texto base de toda la página, --paper/--black quedan disponibles
+	   para componentes concretos (tarjetas claras, texto sobre negro...). */
+	--ink: var(--paper);
+	--bg: var(--black);
 
 	--font-display: "Anton", "Archivo Black", Impact, sans-serif;
 	--font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
@@ -23,9 +27,11 @@
 	--container: 1440px;
 	--gutter: clamp(1.25rem, 4vw, 3rem);
 
-	--fs-display-xl: clamp(3.6rem, 11vw, 10.5rem);
-	--fs-display-lg: clamp(2.6rem, 7vw, 6rem);
-	--fs-display-md: clamp(1.9rem, 4vw, 3.2rem);
+	/* Reducidos a propósito: nada debe gritar tan fuerte como para eclipsar
+	   el resto del contenido — menos "destacados" gigantes en general. */
+	--fs-display-xl: clamp(3rem, 8.5vw, 7.5rem);
+	--fs-display-lg: clamp(2.2rem, 5.5vw, 4.6rem);
+	--fs-display-md: clamp(1.7rem, 3.4vw, 2.7rem);
 	--fs-display-sm: clamp(1.4rem, 2.4vw, 1.9rem);
 	--fs-body-lg: clamp(1.05rem, 1.4vw, 1.25rem);
 	--fs-body: clamp(0.95rem, 1vw, 1.05rem);
@@ -422,8 +428,9 @@ body {
 	position: sticky;
 	top: 0;
 	z-index: 100;
-	background: var(--paper);
-	border-bottom: 1px solid var(--black);
+	background: var(--black);
+	color: var(--paper);
+	border-bottom: 1px solid rgba(243, 239, 232, 0.14);
 }
 
 .site-header__inner {
@@ -509,7 +516,7 @@ body {
 .site-header__burger span {
 	display: block;
 	height: 2px;
-	background: var(--black);
+	background: var(--paper);
 	width: 100%;
 	transition: transform 0.25s var(--ease), opacity 0.2s var(--ease);
 }
@@ -519,12 +526,13 @@ body {
 	flex-direction: column;
 	gap: 0;
 	padding: 0 var(--gutter) 1.5rem;
-	border-top: 1px solid var(--black);
+	background: var(--black);
+	border-top: 1px solid rgba(243, 239, 232, 0.14);
 }
 
 .site-header__mobile-nav a {
 	padding: 0.9rem 0;
-	border-bottom: 1px solid rgba(8, 8, 8, 0.12);
+	border-bottom: 1px solid rgba(243, 239, 232, 0.12);
 	font-family: var(--font-display);
 	font-size: 1.5rem;
 	text-transform: uppercase;
@@ -1152,6 +1160,11 @@ body {
 	text-transform: uppercase;
 }
 
+.site-footer__logo-img {
+	height: 4rem;
+	width: auto;
+}
+
 .site-footer__address {
 	font-style: normal;
 	font-size: var(--fs-body);
@@ -1370,8 +1383,8 @@ body {
 
 .event-card--destacado .event-card__media {
 	aspect-ratio: 16 / 9;
-	max-height: 420px;
-	width: 58%;
+	max-height: 320px;
+	width: 50%;
 	flex-shrink: 0;
 }
 
@@ -1394,7 +1407,7 @@ body {
 }
 
 .event-card--destacado .event-card__title {
-	font-size: clamp(2.4rem, 5vw, 5rem);
+	font-size: clamp(2rem, 3.8vw, 3.6rem);
 	line-height: 0.85;
 	margin: 0.75rem 0 1rem;
 }
@@ -3140,4 +3153,120 @@ body {
 	.alquiler__lista {
 		grid-template-columns: 1fr;
 	}
+}
+
+/* ==========================================================================
+   Mascota — rata SVQ, detalle fijo de esquina
+   ========================================================================== */
+.mascota {
+	position: fixed;
+	right: clamp(0.75rem, 2vw, 1.5rem);
+	bottom: clamp(0.75rem, 2vw, 1.5rem);
+	width: clamp(44px, 6vw, 64px);
+	height: clamp(44px, 6vw, 64px);
+	z-index: 60;
+	pointer-events: none;
+	opacity: 0.92;
+}
+
+.mascota__body {
+	transform-origin: 62px 100px;
+	animation: mascota-bob 3.6s ease-in-out infinite;
+}
+
+.mascota__tail {
+	transform-origin: 34px 78px;
+	animation: mascota-tail 2.4s ease-in-out infinite;
+}
+
+.mascota__whiskers {
+	transform-origin: 52px 57px;
+	animation: mascota-whiskers 2.8s ease-in-out infinite;
+}
+
+.mascota__eye {
+	animation: mascota-blink 5s ease-in-out infinite;
+}
+
+@keyframes mascota-bob {
+	0%, 100% { transform: translateY(0) rotate(0deg); }
+	50%      { transform: translateY(-3px) rotate(-1.5deg); }
+}
+
+@keyframes mascota-tail {
+	0%, 100% { transform: rotate(0deg); }
+	50%      { transform: rotate(6deg); }
+}
+
+@keyframes mascota-whiskers {
+	0%, 100% { transform: scaleX(1); }
+	48%, 52% { transform: scaleX(0.92); }
+}
+
+@keyframes mascota-blink {
+	0%, 92%, 100% { transform: scaleY(1); }
+	96%           { transform: scaleY(0.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mascota__body,
+	.mascota__tail,
+	.mascota__whiskers,
+	.mascota__eye {
+		animation: none;
+	}
+}
+
+@media (max-width: 640px) {
+	.mascota {
+		display: none;
+	}
+}
+
+/* ==========================================================================
+   Footer — canal de venta / partners
+   ========================================================================== */
+.site-footer__ventas {
+	max-width: var(--container);
+	margin: 0 auto;
+	padding: 1.5rem var(--gutter);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1.25rem 2rem;
+	border-bottom: 1px solid rgba(243, 239, 232, 0.2);
+}
+
+.site-footer__ventas-label {
+	font-size: var(--fs-small);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	opacity: 0.6;
+}
+
+.site-footer__partner {
+	display: inline-flex;
+	align-items: center;
+}
+
+.site-footer__partner img {
+	height: 1.75rem;
+	width: auto;
+	filter: grayscale(1) brightness(1.4);
+	opacity: 0.85;
+	transition: opacity 0.2s var(--ease), filter 0.2s var(--ease);
+}
+
+.site-footer__partner:hover img {
+	filter: none;
+	opacity: 1;
+}
+
+.site-footer__partner-text {
+	font-family: var(--font-display);
+	font-size: 1.1rem;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	border-bottom: 1.5px solid var(--pink);
+	padding-bottom: 0.1em;
 }
