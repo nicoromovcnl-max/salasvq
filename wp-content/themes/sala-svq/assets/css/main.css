@@ -3168,42 +3168,28 @@ body {
 	overflow: hidden;
 }
 
+/* Walk cycle real: sprite sheet de 8 frames dibujados (no una sola pose
+   deslizándose). background-position en steps(8) pasa de frame a frame;
+   translateX (otra propiedad, no choca) la desplaza por el footer. */
 .site-footer__mascota-runner {
+	/* Ancho de un frame ya escalado: todo el cálculo del sprite (tamaño
+	   del fondo y salto por paso) se deriva de esta única variable, así
+	   que sigue siendo responsive sin romper la alineación de los frames
+	   (con porcentajes + steps(8) cada paso NO cae en el borde exacto del
+	   frame — se ven dos ratas mezcladas; en píxeles reales sí cuadra). */
+	--frame-w: clamp(72px, 9vw, 120px);
 	position: absolute;
 	bottom: 0;
 	left: 0;
-	width: clamp(64px, 8vw, 104px);
-	aspect-ratio: 600 / 419;
+	width: var(--frame-w);
+	aspect-ratio: 272 / 641;
 	pointer-events: none;
-	will-change: transform;
-	animation: mascota-run 16s linear infinite;
-}
-
-/* Capa intermedia: el "rebote" de la carrera (sube/baja + leve giro),
-   independiente del desplazamiento horizontal del contenedor exterior. */
-.site-footer__mascota-gait {
-	position: absolute;
-	inset: 0;
-	animation: mascota-gait 0.45s ease-in-out infinite;
-}
-
-.site-footer__mascota-cuerpo {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-}
-
-/* La cola, recortada aparte, balanceándose sobre su propio pivote (el
-   punto donde nace en el lomo) para que se vea el movimiento real. */
-.site-footer__mascota-cola {
-	position: absolute;
-	left: 69.7%;
-	top: 0;
-	width: 30.8%;
-	height: 27.4%;
-	transform-origin: 0% 100%;
-	animation: mascota-cola-swing 0.45s ease-in-out infinite alternate;
+	will-change: transform, background-position;
+	background-repeat: no-repeat;
+	background-size: calc(var(--frame-w) * 8) 100%;
+	animation:
+		mascota-run 16s linear infinite,
+		mascota-walk-frames 0.7s steps(8) infinite;
 }
 
 @keyframes mascota-run {
@@ -3214,37 +3200,45 @@ body {
 	100% { transform: translateX(110%) scaleX(-1); }
 }
 
-@keyframes mascota-gait {
-	0%, 100% { transform: translateY(0) rotate(0deg); }
-	50%      { transform: translateY(-6%) rotate(-3deg); }
-}
-
-@keyframes mascota-cola-swing {
-	0%   { transform: rotate(-14deg); }
-	100% { transform: rotate(10deg); }
+@keyframes mascota-walk-frames {
+	from { background-position-x: 0px; }
+	to   { background-position-x: calc(var(--frame-w) * -8); }
 }
 
 /* La que cae con paraguas: a toda pantalla, de vez en cuando. */
+/* La que cae con paraguas: sprite de 5 frames (balanceo de péndulo, ida
+   y vuelta con alternate) mientras desciende despacio cada ~30s. */
 .mascota-faller {
+	--frame-w: clamp(70px, 7vw, 104px);
 	position: fixed;
 	top: 0;
 	left: 72%;
-	width: clamp(52px, 6vw, 78px);
-	height: auto;
+	width: var(--frame-w);
+	aspect-ratio: 430 / 420;
 	z-index: 60;
 	pointer-events: none;
 	opacity: 0;
-	will-change: transform, opacity;
-	animation: mascota-fall 26s linear infinite;
-	animation-delay: 4s;
+	will-change: transform, opacity, background-position;
+	background-repeat: no-repeat;
+	background-size: calc(var(--frame-w) * 5) 100%;
+	animation:
+		mascota-fall 30s linear infinite 4s,
+		mascota-umbrella-frames 1.1s steps(4) infinite alternate;
+}
+
+@keyframes mascota-umbrella-frames {
+	from { background-position-x: 0px; }
+	to   { background-position-x: calc(var(--frame-w) * -4); }
 }
 
 @keyframes mascota-fall {
-	0%   { transform: translate(0, -20vh) rotate(-5deg); opacity: 0; }
-	2%   { opacity: 1; }
-	13%  { transform: translate(-4vw, 105vh) rotate(5deg); opacity: 1; }
-	15%  { opacity: 0; }
-	100% { opacity: 0; transform: translate(-4vw, 105vh) rotate(5deg); }
+	0%   { transform: translate(0, -25vh); opacity: 0; }
+	1%   { opacity: 1; }
+	6%   { transform: translate(-3vw, 25vh); }
+	12%  { transform: translate(2vw, 60vh); }
+	19%  { transform: translate(-2vw, 105vh); opacity: 1; }
+	20%  { opacity: 0; }
+	100% { transform: translate(-2vw, 105vh); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
