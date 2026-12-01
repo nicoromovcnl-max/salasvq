@@ -12,7 +12,7 @@ if ( isset( $args ) && is_array( $args ) ) {
 	extract( $args, EXTR_SKIP );
 }
 
-$texto = $section['texto'] ?? 'MÚSICA · HUMOR · ESCENA · SEVILLA ·';
+$texto = $section['texto'] ?? 'HUMOR · ESCENA · SESIONES · SEVILLA ·';
 ?>
 <section class="marquee" data-component="marquee" aria-hidden="true">
 	<div class="marquee__track">

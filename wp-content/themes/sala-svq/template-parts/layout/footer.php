@@ -15,6 +15,11 @@ $tiktok   = salasvq_option( 'url_tiktok', '#' );
 $spotify  = salasvq_option( 'url_spotify', '#' );
 $youtube  = salasvq_option( 'url_youtube', '#' );
 $logo     = salasvq_option( 'logo', SALASVQ_URI . '/assets/img/brand/logo.svg' );
+
+$logo_ticketeala = salasvq_option( 'logo_ticketeala' );
+$url_ticketeala   = salasvq_option( 'url_ticketeala', '#' );
+$logo_chandrio    = salasvq_option( 'logo_chandrio' );
+$url_chandrio     = salasvq_option( 'url_chandrio', '#' );
 ?>
 <footer class="site-footer" data-component="footer">
 	<div class="site-footer__top">
@@ -47,10 +52,11 @@ $logo     = salasvq_option( 'logo', SALASVQ_URI . '/assets/img/brand/logo.svg' )
 			} else {
 				?>
 				<a href="<?php echo esc_url( home_url( '/agenda/' ) ); ?>">Agenda</a>
-				<a href="<?php echo esc_url( home_url( '/musica/' ) ); ?>">Música</a>
 				<a href="<?php echo esc_url( home_url( '/humor/' ) ); ?>">Humor</a>
 				<a href="<?php echo esc_url( home_url( '/escena/' ) ); ?>">Escena</a>
+				<a href="<?php echo esc_url( home_url( '/musica/' ) ); ?>">Música</a>
 				<a href="<?php echo esc_url( home_url( '/la-sala/' ) ); ?>">La Sala</a>
+				<a href="<?php echo esc_url( home_url( '/historico/' ) ); ?>">Histórico</a>
 				<a href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>">Contacto</a>
 				<?php
 			}
@@ -67,6 +73,24 @@ $logo     = salasvq_option( 'logo', SALASVQ_URI . '/assets/img/brand/logo.svg' )
 				</button>
 			</form>
 		</div>
+	</div>
+
+	<div class="site-footer__ventas">
+		<span class="site-footer__ventas-label">Canal oficial de venta de entradas</span>
+		<a class="site-footer__partner" href="<?php echo esc_url( $url_ticketeala ); ?>" target="_blank" rel="noopener">
+			<?php if ( $logo_ticketeala ) : ?>
+				<img src="<?php echo esc_url( $logo_ticketeala ); ?>" alt="Ticketeala">
+			<?php else : ?>
+				<span class="site-footer__partner-text">Ticketeala</span>
+			<?php endif; ?>
+		</a>
+		<a class="site-footer__partner" href="<?php echo esc_url( $url_chandrio ); ?>" target="_blank" rel="noopener">
+			<?php if ( $logo_chandrio ) : ?>
+				<img src="<?php echo esc_url( $logo_chandrio ); ?>" alt="Chandrio Group">
+			<?php else : ?>
+				<span class="site-footer__partner-text">Chandrio Group</span>
+			<?php endif; ?>
+		</a>
 	</div>
 
 	<div class="site-footer__bottom">

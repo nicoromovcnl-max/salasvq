@@ -99,6 +99,32 @@ function salasvq_categoria_root_rewrites() {
 add_action( 'init', 'salasvq_categoria_root_rewrites', 20 );
 
 /**
+ * Página "Histórico" (/historico/): eventos pasados, orden descendente.
+ * Misma mecánica que las categorías: regla de rewrite + query var propia,
+ * resuelta en template-historico.php vía 'template_include'.
+ */
+function salasvq_historico_rewrite() {
+	add_rewrite_rule( '^historico/?$', 'index.php?salasvq_historico=1', 'top' );
+	add_rewrite_rule( '^historico/page/([0-9]{1,})/?$', 'index.php?salasvq_historico=1&paged=$matches[1]', 'top' );
+}
+add_action( 'init', 'salasvq_historico_rewrite', 20 );
+
+function salasvq_historico_query_vars( $vars ) {
+	$vars[] = 'salasvq_historico';
+	return $vars;
+}
+add_filter( 'query_vars', 'salasvq_historico_query_vars' );
+
+function salasvq_historico_template( $template ) {
+	if ( get_query_var( 'salasvq_historico' ) ) {
+		$found = locate_template( 'template-historico.php' );
+		return $found ? $found : $template;
+	}
+	return $template;
+}
+add_filter( 'template_include', 'salasvq_historico_template' );
+
+/**
  * Categorías por defecto: música, humor, escena, sesiones, impro, otros.
  * Cada una lleva un color de acento guardado como term meta 'color'.
  */

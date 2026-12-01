@@ -17,9 +17,10 @@ $categorias = salasvq_get_categorias();
 
 // En Home solo se muestran 4: una fila completa, sin dejar una segunda
 // fila con 1-2 tarjetas sueltas y espacio vacío al lado. Se priorizan las
-// 4 categorías del menú principal (Música/Humor/Escena/Sesiones) sobre
-// Impro/Otros, que quedaban delante solo por orden alfabético.
-$orden_preferido = array( 'musica', 'humor', 'escena', 'sesiones' );
+// 4 categorías del menú principal sobre Impro/Otros (que quedaban delante
+// solo por orden alfabético) y, dentro de esas 4, se baja Música: no es la
+// categoría a destacar primero en Programación.
+$orden_preferido = array( 'humor', 'escena', 'sesiones', 'musica' );
 usort(
 	$categorias['items'],
 	function ( $a, $b ) use ( $orden_preferido ) {

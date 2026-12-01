@@ -165,16 +165,30 @@ function salasvq_get_eventos( $args = array() ) {
 	$defaults = array(
 		'limit'          => 8,
 		'categoria_slug' => '',
+		// 'futuros' (agenda, por defecto) o 'pasados' (Histórico): el mismo
+		// listado de eventos, solo cambia el filtro y el orden de fecha.
+		'temporalidad'   => 'futuros',
 	);
 	$args = wp_parse_args( $args, $defaults );
+
+	$es_pasado = 'pasados' === $args['temporalidad'];
 
 	$query_args = array(
 		'post_type'      => 'evento',
 		'posts_per_page' => $args['limit'],
 		'post_status'    => 'publish',
+		'paged'          => isset( $args['paged'] ) ? (int) $args['paged'] : 1,
 		'meta_key'       => 'fecha_evento',
 		'orderby'        => 'meta_value',
-		'order'          => 'ASC',
+		'order'          => $es_pasado ? 'DESC' : 'ASC',
+		'meta_query'     => array(
+			array(
+				'key'     => 'fecha_evento',
+				'value'   => current_time( 'Y-m-d H:i:s' ),
+				'compare' => $es_pasado ? '<' : '>=',
+				'type'    => 'DATETIME',
+			),
+		),
 	);
 
 	if ( ! empty( $args['categoria_slug'] ) && 'todos' !== $args['categoria_slug'] ) {
@@ -190,6 +204,15 @@ function salasvq_get_eventos( $args = array() ) {
 	$query = new WP_Query( $query_args );
 
 	if ( ! $query->have_posts() ) {
+		// En "pasados" no hay demo propio: los eventos demo representan
+		// próximas fechas, así que mostrarlos como "histórico" sería falso.
+		// Mejor un listado vacío real que una fecha pasada inventada.
+		if ( $es_pasado ) {
+			return array(
+				'items'   => array(),
+				'is_demo' => true,
+			);
+		}
 		$items = salasvq_demo_eventos();
 		if ( ! empty( $args['categoria_slug'] ) && 'todos' !== $args['categoria_slug'] ) {
 			$items = array_values(
