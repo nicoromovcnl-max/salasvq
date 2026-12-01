@@ -118,5 +118,10 @@ $url_chandrio     = salasvq_option( 'url_chandrio', '#' );
 		<?php endif; ?>
 	</div>
 
-	<img class="site-footer__mascota-runner" src="<?php echo esc_url( SALASVQ_URI . '/assets/img/mascota/rata-correr.png' ); ?>" alt="" aria-hidden="true" loading="lazy">
+	<div class="site-footer__mascota-runner" aria-hidden="true">
+		<div class="site-footer__mascota-gait">
+			<img class="site-footer__mascota-cuerpo" src="<?php echo esc_url( SALASVQ_URI . '/assets/img/mascota/rata-correr-cuerpo.png' ); ?>" alt="">
+			<img class="site-footer__mascota-cola" src="<?php echo esc_url( SALASVQ_URI . '/assets/img/mascota/rata-correr-cola.png' ); ?>" alt="">
+		</div>
+	</div>
 </footer>

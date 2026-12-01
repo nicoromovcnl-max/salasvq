@@ -3169,11 +3169,38 @@ body {
 	position: absolute;
 	bottom: 0;
 	left: 0;
-	width: clamp(56px, 7vw, 86px);
-	height: auto;
+	width: clamp(64px, 8vw, 104px);
+	aspect-ratio: 600 / 419;
 	pointer-events: none;
 	will-change: transform;
 	animation: mascota-run 16s linear infinite;
+}
+
+/* Capa intermedia: el "rebote" de la carrera (sube/baja + leve giro),
+   independiente del desplazamiento horizontal del contenedor exterior. */
+.site-footer__mascota-gait {
+	position: absolute;
+	inset: 0;
+	animation: mascota-gait 0.45s ease-in-out infinite;
+}
+
+.site-footer__mascota-cuerpo {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+/* La cola, recortada aparte, balanceándose sobre su propio pivote (el
+   punto donde nace en el lomo) para que se vea el movimiento real. */
+.site-footer__mascota-cola {
+	position: absolute;
+	left: 69.7%;
+	top: 0;
+	width: 30.8%;
+	height: 27.4%;
+	transform-origin: 0% 100%;
+	animation: mascota-cola-swing 0.45s ease-in-out infinite alternate;
 }
 
 @keyframes mascota-run {
@@ -3182,6 +3209,16 @@ body {
 	50%  { transform: translateX(-20%) scaleX(1); }
 	99%  { transform: translateX(110%) scaleX(1); }
 	100% { transform: translateX(110%) scaleX(-1); }
+}
+
+@keyframes mascota-gait {
+	0%, 100% { transform: translateY(0) rotate(0deg); }
+	50%      { transform: translateY(-6%) rotate(-3deg); }
+}
+
+@keyframes mascota-cola-swing {
+	0%   { transform: rotate(-14deg); }
+	100% { transform: rotate(10deg); }
 }
 
 /* La que cae con paraguas: a toda pantalla, de vez en cuando. */
