@@ -3167,7 +3167,7 @@ body {
 	   que sigue siendo responsive sin romper la alineación de los frames
 	   (con porcentajes + steps(8) cada paso NO cae en el borde exacto del
 	   frame — se ven dos ratas mezcladas; en píxeles reales sí cuadra). */
-	--frame-w: clamp(44px, 4vw, 58px);
+	--frame-w: clamp(60px, 5.5vw, 80px);
 	position: absolute;
 	bottom: 4px;
 	left: 0;
