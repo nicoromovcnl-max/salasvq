@@ -19,19 +19,18 @@ $kicker    = $section['kicker'] ?? 'Sala de conciertos, humor y escena · Pumare
 $cta_texto = $section['cta_texto'] ?? 'Ver agenda';
 $cta_url   = ! empty( $section['cta_url'] ) ? $section['cta_url'] : home_url( '/agenda/' );
 
-$proximos = salasvq_get_eventos( array( 'limit' => 1 ) );
+$proximos = salasvq_get_eventos( array( 'limit' => 8 ) );
 $proximo  = $proximos['items'][0] ?? null;
+$foto     = salasvq_demo_photo( 'venue-empty-1', 'la-sala-1.svg' );
 ?>
-<section class="hero hero--rata" data-component="hero">
+<section class="hero hero--rata" data-component="hero" style="--hero-foto:url('<?php echo esc_url( $foto ); ?>')">
 	<h1 class="sr-only">La Sala SVQ</h1>
 
 	<div class="hero-rata__escena" data-hero-foco aria-hidden="true">
 		<div class="hero-rata__muro">
-			<div class="hero-rata__asoma">
-				<div class="hero-rata__rata" style="background-image:url('<?php echo esc_url( SALASVQ_URI . '/assets/img/mascota/rata-asoma-sheet.png' ); ?>')"></div>
-			</div>
 			<div class="hero-rata__titular">LA SALA</div>
 			<div class="hero-rata__titular hero-rata__titular--contorno">LA SALA</div>
+			<div class="hero-rata__titular hero-rata__titular--calco">L<span class="hero-rata__a">A<span class="hero-rata__asoma"><span class="hero-rata__rata" style="background-image:url('<?php echo esc_url( SALASVQ_URI . '/assets/img/mascota/rata-asoma-sheet.png' ); ?>')"></span></span></span> SALA</div>
 		</div>
 		<div class="hero-rata__titular hero-rata__titular--svq">SVQ</div>
 	</div>
@@ -55,4 +54,16 @@ $proximo  = $proximos['items'][0] ?? null;
 			</a>
 		<?php endif; ?>
 	</div>
+
+	<?php if ( ! empty( $proximos['items'] ) ) : ?>
+		<a class="hero-ticker" href="<?php echo esc_url( home_url( '/agenda/' ) ); ?>" aria-label="Ver la agenda">
+			<span class="hero-ticker__track" aria-hidden="true">
+				<?php for ( $vuelta = 0; $vuelta < 2; $vuelta++ ) : ?>
+					<?php foreach ( $proximos['items'] as $ev ) : ?>
+						<span class="hero-ticker__item"><b><?php echo esc_html( $ev['fecha_dia'] . ' ' . $ev['fecha_mes'] ); ?></b> <?php echo esc_html( $ev['titulo'] ); ?></span>
+					<?php endforeach; ?>
+				<?php endfor; ?>
+			</span>
+		</a>
+	<?php endif; ?>
 </section>

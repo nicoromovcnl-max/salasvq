@@ -3361,6 +3361,22 @@ body {
 }
 
 /* Debajo de la capa sólida; solo se ve dentro del foco del cursor. */
+.hero-rata__titular--calco {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	color: transparent;
+	-webkit-mask-image: none;
+	mask-image: none;
+	pointer-events: none;
+}
+
+.hero-rata__a {
+	position: relative;
+	display: inline-block;
+	line-height: 0.8;
+}
+
 .hero-rata__titular--contorno {
 	position: absolute;
 	inset: 0;
@@ -3381,13 +3397,14 @@ body {
 /* La rata vive en una ventana cuyo borde inferior es el canto superior
    de las letras: al subir parece asomarse por detrás de "LA SALA". */
 /* Ventana cuyo borde inferior es el canto superior de las letras. El
-   sprite (16 frames dibujados + pausa en blanco, 64 pasos) hace que la
+   sprite (16 frames dibujados con el momento asomado alargado + pausa en blanco, 96 pasos) hace que la
    rata suba, mire, parpadee y vuelva a esconderse de vez en cuando. */
 .hero-rata__asoma {
 	--frame-w: 0.62em;
 	position: absolute;
 	z-index: 3;
-	left: 56%;
+	left: 50%;
+	transform: translateX(-50%);
 	bottom: calc(100% - 0.11em);
 	width: var(--frame-w);
 	aspect-ratio: 160 / 133;
@@ -3398,13 +3415,13 @@ body {
 	width: 100%;
 	height: 100%;
 	background-repeat: no-repeat;
-	background-size: calc(var(--frame-w) * 64) 100%;
-	animation: hero-asoma 7.7s steps(64) infinite 1s;
+	background-size: calc(var(--frame-w) * 96) 100%;
+	animation: hero-asoma 11.5s steps(96) infinite 1s;
 }
 
 @keyframes hero-asoma {
 	from { background-position-x: 0; }
-	to   { background-position-x: calc(var(--frame-w) * -64); }
+	to   { background-position-x: calc(var(--frame-w) * -96); }
 }
 
 
@@ -3966,4 +3983,91 @@ a.ticket__btn:hover {
 
 .la-sala .band__label {
 	color: var(--yellow);
+}
+
+/* Portada con más cuerpo: foto de la sala tintada de fondo, grano de
+   cartel y cinta con los próximos shows. */
+.hero--rata {
+	isolation: isolate;
+	padding-bottom: 0;
+}
+
+.hero--rata::before,
+.hero--rata::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+
+.hero--rata::before {
+	background:
+		radial-gradient(ellipse at 50% 35%, rgba(252, 20, 20, 0.28), transparent 65%),
+		linear-gradient(180deg, rgba(12, 12, 12, 0.72) 0%, rgba(12, 12, 12, 0.9) 70%, #0c0c0c 100%),
+		var(--hero-foto) center / cover no-repeat;
+	filter: grayscale(1) contrast(1.15);
+}
+
+.hero--rata::after {
+	opacity: 0.18;
+	mix-blend-mode: overlay;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hero-rata__rata {
+	display: block;
+}
+
+.hero-rata__asoma {
+	display: block;
+}
+
+.hero-rata__pie {
+	padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.hero-ticker {
+	display: block;
+	overflow: hidden;
+	margin: 0 calc(var(--gutter) * -1);
+	background: var(--paper);
+	color: var(--black);
+	border-top: 3px solid var(--yellow);
+}
+
+.hero-ticker__track {
+	display: inline-flex;
+	white-space: nowrap;
+	animation: hero-ticker 38s linear infinite;
+}
+
+.hero-ticker:hover .hero-ticker__track {
+	animation-play-state: paused;
+}
+
+.hero-ticker__item {
+	font-family: var(--font-display);
+	font-size: clamp(1.3rem, 2.4vw, 2.1rem);
+	text-transform: uppercase;
+	padding: 0.55em 0;
+}
+
+.hero-ticker__item b {
+	font-weight: 400;
+	color: #c00d0d;
+}
+
+.hero-ticker__item::after {
+	content: "✶";
+	color: var(--yellow);
+	margin: 0 0.9em;
+}
+
+@keyframes hero-ticker {
+	to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero-ticker__track { animation: none; }
 }
