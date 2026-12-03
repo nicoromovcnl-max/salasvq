@@ -15,7 +15,7 @@ if ( isset( $args ) && is_array( $args ) ) {
 $kicker    = $section['kicker'] ?? 'SVQ';
 $titular   = $section['titular'] ?? "UN ESPACIO\nPARA LO\nINESPERADO";
 $cta_texto = $section['cta_texto'] ?? 'Entradas';
-$cta_url   = ! empty( $section['cta_url'] ) ? $section['cta_url'] : salasvq_option( 'entradas_url', '#' );
+$cta_url   = ! empty( $section['cta_url'] ) ? $section['cta_url'] : home_url( '/entradas/' );
 $lineas    = array_filter( array_map( 'trim', explode( "\n", $titular ) ) );
 ?>
 <section class="cta-strip" data-component="cta-strip">

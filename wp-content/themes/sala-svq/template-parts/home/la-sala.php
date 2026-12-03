@@ -21,17 +21,20 @@ $imagen2   = ! empty( $section['imagen_secundaria'] ) ? $section['imagen_secunda
 $lineas    = array_filter( array_map( 'trim', explode( "\n", $titular ) ) );
 ?>
 <section class="section la-sala" data-component="image-text-section">
+	<ul class="la-sala__programa" aria-label="Qué pasa en la sala">
+		<li>Conciertos</li>
+		<li>Monólogos</li>
+		<li>Impro</li>
+		<li>Sesiones</li>
+		<li>Teatro</li>
+	</ul>
 	<figure class="la-sala__media la-sala__media--main">
 		<img src="<?php echo esc_url( $imagen2 ); ?>" alt="" loading="lazy">
 	</figure>
 
 	<div class="la-sala__copy">
 
-		<h2 class="section__titular section__titular--tight">
-			<?php foreach ( $lineas as $linea ) : ?>
-				<span><?php echo esc_html( $linea ); ?></span>
-			<?php endforeach; ?>
-		</h2>
+		<h2 class="band__label">La Sala · Pumarejo, Sevilla</h2>
 
 		<p class="la-sala__texto"><?php echo esc_html( $texto ); ?></p>
 
@@ -40,14 +43,7 @@ $lineas    = array_filter( array_map( 'trim', explode( "\n", $titular ) ) );
 			<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h11M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg>
 		</a>
 
-		<ul class="la-sala__list">
-			<li>Conciertos</li>
-			<li>Monólogos</li>
-			<li>Improvisación</li>
-			<li>Sesiones</li>
-			<li>Talleres</li>
-			<li>Y más</li>
-		</ul>
+
 	</div>
 
 	<figure class="la-sala__media la-sala__media--secondary">
