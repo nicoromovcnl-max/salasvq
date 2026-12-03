@@ -340,6 +340,47 @@
 		});
 	}
 
+	// Entradas: al pulsar "Comprar" se arranca el talón (copia que sale
+	// volando girando), la entrada queda con el borde rasgado y pasa a
+	// confirmación. El enlace sigue su curso normal (nueva pestaña), así la
+	// apertura de Ticketeala no depende de la animación.
+	function initTicketTear() {
+		var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		document.querySelectorAll(".ticket a.ticket__btn").forEach(function (btn) {
+			btn.addEventListener("click", function () {
+				var ticket = btn.closest(".ticket");
+				if (!ticket || ticket.classList.contains("is-arrancada")) return;
+				var talon = ticket.querySelector(".ticket__talon");
+				if (talon && !reduce) {
+					var r = talon.getBoundingClientRect();
+					var vuela = talon.cloneNode(true);
+					vuela.classList.add("ticket__talon--vuela");
+					vuela.style.left = r.left + "px";
+					vuela.style.top = r.top + "px";
+					vuela.style.width = r.width + "px";
+					vuela.style.height = r.height + "px";
+					document.body.appendChild(vuela);
+					setTimeout(function () { vuela.remove(); }, 1200);
+				}
+				ticket.classList.add("is-arrancada");
+				var meta = ticket.querySelector(".ticket__meta");
+				if (meta) {
+					var ok = document.createElement("p");
+					ok.className = "ticket__ok";
+					ok.innerHTML = "&#10003; Abierto en Ticketeala";
+					var otra = document.createElement("a");
+					otra.href = btn.href;
+					otra.target = "_blank";
+					otra.rel = "noopener";
+					otra.textContent = "Volver a abrir";
+					ok.appendChild(document.createTextNode(" · "));
+					ok.appendChild(otra);
+					meta.insertAdjacentElement("afterend", ok);
+				}
+			});
+		});
+	}
+
 	function initHeroPixelReveal() {
 		var figure = document.querySelector(".hero__figure[data-rotate-images]");
 		if (!figure) return;
@@ -509,5 +550,6 @@
 		initFlashlightText();
 		initHeroPixelReveal();
 		initHeroFoco();
+		initTicketTear();
 	});
 })();
