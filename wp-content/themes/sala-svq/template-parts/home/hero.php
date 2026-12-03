@@ -21,9 +21,8 @@ $cta_url   = ! empty( $section['cta_url'] ) ? $section['cta_url'] : home_url( '/
 
 $proximos = salasvq_get_eventos( array( 'limit' => 8 ) );
 $proximo  = $proximos['items'][0] ?? null;
-$foto     = salasvq_demo_photo( 'venue-empty-1', 'la-sala-1.svg' );
 ?>
-<section class="hero hero--rata" data-component="hero" style="--hero-foto:url('<?php echo esc_url( $foto ); ?>')">
+<section class="hero hero--rata" data-component="hero">
 	<h1 class="sr-only">La Sala SVQ</h1>
 
 	<div class="hero-rata__escena" data-hero-foco aria-hidden="true">
