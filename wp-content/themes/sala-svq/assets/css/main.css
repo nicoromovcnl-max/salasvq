@@ -3662,3 +3662,54 @@ a.ticket__btn:hover {
 	.ticket__btn { font-size: 0.62rem; letter-spacing: 0.04em; padding: 0.6em 0.7em; }
 	.entradas-info__grid { grid-template-columns: 1fr 1fr; }
 }
+
+
+/* Talón que se arranca (recurso "tear button"): al comprar, la entrada
+   queda rasgada y el talón sale volando girando. */
+.ticket .ticket__talon {
+	transform-origin: 0 50%;
+	transition: transform 0.25s var(--ease);
+}
+
+.ticket:not(.is-agotado):hover .ticket__talon {
+	transform: rotate(2.5deg) translateX(3px);
+}
+
+.ticket.is-arrancada {
+	clip-path: polygon(0 0, calc(100% - var(--corte)) 0.000%, calc(100% - var(--corte) - 7px) 4.167%, calc(100% - var(--corte)) 8.333%, calc(100% - var(--corte) - 7px) 12.500%, calc(100% - var(--corte)) 16.667%, calc(100% - var(--corte) - 7px) 20.833%, calc(100% - var(--corte)) 25.000%, calc(100% - var(--corte) - 7px) 29.167%, calc(100% - var(--corte)) 33.333%, calc(100% - var(--corte) - 7px) 37.500%, calc(100% - var(--corte)) 41.667%, calc(100% - var(--corte) - 7px) 45.833%, calc(100% - var(--corte)) 50.000%, calc(100% - var(--corte) - 7px) 54.167%, calc(100% - var(--corte)) 58.333%, calc(100% - var(--corte) - 7px) 62.500%, calc(100% - var(--corte)) 66.667%, calc(100% - var(--corte) - 7px) 70.833%, calc(100% - var(--corte)) 75.000%, calc(100% - var(--corte) - 7px) 79.167%, calc(100% - var(--corte)) 83.333%, calc(100% - var(--corte) - 7px) 87.500%, calc(100% - var(--corte)) 91.667%, calc(100% - var(--corte) - 7px) 95.833%, calc(100% - var(--corte)) 100.000%, 0 100%);
+}
+
+.ticket.is-arrancada:hover {
+	transform: none;
+}
+
+.ticket__ok {
+	margin: 0.45rem 0 0;
+	font-size: var(--fs-small);
+	font-weight: 700;
+	color: #0c7a4a;
+}
+
+.ticket__ok a {
+	color: var(--black);
+	text-decoration: underline;
+	font-weight: 400;
+}
+
+.ticket__talon--vuela {
+	position: fixed;
+	z-index: 200;
+	background: var(--paper);
+	color: var(--black);
+	border: none;
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+	clip-path: polygon(0 100.000%, 7px 95.833%, 0 91.667%, 7px 87.500%, 0 83.333%, 7px 79.167%, 0 75.000%, 7px 70.833%, 0 66.667%, 7px 62.500%, 0 58.333%, 7px 54.167%, 0 50.000%, 7px 45.833%, 0 41.667%, 7px 37.500%, 0 33.333%, 7px 29.167%, 0 25.000%, 7px 20.833%, 0 16.667%, 7px 12.500%, 0 8.333%, 7px 4.167%, 0 0.000%, 100% 0, 100% 100%);
+	pointer-events: none;
+	animation: ticket-vuela 1.1s cubic-bezier(0.3, 0.6, 0.4, 1) forwards;
+}
+
+@keyframes ticket-vuela {
+	0%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+	18%  { transform: translate(14px, -10px) rotate(9deg); opacity: 1; }
+	100% { transform: translate(90px, 70vh) rotate(48deg); opacity: 0; }
+}
