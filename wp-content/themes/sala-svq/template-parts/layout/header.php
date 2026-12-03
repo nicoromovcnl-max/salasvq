@@ -36,10 +36,6 @@ $logo         = salasvq_option( 'logo', SALASVQ_URI . '/assets/img/brand/logo-ro
 			} else {
 				?>
 				<a href="<?php echo esc_url( home_url( '/agenda/' ) ); ?>">Agenda</a>
-				<a href="<?php echo esc_url( home_url( '/humor/' ) ); ?>">Humor</a>
-				<a href="<?php echo esc_url( home_url( '/escena/' ) ); ?>">Escena</a>
-				<a href="<?php echo esc_url( home_url( '/sesiones/' ) ); ?>">Sesiones</a>
-				<a href="<?php echo esc_url( home_url( '/musica/' ) ); ?>">Música</a>
 				<a href="<?php echo esc_url( home_url( '/la-sala/' ) ); ?>">La Sala</a>
 				<a href="<?php echo esc_url( home_url( '/historico/' ) ); ?>">Histórico</a>
 				<a href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>">Contacto</a>
@@ -66,10 +62,6 @@ $logo         = salasvq_option( 'logo', SALASVQ_URI . '/assets/img/brand/logo-ro
 
 	<div class="site-header__mobile-nav" data-mobile-nav>
 		<a href="<?php echo esc_url( home_url( '/agenda/' ) ); ?>">Agenda</a>
-		<a href="<?php echo esc_url( home_url( '/humor/' ) ); ?>">Humor</a>
-		<a href="<?php echo esc_url( home_url( '/escena/' ) ); ?>">Escena</a>
-		<a href="<?php echo esc_url( home_url( '/sesiones/' ) ); ?>">Sesiones</a>
-		<a href="<?php echo esc_url( home_url( '/musica/' ) ); ?>">Música</a>
 		<a href="<?php echo esc_url( home_url( '/la-sala/' ) ); ?>">La Sala</a>
 		<a href="<?php echo esc_url( home_url( '/historico/' ) ); ?>">Histórico</a>
 		<a href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>">Contacto</a>

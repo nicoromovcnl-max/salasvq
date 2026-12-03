@@ -52,9 +52,6 @@ $url_chandrio     = salasvq_option( 'url_chandrio', '#' );
 			} else {
 				?>
 				<a href="<?php echo esc_url( home_url( '/agenda/' ) ); ?>">Agenda</a>
-				<a href="<?php echo esc_url( home_url( '/humor/' ) ); ?>">Humor</a>
-				<a href="<?php echo esc_url( home_url( '/escena/' ) ); ?>">Escena</a>
-				<a href="<?php echo esc_url( home_url( '/musica/' ) ); ?>">Música</a>
 				<a href="<?php echo esc_url( home_url( '/la-sala/' ) ); ?>">La Sala</a>
 				<a href="<?php echo esc_url( home_url( '/historico/' ) ); ?>">Histórico</a>
 				<a href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>">Contacto</a>
