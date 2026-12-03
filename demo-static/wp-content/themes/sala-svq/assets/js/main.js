@@ -321,6 +321,25 @@
 	// shows en la portada. Cada cambio se resuelve desde bloques de píxel
 	// grandes hasta nitidez, dibujado en un <canvas> (patrón de 21st.dev
 	// "pixelated image reveal", reimplementado sin librerías).
+	// Foco de escenario en el hero: la capa sólida de "LA SALA" tiene un
+	// agujero que sigue al cursor (variables --mx/--my) y deja ver el
+	// contorno de debajo.
+	function initHeroFoco() {
+		var escena = document.querySelector("[data-hero-foco]");
+		if (!escena) return;
+		if (window.matchMedia && window.matchMedia("(hover: none)").matches) return;
+		var hero = escena.closest(".hero") || escena;
+		hero.addEventListener("pointermove", function (e) {
+			var r = escena.getBoundingClientRect();
+			escena.style.setProperty("--mx", (e.clientX - r.left) + "px");
+			escena.style.setProperty("--my", (e.clientY - r.top) + "px");
+		});
+		hero.addEventListener("pointerleave", function () {
+			escena.style.setProperty("--mx", "-9999px");
+			escena.style.setProperty("--my", "-9999px");
+		});
+	}
+
 	function initHeroPixelReveal() {
 		var figure = document.querySelector(".hero__figure[data-rotate-images]");
 		if (!figure) return;
@@ -489,5 +508,6 @@
 		initHeroParallax();
 		initFlashlightText();
 		initHeroPixelReveal();
+		initHeroFoco();
 	});
 })();
