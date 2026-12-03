@@ -271,6 +271,7 @@ function salasvq_normalize_evento( $post ) {
 		'estado'    => get_field( 'estado_evento', $post->ID ) ?: 'Entradas disponibles',
 		'imagen'    => get_the_post_thumbnail_url( $post, 'evento-card' ) ?: salasvq_demo_photo( 'singer-portrait-1', 'evento-1.svg' ),
 		'url'       => get_permalink( $post ),
+		'entradas'  => get_field( 'url_entradas', $post->ID ) ?: '',
 	);
 }
 

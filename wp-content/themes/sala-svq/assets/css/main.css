@@ -287,7 +287,7 @@ body {
 	opacity: 0.55;
 	display: block;
 	padding: 0;
-	margin: 0 var(--gutter) 1.5rem;
+	margin: 0 0 1.5rem;
 }
 
 /* ==========================================================================
@@ -3318,4 +3318,347 @@ body {
    texto pequeño: tono más oscuro del mismo rojo. */
 .event-card .event-card__cat {
 	color: #c00d0d;
+}
+
+/* ==========================================================================
+   Hero "rata": LA SALA gigante + rata que se asoma + SVQ en rojo
+   ========================================================================== */
+.hero--rata {
+	max-width: none;
+	padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) clamp(2.5rem, 5vw, 4rem);
+	position: relative;
+	overflow: hidden;
+}
+
+.hero-rata__escena {
+	--mx: -9999px;
+	--my: -9999px;
+	position: relative;
+	font-family: var(--font-display);
+	font-size: clamp(5.5rem, 21vw, 19rem);
+	line-height: 0.8;
+	text-align: center;
+	text-transform: uppercase;
+	user-select: none;
+	padding-top: 0.55em;
+}
+
+.hero-rata__muro {
+	position: relative;
+}
+
+.hero-rata__titular {
+	position: relative;
+	z-index: 2;
+	white-space: nowrap;
+	color: var(--paper);
+	letter-spacing: -0.01em;
+	-webkit-mask-image: radial-gradient(circle 9rem at var(--mx) var(--my), transparent 96%, #000 100%);
+	mask-image: radial-gradient(circle 9rem at var(--mx) var(--my), transparent 96%, #000 100%);
+}
+
+/* Debajo de la capa sólida; solo se ve dentro del foco del cursor. */
+.hero-rata__titular--contorno {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	color: transparent;
+	-webkit-text-stroke: 2px var(--yellow);
+	-webkit-mask-image: radial-gradient(circle 9rem at var(--mx) var(--my), #000 96%, transparent 100%);
+	mask-image: radial-gradient(circle 9rem at var(--mx) var(--my), #000 96%, transparent 100%);
+}
+
+.hero-rata__titular--svq {
+	color: var(--yellow);
+	-webkit-mask-image: none;
+	mask-image: none;
+	margin-top: 0.06em;
+}
+
+/* La rata vive en una ventana cuyo borde inferior es el canto superior
+   de las letras: al subir parece asomarse por detrás de "LA SALA". */
+.hero-rata__asoma {
+	position: absolute;
+	z-index: 3;
+	left: 57%;
+	bottom: calc(100% - 0.1em);
+	width: 0.55em;
+	aspect-ratio: 498 / 541;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.hero-rata__rata {
+	display: block;
+	width: 100%;
+	height: auto;
+	transform: translateY(100%);
+	transform-origin: 50% 100%;
+	animation: hero-asoma 9s cubic-bezier(0.34, 1.3, 0.64, 1) infinite 1.2s;
+}
+
+@keyframes hero-asoma {
+	0%   { transform: translateY(100%) rotate(0deg); }
+	8%   { transform: translateY(0) rotate(0deg); }
+	20%  { transform: translateY(0) rotate(-6deg); }
+	32%  { transform: translateY(0) rotate(5deg); }
+	44%  { transform: translateY(2%) rotate(0deg); }
+	56%  { transform: translateY(100%) rotate(0deg); }
+	100% { transform: translateY(100%) rotate(0deg); }
+}
+
+.hero-rata__pie {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 2rem;
+	margin-top: clamp(1.5rem, 3vw, 2.5rem);
+	max-width: var(--container);
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.hero-rata__intro .hero__kicker {
+	max-width: 32ch;
+	line-height: 1.5;
+}
+
+/* Tarjeta del próximo show como una entrada: crema, muescas troqueladas. */
+.hero-rata__proximo {
+	display: grid;
+	gap: 0.2rem;
+	min-width: 17rem;
+	padding: 1.1rem 1.4rem 1.1rem 1.8rem;
+	background: var(--paper);
+	color: var(--black);
+	-webkit-mask-image: radial-gradient(circle 0.6rem at 0 50%, transparent 98%, #000 100%);
+	mask-image: radial-gradient(circle 0.6rem at 0 50%, transparent 98%, #000 100%);
+	transition: transform 0.25s var(--ease);
+}
+
+.hero-rata__proximo:hover {
+	transform: translateY(-3px) rotate(-1deg);
+}
+
+.hero-rata__proximo-label,
+.hero-rata__proximo-cta {
+	font-size: var(--fs-small);
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.hero-rata__proximo-label {
+	color: #c00d0d;
+}
+
+.hero-rata__proximo-fecha,
+.hero-rata__proximo-titulo {
+	font-family: var(--font-display);
+	text-transform: uppercase;
+	line-height: 0.95;
+}
+
+.hero-rata__proximo-fecha {
+	font-size: 2.4rem;
+}
+
+.hero-rata__proximo-titulo {
+	font-size: 1.4rem;
+}
+
+.hero-rata__proximo-meta {
+	font-size: var(--fs-small);
+	opacity: 0.7;
+	margin-bottom: 0.4rem;
+}
+
+@media (max-width: 760px) {
+	.hero-rata__pie { flex-direction: column; align-items: stretch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero-rata__rata { animation: none; transform: none; }
+}
+
+/* ==========================================================================
+   Página Entradas
+   ========================================================================== */
+.entradas-hero__inner {
+	max-width: var(--container);
+	margin: 0 auto;
+	padding: clamp(3rem, 7vw, 6rem) var(--gutter) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.entradas-hero__titular {
+	font-family: var(--font-display);
+	font-size: var(--fs-display-xl);
+	line-height: 0.85;
+	text-transform: uppercase;
+	margin: 0.4rem 0 1.25rem;
+}
+
+.entradas-hero__texto {
+	max-width: 44ch;
+	font-size: var(--fs-body-lg);
+	opacity: 0.85;
+}
+
+.ticket-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 1.1rem;
+}
+
+/* Entrada de papel: crema, línea de corte punteada antes del talón y
+   muescas semicirculares en el corte (máscara radial arriba y abajo). */
+.ticket {
+	--corte: 11rem;
+	display: grid;
+	grid-template-columns: 6.5rem 1fr var(--corte);
+	align-items: stretch;
+	background: var(--paper);
+	color: var(--black);
+	-webkit-mask-image:
+		radial-gradient(circle 0.7rem at calc(100% - var(--corte)) 0, transparent 98%, #000 100%),
+		radial-gradient(circle 0.7rem at calc(100% - var(--corte)) 100%, transparent 98%, #000 100%);
+	-webkit-mask-composite: source-in;
+	mask-image:
+		radial-gradient(circle 0.7rem at calc(100% - var(--corte)) 0, transparent 98%, #000 100%),
+		radial-gradient(circle 0.7rem at calc(100% - var(--corte)) 100%, transparent 98%, #000 100%);
+	mask-composite: intersect;
+	transition: transform 0.25s var(--ease);
+}
+
+.ticket:hover {
+	transform: translateX(4px) rotate(-0.4deg);
+}
+
+.ticket__fecha {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	background: var(--yellow);
+	color: var(--black);
+	font-family: var(--font-display);
+	text-transform: uppercase;
+	line-height: 0.9;
+	padding: 1rem 0.5rem;
+}
+
+.ticket__dia { font-size: 2.8rem; }
+.ticket__mes { font-size: 1rem; letter-spacing: 0.08em; }
+
+.ticket__cuerpo {
+	padding: 1.1rem 1.5rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.ticket .event-card__cat { color: #c00d0d; }
+
+.ticket__titulo {
+	font-family: var(--font-display);
+	font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+	line-height: 0.95;
+	text-transform: uppercase;
+	margin: 0 0 0.35rem;
+}
+
+.ticket__meta {
+	font-size: var(--fs-small);
+	opacity: 0.75;
+	margin: 0;
+}
+
+.ticket__talon {
+	border-left: 2px dashed rgba(12, 12, 12, 0.35);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+	padding: 1rem;
+}
+
+.ticket__precio {
+	font-family: var(--font-display);
+	font-size: 2rem;
+	line-height: 1;
+}
+
+.ticket__btn {
+	display: inline-block;
+	background: var(--black);
+	color: var(--paper);
+	font-size: var(--fs-small);
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	padding: 0.65em 1.1em;
+	white-space: nowrap;
+	transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+a.ticket__btn:hover {
+	background: var(--yellow);
+	color: var(--black);
+}
+
+.ticket__btn--off {
+	background: transparent;
+	color: var(--black);
+	border: 1.5px solid var(--black);
+	opacity: 0.6;
+}
+
+.ticket.is-agotado {
+	opacity: 0.55;
+}
+
+.ticket.is-agotado:hover {
+	transform: none;
+}
+
+.entradas-info__grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: clamp(1.25rem, 3vw, 2.5rem);
+	margin: 1.5rem 0 0;
+}
+
+.entradas-info__grid dt {
+	font-size: var(--fs-small);
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--yellow);
+	margin-bottom: 0.5rem;
+}
+
+.entradas-info__grid dd {
+	margin: 0;
+	line-height: 1.55;
+	opacity: 0.85;
+}
+
+.entradas-info__grid a {
+	text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+	.ticket {
+		--corte: 7.5rem;
+		grid-template-columns: 4.5rem 1fr var(--corte);
+	}
+	.ticket__dia { font-size: 2rem; }
+	.ticket__cuerpo { padding: 0.9rem; }
+	.ticket__precio { font-size: 1.4rem; }
+	.ticket__talon { padding: 0.75rem 0.5rem; }
+	.ticket__btn { font-size: 0.62rem; letter-spacing: 0.04em; padding: 0.6em 0.7em; }
+	.entradas-info__grid { grid-template-columns: 1fr 1fr; }
 }

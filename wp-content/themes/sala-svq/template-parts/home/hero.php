@@ -1,8 +1,10 @@
 <?php
 /**
  * Componente: Hero.
+ * "LA SALA" gigante con la rata asomándose por encima de las letras de vez
+ * en cuando, y "SVQ" en rojo debajo. Un foco que sigue al cursor vuelve
+ * "LA SALA" contorno (data-hero-foco). Debajo, el próximo show.
  * Recibe $section (array normalizado del flexible content 'hero').
- * Preparado para admitir variantes futuras vía $section['variante'].
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -13,55 +15,44 @@ if ( isset( $args ) && is_array( $args ) ) {
 	extract( $args, EXTR_SKIP );
 }
 
-$kicker   = $section['kicker'] ?? 'SEVILLA EN DIRECTO';
-$titular  = $section['titular'] ?? "HUMOR\nESCENA\nMÚSICA";
-$texto    = $section['texto'] ?? 'Un espacio cercano y sin filtros para la música, el humor, la improvisación y otras formas de encuentro en el corazón de Sevilla.';
+$kicker    = $section['kicker'] ?? 'Sala de conciertos, humor y escena · Pumarejo, Sevilla';
 $cta_texto = $section['cta_texto'] ?? 'Ver agenda';
 $cta_url   = ! empty( $section['cta_url'] ) ? $section['cta_url'] : home_url( '/agenda/' );
-$imagen    = ! empty( $section['imagen'] ) ? $section['imagen'] : salasvq_demo_photo( 'singer-portrait-1', 'hero.svg' );
 
-$lineas = array_filter( array_map( 'trim', explode( "\n", $titular ) ) );
-
-// Fotos de los próximos shows para el ciclo de imágenes del hero (efecto
-// "pixelated image reveal"): la principal + 2-3 siguientes eventos, sin
-// repetir la misma imagen dos veces seguidas.
-$rotacion = array( $imagen );
-foreach ( salasvq_get_eventos( array( 'limit' => 4 ) )['items'] as $ev_rot ) {
-	if ( ! empty( $ev_rot['imagen'] ) && ! in_array( $ev_rot['imagen'], $rotacion, true ) ) {
-		$rotacion[] = $ev_rot['imagen'];
-	}
-	if ( count( $rotacion ) >= 4 ) {
-		break;
-	}
-}
+$proximos = salasvq_get_eventos( array( 'limit' => 1 ) );
+$proximo  = $proximos['items'][0] ?? null;
 ?>
-<section class="hero" data-component="hero">
-	<div class="hero__grid">
-		<div class="hero__copy">
-			<p class="hero__kicker"><?php echo esc_html( $kicker ); ?></p>
+<section class="hero hero--rata" data-component="hero">
+	<h1 class="sr-only">La Sala SVQ</h1>
 
-			<div class="hero__titular-wrap">
-				<h1 class="hero__titular">
-					<?php foreach ( $lineas as $linea ) : ?>
-						<span class="hero__titular-line"><?php echo esc_html( $linea ); ?></span>
-					<?php endforeach; ?>
-				</h1>
+	<div class="hero-rata__escena" data-hero-foco aria-hidden="true">
+		<div class="hero-rata__muro">
+			<div class="hero-rata__asoma">
+				<img class="hero-rata__rata" src="<?php echo esc_url( SALASVQ_URI . '/assets/img/mascota/rata-asoma.png' ); ?>" alt="" width="498" height="541">
 			</div>
+			<div class="hero-rata__titular">LA SALA</div>
+			<div class="hero-rata__titular hero-rata__titular--contorno">LA SALA</div>
+		</div>
+		<div class="hero-rata__titular hero-rata__titular--svq">SVQ</div>
+	</div>
 
-			<p class="hero__texto"><?php echo esc_html( $texto ); ?></p>
-
+	<div class="hero-rata__pie">
+		<div class="hero-rata__intro">
+			<p class="hero__kicker"><?php echo esc_html( $kicker ); ?></p>
 			<a class="btn btn--outline" href="<?php echo esc_url( $cta_url ); ?>">
 				<span><?php echo esc_html( $cta_texto ); ?></span>
 				<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h11M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg>
 			</a>
 		</div>
 
-		<div class="hero__media">
-			<figure class="hero__figure" data-rotate-images='<?php echo esc_attr( wp_json_encode( array_slice( $rotacion, 1 ) ) ); ?>'>
-				<img src="<?php echo esc_url( $imagen ); ?>" alt="" loading="eager">
-				<span class="hero__figure-tab"></span>
-			</figure>
-
-		</div>
+		<?php if ( $proximo ) : ?>
+			<a class="hero-rata__proximo" href="<?php echo esc_url( $proximo['url'] ); ?>">
+				<span class="hero-rata__proximo-label">Próximo show</span>
+				<span class="hero-rata__proximo-fecha"><?php echo esc_html( $proximo['fecha_dia'] . ' ' . $proximo['fecha_mes'] ); ?></span>
+				<span class="hero-rata__proximo-titulo"><?php echo esc_html( $proximo['titulo'] ); ?></span>
+				<span class="hero-rata__proximo-meta"><?php echo esc_html( trim( $proximo['hora'] . ( ! empty( $proximo['precio'] ) ? ' · ' . $proximo['precio'] : '' ) ) ); ?></span>
+				<span class="hero-rata__proximo-cta">Entradas &rarr;</span>
+			</a>
+		<?php endif; ?>
 	</div>
 </section>
