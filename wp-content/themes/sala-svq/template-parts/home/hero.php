@@ -25,6 +25,24 @@ $proximo  = $proximos['items'][0] ?? null;
 <section class="hero hero--rata" data-component="hero">
 	<h1 class="sr-only">La Sala SVQ</h1>
 
+	<?php
+	// Ilustraciones de fondo: se añaden más soltando ilustracion-N.jpg en
+	// assets/img/hero/; con una sola, solo hace el zoom lento.
+	$slides = glob( SALASVQ_DIR . '/assets/img/hero/ilustracion-*.jpg' ) ?: array();
+	sort( $slides );
+	$n_slides = max( 1, count( $slides ) );
+	// Cada imagen ocupa 1/n del ciclo con un fundido corto de entrada y salida.
+	$tramo = 100 / $n_slides;
+	?>
+	<?php if ( $n_slides > 1 ) : ?>
+		<style>@keyframes hero-slide{0%{opacity:0}<?php echo esc_html( round( $tramo * 0.15, 2 ) ); ?>%{opacity:1}<?php echo esc_html( round( $tramo, 2 ) ); ?>%{opacity:1}<?php echo esc_html( round( $tramo * 1.15, 2 ) ); ?>%{opacity:0}100%{opacity:0}}</style>
+	<?php endif; ?>
+	<div class="hero-slides" aria-hidden="true" style="--n:<?php echo (int) max( 1, count( $slides ) ); ?>">
+		<?php foreach ( $slides as $i => $ruta ) : ?>
+			<img class="hero-slides__img" style="--i:<?php echo (int) $i; ?>" src="<?php echo esc_url( SALASVQ_URI . '/assets/img/hero/' . basename( $ruta ) ); ?>" alt="" <?php echo 0 === $i ? 'fetchpriority="high"' : 'loading="lazy"'; ?>>
+		<?php endforeach; ?>
+	</div>
+
 	<div class="hero-rata__escena" data-hero-foco aria-hidden="true">
 		<div class="hero-rata__muro">
 			<div class="hero-rata__titular">LA SALA</div>
