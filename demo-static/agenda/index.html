@@ -103,181 +103,52 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </section>
 
 <section class="section band--light cartelera agenda-list" data-component="agenda-list">
-	<nav class="filter-bar filter-bar--wide" data-filter-bar aria-label="Filtrar eventos por categoría">
-		<span class="filter-bar__label">Filtrar por:</span>
-					<button type="button" class="filter-bar__item is-active" data-filter="todos">
-				TODOS			</button>
-					<button type="button" class="filter-bar__item" data-filter="escena">
-				ESCENA			</button>
-					<button type="button" class="filter-bar__item" data-filter="humor">
-				HUMOR			</button>
-					<button type="button" class="filter-bar__item" data-filter="impro">
-				IMPRO			</button>
-					<button type="button" class="filter-bar__item" data-filter="musica">
-				MÚSICA			</button>
-					<button type="button" class="filter-bar__item" data-filter="otros">
-				OTROS			</button>
-					<button type="button" class="filter-bar__item" data-filter="sesiones">
-				SESIONES			</button>
-			</nav>
+	<div class="explorador" data-entradas-toolbar>
+	<div class="explorador__tipos" role="group" aria-label="Filtrar por tipo de show">
+		<button type="button" class="explorador__tipo is-active" data-f-tipo="todos">Todo <sup>1</sup></button>
+					<button type="button" class="explorador__tipo" data-f-tipo="humor">Comedia <sup>1</sup></button>
+			</div>
+	<div class="explorador__barra">
+		<label class="explorador__mes">
+			<span class="sr-only">Mes</span>
+			<select data-f-mes>
+				<option value="todos">Todos los meses</option>
+									<option value="2026-12">Diciembre 2026</option>
+							</select>
+		</label>
+		<label class="explorador__switch">
+			<input type="checkbox" data-f-disponibles>
+			<span class="explorador__switch-ui" aria-hidden="true"></span>
+			Solo con entradas
+		</label>
+		<div class="explorador__vista" role="group" aria-label="Vista">
+			<button type="button" class="vista-btn is-active" data-vista="lista" aria-pressed="true">
+				<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14" stroke="currentColor" stroke-width="2"/></svg> Lista
+			</button>
+			<button type="button" class="vista-btn" data-vista="calendario" aria-pressed="false">
+				<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2.5" width="14" height="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M1 6.5h14M5 1v3M11 1v3" stroke="currentColor" stroke-width="2"/></svg> Calendario
+			</button>
+		</div>
+	</div>
+</div>
+<p class="entradas-vacio" data-entradas-vacio hidden>No hay shows con esos filtros.</p>
 
-			<p class="demo-notice">Contenido de ejemplo — se sustituirá por eventos reales gestionados desde WordPress.</p>
 	
-	<ol class="cartelera__lista" data-events-grid>
-					<li class="cartelera__fila agenda-cartelera__item" data-category="musica">
-				<a class="cartelera__link" href="index.html#">
+	<ol class="cartelera__lista" data-vista-panel="lista">
+					<li class="cartelera__fila" data-tipo="humor" data-mes="2026-12" data-disponible="1">
+				<a class="cartelera__link" href="https://ticketeala.com/eventos/tu-decides/">
 					<span class="cartelera__fecha">
-						<span class="cartelera__dia">17</span>
+						<span class="cartelera__dia">26</span>
 						<span class="cartelera__mes">DIC</span>
 					</span>
 					<span class="cartelera__show">
-						<span class="cartelera__cat">Música</span>
-						<span class="cartelera__titulo">Los Estanques</span>
-													<span class="cartelera__sub">Concierto especial</span>
+						<span class="cartelera__cat">Comedia</span>
+						<span class="cartelera__titulo">Tu decides</span>
+													<span class="cartelera__sub">Dos cómicos y el vídeo viral definitivo</span>
 											</span>
 					<span class="cartelera__meta">
-						<span>21:00 h</span>
-						<span class="cartelera__precio">16 €</span>
-					</span>
-					<span class="cartelera__estado">
-						Entradas &rarr;
-					</span>
-				</a>
-			</li>
-					<li class="cartelera__fila agenda-cartelera__item" data-category="humor">
-				<a class="cartelera__link" href="index.html#">
-					<span class="cartelera__fecha">
-						<span class="cartelera__dia">24</span>
-						<span class="cartelera__mes">DIC</span>
-					</span>
-					<span class="cartelera__show">
-						<span class="cartelera__cat">Humor</span>
-						<span class="cartelera__titulo">Galder Varas</span>
-													<span class="cartelera__sub">Nuevo show</span>
-											</span>
-					<span class="cartelera__meta">
-						<span>20:30 h</span>
-						<span class="cartelera__precio">18 €</span>
-					</span>
-					<span class="cartelera__estado">
-						Entradas &rarr;
-					</span>
-				</a>
-			</li>
-					<li class="cartelera__fila agenda-cartelera__item" data-category="sesiones">
-				<a class="cartelera__link" href="index.html#">
-					<span class="cartelera__fecha">
-						<span class="cartelera__dia">31</span>
-						<span class="cartelera__mes">DIC</span>
-					</span>
-					<span class="cartelera__show">
-						<span class="cartelera__cat">Sesiones</span>
-						<span class="cartelera__titulo">Club SVQ</span>
-													<span class="cartelera__sub">Vinilos toda la noche</span>
-											</span>
-					<span class="cartelera__meta">
-						<span>23:00 h</span>
+						<span>19:00 h</span>
 						<span class="cartelera__precio">10 €</span>
-					</span>
-					<span class="cartelera__estado">
-						Últimas entradas &rarr;
-					</span>
-				</a>
-			</li>
-					<li class="cartelera__fila agenda-cartelera__item" data-category="impro">
-				<a class="cartelera__link" href="index.html#">
-					<span class="cartelera__fecha">
-						<span class="cartelera__dia">07</span>
-						<span class="cartelera__mes">ENE</span>
-					</span>
-					<span class="cartelera__show">
-						<span class="cartelera__cat">Impro</span>
-						<span class="cartelera__titulo">Impro Sevilla</span>
-													<span class="cartelera__sub">Historias que no existían</span>
-											</span>
-					<span class="cartelera__meta">
-						<span>20:30 h</span>
-						<span class="cartelera__precio">12 €</span>
-					</span>
-					<span class="cartelera__estado">
-						Entradas &rarr;
-					</span>
-				</a>
-			</li>
-					<li class="cartelera__fila agenda-cartelera__item is-agotado" data-category="musica">
-				<a class="cartelera__link" href="index.html#">
-					<span class="cartelera__fecha">
-						<span class="cartelera__dia">14</span>
-						<span class="cartelera__mes">ENE</span>
-					</span>
-					<span class="cartelera__show">
-						<span class="cartelera__cat">Música</span>
-						<span class="cartelera__titulo">Ruido Local</span>
-													<span class="cartelera__sub">Bandas emergentes de Sevilla</span>
-											</span>
-					<span class="cartelera__meta">
-						<span>21:00 h</span>
-						<span class="cartelera__precio">10 €</span>
-					</span>
-					<span class="cartelera__estado">
-						Agotado &rarr;
-					</span>
-				</a>
-			</li>
-					<li class="cartelera__fila agenda-cartelera__item" data-category="escena">
-				<a class="cartelera__link" href="index.html#">
-					<span class="cartelera__fecha">
-						<span class="cartelera__dia">21</span>
-						<span class="cartelera__mes">ENE</span>
-					</span>
-					<span class="cartelera__show">
-						<span class="cartelera__cat">Escena</span>
-						<span class="cartelera__titulo">La Tangente</span>
-													<span class="cartelera__sub">Performance en vivo</span>
-											</span>
-					<span class="cartelera__meta">
-						<span>20:30 h</span>
-						<span class="cartelera__precio">14 €</span>
-					</span>
-					<span class="cartelera__estado">
-						Próximamente &rarr;
-					</span>
-				</a>
-			</li>
-					<li class="cartelera__fila agenda-cartelera__item" data-category="humor">
-				<a class="cartelera__link" href="index.html#">
-					<span class="cartelera__fecha">
-						<span class="cartelera__dia">28</span>
-						<span class="cartelera__mes">ENE</span>
-					</span>
-					<span class="cartelera__show">
-						<span class="cartelera__cat">Humor</span>
-						<span class="cartelera__titulo">Noche de Micro Abierto</span>
-													<span class="cartelera__sub">Cómicos nuevos, cinco minutos cada uno</span>
-											</span>
-					<span class="cartelera__meta">
-						<span>21:30 h</span>
-						<span class="cartelera__precio">6 €</span>
-					</span>
-					<span class="cartelera__estado">
-						Entradas &rarr;
-					</span>
-				</a>
-			</li>
-					<li class="cartelera__fila agenda-cartelera__item" data-category="musica">
-				<a class="cartelera__link" href="index.html#">
-					<span class="cartelera__fecha">
-						<span class="cartelera__dia">04</span>
-						<span class="cartelera__mes">FEB</span>
-					</span>
-					<span class="cartelera__show">
-						<span class="cartelera__cat">Música</span>
-						<span class="cartelera__titulo">Trío Alameda</span>
-													<span class="cartelera__sub">Jazz en formato íntimo</span>
-											</span>
-					<span class="cartelera__meta">
-						<span>21:00 h</span>
-						<span class="cartelera__precio">15 €</span>
 					</span>
 					<span class="cartelera__estado">
 						Entradas &rarr;
@@ -286,6 +157,127 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 			</li>
 			</ol>
 
+			<div class="calendario" data-vista-panel="calendario" hidden>
+			<div class="calendario__nav">
+				<button type="button" class="calendario__flecha" data-cal-prev aria-label="Mes anterior">&larr;</button>
+				<span class="calendario__mes" data-cal-titulo></span>
+				<button type="button" class="calendario__flecha" data-cal-next aria-label="Mes siguiente">&rarr;</button>
+			</div>
+							<div class="calendario__rejilla" data-cal-mes="2026-12" data-cal-nombre="Diciembre 2026" hidden>
+											<span class="calendario__dow">L</span>
+											<span class="calendario__dow">M</span>
+											<span class="calendario__dow">X</span>
+											<span class="calendario__dow">J</span>
+											<span class="calendario__dow">V</span>
+											<span class="calendario__dow">S</span>
+											<span class="calendario__dow">D</span>
+																<span class="calendario__dia is-vacio" aria-hidden="true"></span>
+																<div class="calendario__dia es-pasado">
+							<span class="calendario__num">1</span>
+													</div>
+											<div class="calendario__dia es-pasado">
+							<span class="calendario__num">2</span>
+													</div>
+											<div class="calendario__dia es-pasado">
+							<span class="calendario__num">3</span>
+													</div>
+											<div class="calendario__dia es-pasado">
+							<span class="calendario__num">4</span>
+													</div>
+											<div class="calendario__dia es-pasado">
+							<span class="calendario__num">5</span>
+													</div>
+											<div class="calendario__dia es-pasado">
+							<span class="calendario__num">6</span>
+													</div>
+											<div class="calendario__dia es-pasado">
+							<span class="calendario__num">7</span>
+													</div>
+											<div class="calendario__dia es-pasado">
+							<span class="calendario__num">8</span>
+													</div>
+											<div class="calendario__dia es-pasado">
+							<span class="calendario__num">9</span>
+													</div>
+											<div class="calendario__dia es-pasado">
+							<span class="calendario__num">10</span>
+													</div>
+											<div class="calendario__dia es-hoy">
+							<span class="calendario__num">11</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">12</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">13</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">14</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">15</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">16</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">17</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">18</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">19</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">20</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">21</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">22</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">23</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">24</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">25</span>
+													</div>
+											<div class="calendario__dia tiene-show">
+							<span class="calendario__num">26</span>
+															<a class="calendario__show" href="https://ticketeala.com/eventos/tu-decides/" target="_blank" rel="noopener" data-tipo="humor" data-disponible="1">
+									<span class="calendario__show-cat">Comedia · 19:00 h</span>
+									<span class="calendario__show-titulo">Tu decides</span>
+									<span class="calendario__show-precio">10 €</span>
+								</a>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">27</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">28</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">29</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">30</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">31</span>
+													</div>
+																<span class="calendario__dia is-vacio" aria-hidden="true"></span>
+											<span class="calendario__dia is-vacio" aria-hidden="true"></span>
+											<span class="calendario__dia is-vacio" aria-hidden="true"></span>
+									</div>
+					</div>
+
+			<div class="agenda-list__pagination">
+					</div>
 	</section>
 
 	</main>
@@ -340,15 +332,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <div class="mascota-faller" aria-hidden="true">
 	<div class="mascota-faller__sprite" style="background-image:url('../wp-content/themes/sala-svq/assets/img/mascota/rata-paraguas-sheet.png')"></div>
 </div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-	<filter id="rata-motion-blur" x="-20%" y="-60%" width="140%" height="220%">
-		<feGaussianBlur in="SourceGraphic" stdDeviation="0 14" result="estela"/>
-		<feOffset in="estela" dy="-18" result="estelaArriba"/>
-		<feColorMatrix in="estelaArriba" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .55 0" result="estelaSuave"/>
-		<feGaussianBlur in="SourceGraphic" stdDeviation="0 2.5" result="cuerpo"/>
-		<feMerge><feMergeNode in="estelaSuave"/><feMergeNode in="cuerpo"/></feMerge>
-	</filter>
-</svg>
 
 	<script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/sala-svq/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}

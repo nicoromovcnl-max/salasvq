@@ -8,7 +8,7 @@
 get_header();
 
 $paged    = max( 1, get_query_var( 'paged' ) ? get_query_var( 'paged' ) : 1 );
-$eventos  = salasvq_get_eventos( array( 'limit' => 12 ) );
+$eventos  = salasvq_get_eventos( array( 'limit' => 40 ) );
 $categorias = salasvq_get_categorias();
 
 $filtros = array_merge(
@@ -33,25 +33,18 @@ $filtros = array_merge(
 </section>
 
 <section class="section band--light cartelera agenda-list" data-component="agenda-list">
-	<nav class="filter-bar filter-bar--wide" data-filter-bar aria-label="Filtrar eventos por categoría">
-		<span class="filter-bar__label">Filtrar por:</span>
-		<?php foreach ( $filtros as $i => $filtro ) : ?>
-			<button type="button" class="filter-bar__item<?php echo 0 === $i ? ' is-active' : ''; ?>" data-filter="<?php echo esc_attr( $filtro['slug'] ); ?>">
-				<?php echo esc_html( mb_strtoupper( $filtro['label'] ) ); ?>
-			</button>
-		<?php endforeach; ?>
-	</nav>
+	<?php get_template_part( 'template-parts/event/explorador-filtros', null, array( 'eventos' => $eventos['items'] ) ); ?>
 
 	<?php if ( ! empty( $eventos['is_demo'] ) ) : ?>
 		<p class="demo-notice">Contenido de ejemplo — se sustituirá por eventos reales gestionados desde WordPress.</p>
 	<?php endif; ?>
 
-	<ol class="cartelera__lista" data-events-grid>
+	<ol class="cartelera__lista" data-vista-panel="lista">
 		<?php foreach ( $eventos['items'] as $evento ) :
 			$estado      = $evento['estado'] ?? '';
 			$estado_slug = sanitize_html_class( remove_accents( strtolower( str_replace( ' ', '-', $estado ) ) ) );
 			?>
-			<li class="cartelera__fila agenda-cartelera__item<?php echo 'agotado' === $estado_slug ? ' is-agotado' : ''; ?>" data-category="<?php echo esc_attr( $evento['categoria']['slug'] ); ?>">
+			<li class="cartelera__fila<?php echo 'agotado' === $estado_slug ? ' is-agotado' : ''; ?>" data-tipo="<?php echo esc_attr( $evento['categoria']['slug'] ); ?>" data-mes="<?php echo esc_attr( substr( $evento['fecha_iso'] ?? '', 0, 7 ) ); ?>" data-disponible="<?php echo in_array( $estado_slug, array( 'agotado', 'proximamente' ), true ) ? '0' : '1'; ?>">
 				<a class="cartelera__link" href="<?php echo esc_url( $evento['url'] ); ?>">
 					<span class="cartelera__fecha">
 						<span class="cartelera__dia"><?php echo esc_html( $evento['fecha_dia'] ); ?></span>
@@ -75,6 +68,8 @@ $filtros = array_merge(
 			</li>
 		<?php endforeach; ?>
 	</ol>
+
+	<?php get_template_part( 'template-parts/event/explorador-calendario', null, array( 'eventos' => $eventos['items'], 'general_url' => salasvq_option( 'url_ticketeala', salasvq_option( 'entradas_url', '#' ) ) ) ); ?>
 
 	<?php if ( empty( $eventos['is_demo'] ) ) : ?>
 		<div class="agenda-list__pagination">

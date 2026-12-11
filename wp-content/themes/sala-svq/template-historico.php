@@ -26,7 +26,7 @@ $eventos = salasvq_get_eventos(
 
 <section class="hist" data-component="historico-list">
 	<?php if ( ! empty( $eventos['is_demo'] ) ) : ?>
-		<p class="demo-notice">Contenido de ejemplo — aquí irán los carteles reales de cada show.</p>
+		<p class="demo-notice">Los carteles marcados como «ejemplo» son de relleno hasta cargar el archivo completo.</p>
 	<?php endif; ?>
 	<?php if ( empty( $eventos['items'] ) ) : ?>
 		<p>Todavía no hay eventos pasados registrados.</p>
@@ -40,10 +40,11 @@ $eventos = salasvq_get_eventos(
 				<h2 class="hist__anio-num"><?php echo esc_html( $anio ); ?></h2>
 				<ul class="hist__muro">
 					<?php foreach ( $lista as $ev ) : ?>
-						<li class="hist__cartel">
+						<li class="hist__cartel<?php echo ! empty( $ev['ejemplo'] ) ? ' is-ejemplo' : ''; ?>">
 							<a href="<?php echo esc_url( $ev['url'] ); ?>">
 								<img src="<?php echo esc_url( $ev['imagen'] ); ?>" alt="Cartel de <?php echo esc_attr( $ev['titulo'] ); ?>" loading="lazy">
 								<span class="hist__titulo"><?php echo esc_html( $ev['titulo'] ); ?></span>
+								<?php if ( ! empty( $ev['ejemplo'] ) ) : ?><span class="hist__ejemplo">Ejemplo</span><?php endif; ?>
 								<span class="hist__fecha"><?php echo esc_html( ltrim( $ev['fecha_dia'], '0' ) . ' ' . $ev['fecha_mes'] ); ?></span>
 							</a>
 						</li>

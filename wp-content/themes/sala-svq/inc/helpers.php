@@ -72,6 +72,48 @@ function salasvq_demo_categorias() {
 /**
  * Eventos demo. SOLO PLACEHOLDER — nunca presentar como programación real.
  */
+/**
+ * Eventos reales de La Sala publicados en Ticketeala (canal oficial).
+ * Copia local hasta que se den de alta como CPT evento en WordPress.
+ */
+function salasvq_ticketeala_eventos() {
+	$lista = array(
+		array(
+			'id'        => 'tk-tu-decides',
+			'titulo'    => 'Tu decides',
+			'subtitulo' => 'Dos cómicos y el vídeo viral definitivo',
+			'categoria' => array( 'slug' => 'humor', 'label' => 'Comedia', 'color' => 'pink' ),
+			'fecha_iso' => '2026-12-26',
+			'hora'      => '19:00 h',
+			'precio'    => '10 €',
+			'estado'    => 'Entradas disponibles',
+			'imagen'    => SALASVQ_URI . '/assets/img/carteles/tu-decides.jpg',
+			'url'       => 'https://ticketeala.com/eventos/tu-decides/',
+			'entradas'  => 'https://ticketeala.com/eventos/tu-decides/',
+		),
+		array(
+			'id'        => 'tk-equiliquando',
+			'titulo'    => 'Equiliquando',
+			'subtitulo' => 'Magia & humor',
+			'categoria' => array( 'slug' => 'humor', 'label' => 'Comedia', 'color' => 'pink' ),
+			'fecha_iso' => '2026-12-04',
+			'hora'      => '21:00 h',
+			'precio'    => '10 €',
+			'estado'    => 'Celebrado',
+			'imagen'    => SALASVQ_URI . '/assets/img/carteles/equiliquando.jpg',
+			'url'       => 'https://ticketeala.com/eventos/equiliquando-%c2%b7-magia-humor/',
+			'entradas'  => 'https://ticketeala.com/eventos/equiliquando-%c2%b7-magia-humor/',
+		),
+	);
+	$meses = array( 'ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC' );
+	foreach ( $lista as &$ev ) {
+		$ev['fecha_dia'] = substr( $ev['fecha_iso'], 8, 2 );
+		$ev['fecha_mes'] = $meses[ (int) substr( $ev['fecha_iso'], 5, 2 ) - 1 ];
+	}
+	unset( $ev );
+	return $lista;
+}
+
 function salasvq_demo_eventos( $pasados = false ) {
 	$lista = array(
 		array(
@@ -259,7 +301,24 @@ function salasvq_get_eventos( $args = array() ) {
 		// En "pasados" no hay demo propio: los eventos demo representan
 		// próximas fechas, así que mostrarlos como "histórico" sería falso.
 		// Mejor un listado vacío real que una fecha pasada inventada.
-		$items = salasvq_demo_eventos( $es_pasado );
+		// Sin eventos en WP: eventos reales de La Sala publicados en
+		// Ticketeala; en el histórico se completan con ejemplos marcados.
+		$hoy   = gmdate( 'Y-m-d', (int) current_time( 'timestamp' ) );
+		$items = array_values(
+			array_filter(
+				salasvq_ticketeala_eventos(),
+				function ( $ev ) use ( $hoy, $es_pasado ) {
+					return $es_pasado ? $ev['fecha_iso'] < $hoy : $ev['fecha_iso'] >= $hoy;
+				}
+			)
+		);
+		if ( $es_pasado ) {
+			usort( $items, function ( $a, $b ) { return strcmp( $b['fecha_iso'], $a['fecha_iso'] ); } );
+			foreach ( salasvq_demo_eventos( true ) as $ej ) {
+				$ej['ejemplo'] = true;
+				$items[]       = $ej;
+			}
+		}
 		if ( ! empty( $args['categoria_slug'] ) && 'todos' !== $args['categoria_slug'] ) {
 			$items = array_values(
 				array_filter(
@@ -272,7 +331,7 @@ function salasvq_get_eventos( $args = array() ) {
 		}
 		return array(
 			'items'   => array_slice( $items, 0, $args['limit'] ),
-			'is_demo' => true,
+			'is_demo' => $es_pasado,
 		);
 	}
 
