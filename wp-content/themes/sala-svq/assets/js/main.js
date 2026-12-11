@@ -390,18 +390,24 @@
 				{ transform: "translate(" + x + "px," + y + "px)" },
 				{ transform: "translate(" + x + "px," + yAbre + "px)" }
 			],
-			{ duration: tCaida, easing: "cubic-bezier(.45,.05,.75,.6)", fill: "forwards" }
+			{ duration: tCaida, easing: "cubic-bezier(.5,0,.9,.55)", fill: "forwards" }
 		);
 		cae.onfinish = function () {
 			// Reabre el paraguas y sigue bajando como si nada hasta salir.
 			el.classList.remove("is-cerrado");
 			var salida = window.innerHeight + s * 1.6;
+			// Frenazo: el paraguas agarra aire, la rata rebota un poco hacia
+			// arriba (con un leve achatado) y luego sigue bajando despacio.
+			var rebote = yAbre - s * 0.4;
+			var t = "translate(" + x + "px,";
 			var sigue = el.animate(
 				[
-					{ transform: "translate(" + x + "px," + yAbre + "px)" },
-					{ transform: "translate(" + x + "px," + salida + "px)" }
+					{ transform: t + yAbre + "px) scale(1,1)", easing: "cubic-bezier(.2,.8,.3,1)" },
+					{ transform: t + rebote + "px) scale(1.05,.93)", offset: 0.07, easing: "ease-in-out" },
+					{ transform: t + (rebote + s * 0.06) + "px) scale(1,1)", offset: 0.14, easing: "cubic-bezier(.4,0,.6,1)" },
+					{ transform: t + salida + "px) scale(1,1)" }
 				],
-				{ duration: Math.max(1800, (salida - yAbre) * 13), easing: "cubic-bezier(.2,.5,.4,1)", fill: "forwards" }
+				{ duration: Math.max(2600, (salida - yAbre) * 15), fill: "forwards" }
 			);
 			sigue.onfinish = quitar;
 		};
