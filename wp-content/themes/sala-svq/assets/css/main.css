@@ -162,9 +162,9 @@ body::before {
 	inset: 0;
 	pointer-events: none;
 	z-index: 999;
-	opacity: 0.16;
-	mix-blend-mode: multiply;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	opacity: 0.035;
+	background-image: url("../img/grano.png");
+	will-change: transform;
 }
 
 /* Solo se aplica sobre el fondo de papel, nunca sobre fotografías: se pinta
@@ -428,7 +428,7 @@ body {
 .site-header__inner {
 	max-width: var(--container);
 	margin: 0 auto;
-	padding: 1rem var(--gutter);
+	padding: .55rem var(--gutter);
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -448,8 +448,8 @@ body {
 .site-header__logo-img {
 	/* El SVG no trae width/height propios: sin tamaño explícito se queda en 0×0. */
 	display: block;
-	width: 4rem;
-	height: 4rem;
+	width: 5.75rem;
+	height: 5.75rem;
 }
 
 .site-header__nav {
@@ -1163,8 +1163,8 @@ body {
 
 .site-footer__logo-img {
 	display: block;
-	width: 5.5rem;
-	height: 5.5rem;
+	width: 7rem;
+	height: 7rem;
 }
 
 .site-footer__address {
@@ -3241,12 +3241,10 @@ body {
 }
 
 @keyframes mascota-cae {
-	0%   { transform: translate(0, calc(var(--s, 80px) * -1.6)); opacity: 0; }
-	4%   { opacity: 1; }
-	35%  { transform: translate(calc(var(--d, 2vw) * -1), 38vh); }
-	70%  { transform: translate(var(--d, 2vw), 78vh); }
-	96%  { opacity: 1; }
-	100% { transform: translate(0, 108vh); opacity: 0; }
+	0%   { transform: translate(0, calc(var(--s, 80px) * -1.6)); }
+	35%  { transform: translate(calc(var(--d, 2vw) * -1), 36vh); }
+	70%  { transform: translate(var(--d, 2vw), 72vh); }
+	100% { transform: translate(0, calc(100vh + var(--s, 80px) * 1.5)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4018,7 +4016,6 @@ a.ticket__btn:hover {
 		radial-gradient(circle at 10% 90%, rgba(243, 239, 232, 0.22), transparent 30%),
 		#0c0c0c;
 	filter: blur(60px) saturate(1.1);
-	animation: hero-manchas 22s ease-in-out infinite alternate;
 }
 
 /* Las manchas de color se desplazan y giran despacio, como el fondo de
@@ -4039,9 +4036,8 @@ a.ticket__btn:hover {
 }
 
 .hero--rata::after {
-	opacity: 0.32;
-	mix-blend-mode: overlay;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	opacity: 0.06;
+	background-image: url("../img/grano.png");
 }
 
 .hero-rata__rata {
@@ -4113,6 +4109,7 @@ a.ticket__btn:hover {
 }
 
 .hero-slides__img {
+	will-change: transform;
 	position: absolute;
 	inset: 0;
 	width: 100%;
@@ -4137,7 +4134,6 @@ a.ticket__btn:hover {
 
 .hero--rata::before {
 	opacity: 0.75;
-	mix-blend-mode: screen;
 }
 
 .hero-slides::after {
@@ -4794,4 +4790,7 @@ a.ticket__btn:hover {
 	.explorador__tipo { font-size: 1.25rem; }
 	.explorador__vista { margin-left: 0; width: 100%; }
 	.explorador__vista .vista-btn { flex: 1; justify-content: center; }
+}
+@media (max-width: 760px) {
+	.site-header__logo-img { width: 4.25rem; height: 4.25rem; }
 }
