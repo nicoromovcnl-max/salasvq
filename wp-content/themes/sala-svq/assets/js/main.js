@@ -324,6 +324,40 @@
 	// Foco de escenario en el hero: la capa sólida de "LA SALA" tiene un
 	// agujero que sigue al cursor (variables --mx/--my) y deja ver el
 	// contorno de debajo.
+	// Lluvia de ratas con paraguas: cada 5–11 s cae una (máx. 3 a la vez)
+	// con posición, tamaño, velocidad y deriva distintos.
+	function initLluviaRatas() {
+		var tpl = document.querySelector(".mascota-faller .mascota-faller__sprite");
+		if (!tpl) return;
+		if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+		var vivas = 0;
+		function rnd(a, b) { return a + Math.random() * (b - a); }
+		function soltar() {
+			if (vivas < 3 && !document.hidden) {
+				var movil = window.innerWidth < 640;
+				var s = Math.round(movil ? rnd(34, 58) : rnd(44, 110));
+				var el = document.createElement("div");
+				el.className = "mascota-lluvia";
+				el.setAttribute("aria-hidden", "true");
+				el.style.setProperty("--x", rnd(3, 92) + "%");
+				el.style.setProperty("--s", s + "px");
+				// Las pequeñas caen más despacio: parecen más lejanas.
+				el.style.setProperty("--t", (rnd(8, 11) + (110 - s) / 12).toFixed(1) + "s");
+				el.style.setProperty("--d", rnd(1, 4).toFixed(1) + "vw");
+				el.style.setProperty("--b", rnd(1.3, 1.8).toFixed(2) + "s");
+				if (s < 60) el.style.opacity = "0.85";
+				el.appendChild(tpl.cloneNode(true));
+				el.addEventListener("animationend", function (e) {
+					if (e.target === el) { el.remove(); vivas--; }
+				});
+				document.body.appendChild(el);
+				vivas++;
+			}
+			setTimeout(soltar, rnd(5000, 11000));
+		}
+		setTimeout(soltar, 2500);
+	}
+
 	function initHeroFoco() {
 		var escena = document.querySelector("[data-hero-foco]");
 		if (!escena) return;
@@ -551,6 +585,7 @@
 		initFlashlightText();
 		initHeroPixelReveal();
 		initHeroFoco();
+		initLluviaRatas();
 		initTicketTear();
 	});
 })();
