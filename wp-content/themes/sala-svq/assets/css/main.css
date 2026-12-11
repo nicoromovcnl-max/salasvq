@@ -4795,3 +4795,6 @@ a.ticket__btn:hover {
 	.site-header__logo-img { width: 4.25rem; height: 4.25rem; }
 }
 .cartelera__lugar { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--yellow); margin-top: .2rem; }
+.mascota-lluvia { cursor: grab; }
+.mascota-lluvia.is-cogida { cursor: grabbing; }
+.mascota-lluvia.is-cogida .mascota-faller__sprite { animation-duration: .9s; }
