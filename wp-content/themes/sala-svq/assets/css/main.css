@@ -333,7 +333,7 @@ body {
 	font-family: var(--font-display);
 	font-weight: 400;
 	text-transform: uppercase;
-	line-height: 0.88;
+	line-height: 0.95;
 	font-size: var(--fs-display-lg);
 	display: flex;
 	flex-direction: column;
@@ -448,8 +448,8 @@ body {
 .site-header__logo-img {
 	/* El SVG no trae width/height propios: sin tamaño explícito se queda en 0×0. */
 	display: block;
-	width: 2.75rem;
-	height: 2.75rem;
+	width: 4rem;
+	height: 4rem;
 }
 
 .site-header__nav {
@@ -567,7 +567,7 @@ body {
 	font-weight: 400;
 	text-transform: uppercase;
 	font-size: var(--fs-display-xl);
-	line-height: 0.85;
+	line-height: 0.95;
 	display: flex;
 	flex-direction: column;
 }
@@ -1163,8 +1163,8 @@ body {
 
 .site-footer__logo-img {
 	display: block;
-	width: 4rem;
-	height: 4rem;
+	width: 5.5rem;
+	height: 5.5rem;
 }
 
 .site-footer__address {
@@ -1299,7 +1299,7 @@ body {
 	font-family: var(--font-display);
 	font-size: var(--fs-display-xl);
 	text-transform: uppercase;
-	line-height: 0.82;
+	line-height: 0.95;
 }
 
 .agenda-hero__texto {
@@ -1642,7 +1642,7 @@ body {
 	font-family: var(--font-display);
 	font-size: var(--fs-display-xl);
 	text-transform: uppercase;
-	line-height: 0.82;
+	line-height: 0.95;
 	margin: 0.25rem 0 0.75rem;
 	max-width: 18ch;
 }
@@ -2213,7 +2213,7 @@ body {
 	font-family: var(--font-display);
 	font-size: var(--fs-display-xl);
 	text-transform: uppercase;
-	line-height: 0.83;
+	line-height: 0.95;
 	margin: 1rem 0 1.5rem;
 }
 
@@ -2439,7 +2439,7 @@ body {
 	font-family: var(--font-display);
 	font-size: var(--fs-display-xl);
 	text-transform: uppercase;
-	line-height: 0.85;
+	line-height: 0.95;
 	margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
 	color: var(--yellow);
 }
@@ -2679,7 +2679,7 @@ body {
 .cat-hero__titular {
 	font-family: var(--font-display);
 	font-size: var(--fs-display-xl);
-	line-height: 0.85;
+	line-height: 0.95;
 	max-width: var(--container);
 	margin: 0 auto;
 }
@@ -3399,14 +3399,17 @@ body {
    sprite (16 frames dibujados con el momento asomado alargado + pausa en blanco, 96 pasos) hace que la
    rata suba, mire, parpadee y vuelva a esconderse de vez en cuando. */
 .hero-rata__asoma {
-	--frame-w: 0.52em;
+	/* Medido sobre Anton: el canto superior de la A queda 0.045em por
+	   encima de su caja y mide ~0.29em de ancho; la ventana se apoya justo
+	   en ese canto y es apenas más ancha que él. */
+	--frame-w: 0.4em;
 	position: absolute;
 	z-index: 3;
-	left: 50%;
+	left: 51%;
 	transform: translateX(-50%);
 	/* Base de la rata = canto superior de la A (la A de Anton arranca en el
 	   borde de su caja): asoma desde detrás de la letra, no encima. */
-	bottom: 100%;
+	bottom: calc(100% + 0.045em);
 	overflow: hidden;
 	width: var(--frame-w);
 	aspect-ratio: 160 / 133;
@@ -3515,7 +3518,7 @@ body {
 .entradas-hero__titular {
 	font-family: var(--font-display);
 	font-size: var(--fs-display-xl);
-	line-height: 0.85;
+	line-height: 0.95;
 	text-transform: uppercase;
 	margin: 0.4rem 0 1.25rem;
 }
@@ -3766,7 +3769,7 @@ a.ticket__btn:hover {
 .band__titular {
 	font-family: var(--font-display);
 	font-size: clamp(2.8rem, 7vw, 6rem);
-	line-height: 0.92;
+	line-height: 0.95;
 	letter-spacing: -0.01em;
 	text-transform: uppercase;
 	margin: 0;
@@ -3865,7 +3868,7 @@ a.ticket__btn:hover {
 .cartelera__titulo {
 	font-family: var(--font-display);
 	font-size: clamp(2rem, 4.6vw, 4.2rem);
-	line-height: 0.88;
+	line-height: 0.95;
 	text-transform: uppercase;
 }
 
@@ -4580,8 +4583,8 @@ a.ticket__btn:hover {
 .ls-hero__copy { max-width: var(--container); width: 100%; margin: 0 auto; padding-bottom: 2.5rem; }
 .ls-hero__titular {
 	font-family: var(--font-display);
-	font-size: clamp(4.5rem, 15vw, 13rem);
-	line-height: .82;
+	font-size: clamp(4rem, 12vw, 10rem);
+	line-height: .92;
 	text-transform: uppercase;
 	margin: .3rem 0 1.2rem;
 }
@@ -4600,8 +4603,8 @@ a.ticket__btn:hover {
 .ls-manifiesto__inner { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: end; }
 .ls-manifiesto__cita {
 	font-family: var(--font-display);
-	font-size: clamp(2.4rem, 5.2vw, 4.8rem);
-	line-height: .92; text-transform: uppercase; margin: 0;
+	font-size: clamp(2.2rem, 4.6vw, 4.2rem);
+	line-height: 1; text-transform: uppercase; margin: 0;
 }
 .ls-manifiesto__texto p { font-size: 1.1rem; line-height: 1.55; margin: 0 0 1rem; }
 
@@ -4623,7 +4626,7 @@ a.ticket__btn:hover {
 	grid-template-areas: "head tabla" "aforo tabla";
 }
 .ls-ficha__head { grid-area: head; }
-.ls-ficha__titular { font-family: var(--font-display); font-size: clamp(3.4rem, 9vw, 7.5rem); line-height: .82; text-transform: uppercase; margin: .4rem 0 1.6rem; }
+.ls-ficha__titular { font-family: var(--font-display); font-size: clamp(3rem, 7vw, 5.8rem); line-height: .95; text-transform: uppercase; margin: .4rem 0 1.6rem; }
 .ls-ficha .btn--outline { border-color: #0c0c0c; color: #0c0c0c; }
 .ls-ficha .btn--outline:hover { background: #0c0c0c; color: var(--paper); }
 .ls-ficha__aforo {
@@ -4649,7 +4652,7 @@ a.ticket__btn:hover {
 .ls-alquiler {
 	position: relative; overflow: hidden;
 	background: var(--yellow); color: #fff;
-	padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+	padding: clamp(2.5rem, 5vw, 4rem) var(--gutter);
 }
 .ls-alquiler::before {
 	content: "ALQUILA ALQUILA ALQUILA ALQUILA ALQUILA";
@@ -4663,10 +4666,10 @@ a.ticket__btn:hover {
 }
 .ls-alquiler__kicker { font-weight: 800; letter-spacing: .16em; text-transform: uppercase; font-size: .8rem; margin: 0; }
 .ls-alquiler__titular {
-	font-family: var(--font-display); font-size: clamp(4.2rem, 12vw, 10.5rem); line-height: .8;
+	font-family: var(--font-display); font-size: clamp(3.2rem, 8vw, 6.8rem); line-height: .95;
 	text-transform: uppercase; margin: .6rem 0 1.4rem; color: #0c0c0c;
 }
-.ls-alquiler__texto { font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.45; max-width: 36ch; margin: 0 0 2rem; }
+.ls-alquiler__texto { font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.45; max-width: 40ch; margin: 0 0 1.4rem; }
 .ls-alquiler__cta {
 	display: inline-flex; gap: .6em; align-items: center;
 	font-family: var(--font-display); font-size: clamp(1.6rem, 2.6vw, 2.2rem); text-transform: uppercase;
@@ -4678,13 +4681,13 @@ a.ticket__btn:hover {
 .ls-alquiler__nota { font-size: .85rem; font-weight: 700; margin: 1.1rem 0 0; opacity: .9; }
 .ls-alquiler__lado { background: #0c0c0c; color: var(--paper); padding: clamp(1.5rem, 3vw, 2.5rem); }
 .ls-alquiler__formatos {
-	list-style: none; margin: 0 0 1.8rem; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem;
+	list-style: none; margin: 0 0 1.2rem; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem;
 }
 .ls-alquiler__formatos li {
 	font-size: .82rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
 	border: 1.5px solid rgba(240,235,225,.45); border-radius: 999px; padding: .4em .9em;
 }
-.ls-alquiler__pasos { list-style: none; margin: 0; padding: 0; counter-reset: paso; display: grid; gap: 1rem; }
+.ls-alquiler__pasos { list-style: none; margin: 0; padding: 0; counter-reset: paso; display: grid; gap: .7rem; }
 .ls-alquiler__pasos li { counter-increment: paso; display: grid; grid-template-columns: 3rem 1fr; gap: .8rem; align-items: start; font-size: 1rem; line-height: 1.4; }
 .ls-alquiler__pasos li::before { content: counter(paso, decimal-leading-zero); font-family: var(--font-display); font-size: 2.2rem; line-height: .9; color: var(--yellow); }
 .ls-alquiler__pasos strong { display: block; font-family: var(--font-display); font-size: 1.35rem; font-weight: 400; text-transform: uppercase; }
@@ -4703,3 +4706,25 @@ a.ticket__btn:hover {
 	.ls-alquiler__rata { width: 60px; top: .8rem; }
 }
 .ls-hero .band__label { color: var(--paper); text-shadow: 0 1px 10px rgba(0,0,0,.8); }
+
+/* ==========================================================================
+   Histórico: muro de carteles por año
+   ========================================================================== */
+.hist-hero__inner { max-width: var(--container); margin: 0 auto; padding: clamp(3rem, 7vw, 5.5rem) var(--gutter) clamp(1.5rem, 3vw, 2.5rem); }
+.hist-hero__titular { font-family: var(--font-display); font-size: clamp(3.4rem, 10vw, 8rem); line-height: .95; text-transform: uppercase; margin: .3rem 0 .8rem; }
+.hist-hero__texto { font-size: 1.15rem; margin: 0; }
+.hist { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter) clamp(4rem, 8vw, 7rem); }
+.hist__anio { display: grid; grid-template-columns: 7rem 1fr; gap: 1.5rem; padding-top: 2rem; margin-top: 2rem; border-top: 2px solid var(--paper); }
+.hist__anio-num { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1; color: var(--yellow); margin: 0; position: sticky; top: 6rem; align-self: start; }
+.hist__muro { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1.25rem; }
+.hist__cartel a { display: block; position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #1a1a1a; }
+.hist__cartel img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); transition: transform .4s var(--ease), filter .3s; }
+.hist__cartel a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(12,12,12,.92)); }
+.hist__titulo { position: absolute; z-index: 1; left: .7rem; right: .7rem; bottom: 1.9rem; font-family: var(--font-display); font-size: 1.35rem; line-height: 1; text-transform: uppercase; }
+.hist__fecha { position: absolute; z-index: 1; left: .7rem; bottom: .7rem; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); }
+.hist__cartel a:hover img { transform: scale(1.05); filter: grayscale(0); }
+@media (max-width: 700px) {
+	.hist__anio { grid-template-columns: 1fr; gap: .8rem; }
+	.hist__anio-num { position: static; }
+	.hist__muro { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+}

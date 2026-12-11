@@ -115,7 +115,6 @@ get_header();
 			</ol>
 		</div>
 	</div>
-	<div class="ls-alquiler__rata" aria-hidden="true" style="background-image:url('<?php echo esc_url( SALASVQ_URI . '/assets/img/mascota/rata-paraguas-cerrado.png' ); ?>')"></div>
 </section>
 
 <?php get_footer(); ?>

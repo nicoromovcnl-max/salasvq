@@ -14,7 +14,7 @@ $ig       = salasvq_option( 'url_instagram', '#' );
 $tiktok   = salasvq_option( 'url_tiktok', '#' );
 $spotify  = salasvq_option( 'url_spotify', '#' );
 $youtube  = salasvq_option( 'url_youtube', '#' );
-$logo     = salasvq_option( 'logo', SALASVQ_URI . '/assets/img/brand/logo.svg' );
+$logo     = salasvq_option( 'logo', SALASVQ_URI . '/assets/img/brand/logo-bn.svg' );
 
 $logo_ticketeala = salasvq_option( 'logo_ticketeala' );
 $url_ticketeala   = salasvq_option( 'url_ticketeala', '#' );

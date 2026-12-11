@@ -10,47 +10,47 @@ get_header();
 $paged   = max( 1, get_query_var( 'paged' ) ? get_query_var( 'paged' ) : 1 );
 $eventos = salasvq_get_eventos(
 	array(
-		'limit'        => 12,
+		'limit'        => 60,
 		'temporalidad' => 'pasados',
 		'paged'        => $paged,
 	)
 );
 ?>
-<section class="agenda-hero" data-component="agenda-hero">
-	<div class="agenda-hero__inner">
-		<span class="agenda-hero__kicker">ARCHIVO</span>
-		<h1 class="agenda-hero__titular">HISTÓRICO</h1>
-		<p class="agenda-hero__texto">Todo lo que ya ha pasado por Sala SVQ: conciertos, monólogos, sesiones y escena, en orden cronológico inverso.</p>
+<section class="hist-hero">
+	<div class="hist-hero__inner">
+		<p class="band__label">Archivo</p>
+		<h1 class="hist-hero__titular">Histórico</h1>
+		<p class="hist-hero__texto">Todo lo que ha pasado por La Sala. Cartel a cartel.</p>
 	</div>
 </section>
 
-<section class="section agenda-list" data-component="historico-list">
+<section class="hist" data-component="historico-list">
+	<?php if ( ! empty( $eventos['is_demo'] ) ) : ?>
+		<p class="demo-notice">Contenido de ejemplo — aquí irán los carteles reales de cada show.</p>
+	<?php endif; ?>
 	<?php if ( empty( $eventos['items'] ) ) : ?>
-		<p class="demo-notice">Todavía no hay eventos pasados registrados.</p>
-	<?php else : ?>
-		<div class="agenda-cartelera agenda-cartelera--historico" data-events-grid>
-			<?php foreach ( $eventos['items'] as $evento ) : ?>
-				<div class="agenda-cartelera__item agenda-cartelera__item--compacto" data-category="<?php echo esc_attr( $evento['categoria']['slug'] ); ?>">
-					<?php get_template_part( 'template-parts/event/card', null, array( 'evento' => $evento, 'size' => 'compacto' ) ); ?>
-				</div>
-			<?php endforeach; ?>
-		</div>
-
-		<?php if ( empty( $eventos['is_demo'] ) ) : ?>
-			<div class="agenda-list__pagination">
-				<?php
-				echo wp_kses_post(
-					paginate_links(
-						array(
-							'current'   => $paged,
-							'prev_text' => '←',
-							'next_text' => '→',
-						)
-					)
-				);
-				?>
+		<p>Todavía no hay eventos pasados registrados.</p>
+	<?php else :
+		$por_anio = array();
+		foreach ( $eventos['items'] as $ev ) {
+			$por_anio[ substr( $ev['fecha_iso'] ?? '', 0, 4 ) ?: '—' ][] = $ev;
+		}
+		foreach ( $por_anio as $anio => $lista ) : ?>
+			<div class="hist__anio">
+				<h2 class="hist__anio-num"><?php echo esc_html( $anio ); ?></h2>
+				<ul class="hist__muro">
+					<?php foreach ( $lista as $ev ) : ?>
+						<li class="hist__cartel">
+							<a href="<?php echo esc_url( $ev['url'] ); ?>">
+								<img src="<?php echo esc_url( $ev['imagen'] ); ?>" alt="Cartel de <?php echo esc_attr( $ev['titulo'] ); ?>" loading="lazy">
+								<span class="hist__titulo"><?php echo esc_html( $ev['titulo'] ); ?></span>
+								<span class="hist__fecha"><?php echo esc_html( ltrim( $ev['fecha_dia'], '0' ) . ' ' . $ev['fecha_mes'] ); ?></span>
+							</a>
+						</li>
+					<?php endforeach; ?>
+				</ul>
 			</div>
-		<?php endif; ?>
+		<?php endforeach; ?>
 	<?php endif; ?>
 </section>
 

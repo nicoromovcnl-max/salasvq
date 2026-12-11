@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $entradas_url = home_url( '/entradas/' );
-$logo         = salasvq_option( 'logo', SALASVQ_URI . '/assets/img/brand/logo.svg' );
+$logo         = salasvq_option( 'logo', SALASVQ_URI . '/assets/img/brand/logo-bn.svg' );
 ?>
 <header class="site-header" data-component="header">
 	<div class="site-header__inner">

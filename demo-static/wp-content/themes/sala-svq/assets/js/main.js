@@ -342,7 +342,7 @@
 				el.style.setProperty("--x", rnd(3, 92) + "%");
 				el.style.setProperty("--s", s + "px");
 				// Las pequeñas caen más despacio: parecen más lejanas.
-				el.style.setProperty("--t", (rnd(8, 11) + (110 - s) / 12).toFixed(1) + "s");
+				el.style.setProperty("--t", (rnd(14, 19) + (110 - s) / 8).toFixed(1) + "s");
 				el.style.setProperty("--d", rnd(1, 4).toFixed(1) + "vw");
 				el.style.setProperty("--b", rnd(1.3, 1.8).toFixed(2) + "s");
 				if (s < 60) el.style.opacity = "0.85";
@@ -381,7 +381,7 @@
 		var suelo = window.innerHeight - s * (269 / 207) - 6;
 		if (suelo < y) suelo = y;
 		var dist = suelo - y;
-		var tCaida = Math.max(260, Math.min(560, dist * 0.6));
+		var tCaida = Math.max(550, Math.min(1100, dist * 1.25));
 		var cae = el.animate(
 			[
 				{ transform: "translate(" + x + "px," + y + "px) rotate(0deg)", easing: "cubic-bezier(.55,0,1,.45)" },
