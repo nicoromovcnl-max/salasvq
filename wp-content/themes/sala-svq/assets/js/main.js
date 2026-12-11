@@ -384,7 +384,7 @@
 		var dist = suelo - y;
 		// Caída sutil: acelera poco a poco (no a plomo), sin giros ni saltos.
 		var tCaida = Math.max(1100, Math.min(2200, dist * 2.6));
-		var yAbre = y + dist * 0.8;
+		var yAbre = y + dist * 0.6;
 		var cae = el.animate(
 			[
 				{ transform: "translate(" + x + "px," + y + "px)" },
@@ -393,18 +393,17 @@
 			{ duration: tCaida, easing: "cubic-bezier(.45,.05,.75,.6)", fill: "forwards" }
 		);
 		cae.onfinish = function () {
+			// Reabre el paraguas y sigue bajando como si nada hasta salir.
 			el.classList.remove("is-cerrado");
-			var aterriza = el.animate(
+			var salida = window.innerHeight + s * 1.6;
+			var sigue = el.animate(
 				[
 					{ transform: "translate(" + x + "px," + yAbre + "px)" },
-					{ transform: "translate(" + x + "px," + suelo + "px)" }
+					{ transform: "translate(" + x + "px," + salida + "px)" }
 				],
-				{ duration: 1400, easing: "cubic-bezier(.15,.6,.3,1)", fill: "forwards" }
+				{ duration: Math.max(1800, (salida - yAbre) * 13), easing: "cubic-bezier(.2,.5,.4,1)", fill: "forwards" }
 			);
-			aterriza.onfinish = function () {
-				var fin = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: 900, fill: "forwards" });
-				fin.onfinish = quitar;
-			};
+			sigue.onfinish = quitar;
 		};
 	}
 
