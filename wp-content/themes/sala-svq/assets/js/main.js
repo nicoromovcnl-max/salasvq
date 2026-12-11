@@ -330,7 +330,8 @@
 		if (window.matchMedia && window.matchMedia("(hover: none)").matches) return;
 		var hero = escena.closest(".hero") || escena;
 		hero.addEventListener("pointermove", function (e) {
-			var r = escena.getBoundingClientRect();
+			var muro = escena.querySelector(".hero-rata__muro") || escena;
+			var r = muro.getBoundingClientRect();
 			escena.style.setProperty("--mx", (e.clientX - r.left) + "px");
 			escena.style.setProperty("--my", (e.clientY - r.top) + "px");
 		});
