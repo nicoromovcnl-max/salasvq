@@ -410,6 +410,77 @@
 		el.addEventListener("pointercancel", soltarla);
 	}
 
+	// Rata que asoma por la A: al hacer clic se agacha de golpe y vuelve
+	// a asomar desde el principio pasados unos segundos.
+	function initRataAsoma() {
+		var win = document.querySelector(".hero-rata__asoma");
+		var rata = win && win.querySelector(".hero-rata__rata");
+		if (!rata) return;
+		var t = null;
+		win.addEventListener("click", function () {
+			if (win.classList.contains("is-escondida")) return;
+			win.classList.add("is-escondida");
+			clearTimeout(t);
+			t = setTimeout(function () {
+				rata.style.animation = "none";
+				void rata.offsetWidth;
+				rata.style.animation = "";
+				win.classList.remove("is-escondida");
+			}, 3500);
+		});
+	}
+
+	// Rata del footer: se puede coger y mover; al soltarla cae al suelo del
+	// footer con un rebote y sigue su paseo.
+	function initRataFooter() {
+		var r = document.querySelector(".site-footer__mascota-runner");
+		if (!r || !r.animate) return;
+		var cogida = false, ox = 0, oy = 0, x = 0, y = 0, anim = null;
+		r.style.touchAction = "none";
+		r.addEventListener("pointerdown", function (e) {
+			e.preventDefault();
+			var m = new DOMMatrixReadOnly(getComputedStyle(r).transform);
+			x = m.m41; y = m.m42;
+			if (anim) anim.cancel();
+			r.classList.add("is-cogida");
+			r.style.transform = "translate(" + x + "px," + y + "px)" + (m.a < 0 ? " scaleX(-1)" : "");
+			r.dataset.flip = m.a < 0 ? "1" : "";
+			ox = e.clientX - x; oy = e.clientY - y;
+			cogida = true;
+			r.setPointerCapture(e.pointerId);
+		});
+		r.addEventListener("pointermove", function (e) {
+			if (!cogida) return;
+			x = e.clientX - ox; y = Math.min(0, e.clientY - oy);
+			r.style.transform = "translate(" + x + "px," + y + "px)" + (r.dataset.flip ? " scaleX(-1)" : "");
+		});
+		function soltar() {
+			if (!cogida) return;
+			cogida = false;
+			var f = r.dataset.flip ? " scaleX(-1)" : "";
+			var tr = function (yy, sc) { return "translate(" + x + "px," + yy + "px)" + f + (sc || ""); };
+			anim = r.animate(
+				[
+					{ transform: tr(y), easing: "cubic-bezier(.5,0,1,.6)" },
+					{ transform: tr(0, " scale(1.08,.9)"), offset: 0.7, easing: "ease-out" },
+					{ transform: tr(-12), offset: 0.85, easing: "ease-in" },
+					{ transform: tr(0) }
+				],
+				{ duration: Math.max(450, Math.sqrt(Math.abs(y)) * 45), fill: "forwards" }
+			);
+			anim.onfinish = function () {
+				anim.cancel(); anim = null;
+				r.style.transform = "";
+				// Retoma el paseo desde donde la dejaste.
+				var vw = window.innerWidth, prog = Math.max(0, Math.min(1, (x + 80) / (vw + 100)));
+				r.style.animationDelay = (-(prog * 0.33 * 48)).toFixed(2) + "s, 0s";
+				r.classList.remove("is-cogida");
+			};
+		}
+		r.addEventListener("pointerup", soltar);
+		r.addEventListener("pointercancel", soltar);
+	}
+
 	// Clic en una rata: cierra el paraguas, cae en picado, lo reabre justo
 	// antes del suelo y aterriza con un pequeño rebote.
 	function picado(el, s, quitar) {
@@ -790,6 +861,8 @@
 		initHeroPixelReveal();
 		initHeroFoco();
 		initLluviaRatas();
+		initRataAsoma();
+		initRataFooter();
 		initEntradas();
 		initTicketTear();
 	});
