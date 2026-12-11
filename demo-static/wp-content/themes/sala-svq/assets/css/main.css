@@ -3205,21 +3205,29 @@ body {
 /* La que cae con paraguas: el contenedor baja despacio cada ~30s y el
    sprite interior hace el balanceo por frames. Sin volteos. */
 .mascota-faller {
-	position: fixed;
-	top: 0;
-	left: 72%;
-	width: clamp(64px, 6vw, 92px);
-	z-index: 60;
-	pointer-events: none;
-	opacity: 0;
-	will-change: transform, opacity;
-	animation: mascota-fall 30s linear infinite 4s;
+	display: none;
 }
 
-/* 12 frames del balanceo: background-position en píxeles derivado de
-   --frame-w (con % + steps() los pasos no caen en el borde del frame). */
+/* Ratas con paraguas: JS las crea cada pocos segundos con posición,
+   tamaño, velocidad y deriva aleatorios (--x, --s, --t, --d). */
+.mascota-lluvia {
+	position: fixed;
+	top: 0;
+	left: var(--x, 70%);
+	width: var(--s, 80px);
+	z-index: 60;
+	pointer-events: none;
+	will-change: transform, opacity;
+	animation: mascota-cae var(--t, 12s) linear forwards;
+}
+
+.mascota-lluvia .mascota-faller__sprite {
+	--frame-w: var(--s, 80px);
+	animation-duration: var(--b, 1.5s);
+}
+
 .mascota-faller__sprite {
-	--frame-w: clamp(64px, 6vw, 92px);
+	--frame-w: 80px;
 	width: var(--frame-w);
 	aspect-ratio: 207 / 269;
 	background-repeat: no-repeat;
@@ -3232,30 +3240,26 @@ body {
 	to   { background-position-x: calc(var(--frame-w) * -12); }
 }
 
-@keyframes mascota-fall {
-	0%   { transform: translate(0, -30vh); opacity: 0; }
-	1%   { opacity: 1; }
-	9%   { transform: translate(-2.5vw, 35vh); }
-	18%  { transform: translate(1.5vw, 75vh); }
-	25%  { transform: translate(-1vw, 110vh); opacity: 1; }
-	26%  { opacity: 0; }
-	100% { transform: translate(-1vw, 110vh); opacity: 0; }
+@keyframes mascota-cae {
+	0%   { transform: translate(0, calc(var(--s, 80px) * -1.6)); opacity: 0; }
+	4%   { opacity: 1; }
+	35%  { transform: translate(calc(var(--d, 2vw) * -1), 38vh); }
+	70%  { transform: translate(var(--d, 2vw), 78vh); }
+	96%  { opacity: 1; }
+	100% { transform: translate(0, 108vh); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.site-footer__mascota-runner,
 	.mascota-faller,
+	.mascota-lluvia,
 	.mascota-faller * {
 		animation: none;
 		display: none;
 	}
 }
 
-@media (max-width: 640px) {
-	.mascota-faller {
-		display: none;
-	}
-}
+
 
 /* ==========================================================================
    Footer — canal de venta / partners
@@ -3338,12 +3342,12 @@ body {
 	--my: -9999px;
 	position: relative;
 	font-family: var(--font-display);
-	font-size: clamp(5.5rem, 21vw, 19rem);
+	font-size: clamp(4rem, 12.5vw, 11rem);
 	line-height: 0.8;
 	text-align: center;
 	text-transform: uppercase;
 	user-select: none;
-	padding-top: 0.55em;
+	padding-top: 0.6em;
 }
 
 .hero-rata__muro {
@@ -3442,6 +3446,8 @@ body {
 .hero-rata__intro .hero__kicker {
 	max-width: 32ch;
 	line-height: 1.5;
+	color: var(--paper);
+	text-shadow: 0 1px 12px rgba(0, 0, 0, 0.9);
 }
 
 /* Tarjeta del próximo show como una entrada: crema, muescas troqueladas. */
@@ -3764,8 +3770,8 @@ a.ticket__btn:hover {
 
 .band__titular {
 	font-family: var(--font-display);
-	font-size: clamp(3.4rem, 10vw, 9rem);
-	line-height: 0.82;
+	font-size: clamp(2.8rem, 7vw, 6rem);
+	line-height: 0.92;
 	letter-spacing: -0.01em;
 	text-transform: uppercase;
 	margin: 0;
@@ -3929,7 +3935,7 @@ a.ticket__btn:hover {
 	flex-wrap: wrap;
 	gap: 0 0.35em;
 	font-family: var(--font-display);
-	font-size: clamp(2.6rem, 8vw, 7.5rem);
+	font-size: clamp(2rem, 5.5vw, 4.8rem);
 	line-height: 0.92;
 	text-transform: uppercase;
 }
