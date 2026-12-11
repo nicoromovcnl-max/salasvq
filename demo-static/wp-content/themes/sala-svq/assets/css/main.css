@@ -4798,3 +4798,12 @@ a.ticket__btn:hover {
 .mascota-lluvia { cursor: grab; }
 .mascota-lluvia.is-cogida { cursor: grabbing; }
 .mascota-lluvia.is-cogida .mascota-faller__sprite { animation-duration: .9s; }
+
+/* Rata del footer: se puede coger */
+.site-footer__mascota-runner { pointer-events: auto; cursor: grab; z-index: 5; }
+.site-footer__mascota-runner.is-cogida { cursor: grabbing; }
+.site-footer__mascota-runner.is-cogida { animation: none !important; }
+/* Rata de la A: clic = se esconde */
+.hero-rata__asoma { pointer-events: auto; cursor: pointer; }
+.hero-rata__rata { transition: transform .16s cubic-bezier(.6,0,1,1); }
+.hero-rata__asoma.is-escondida .hero-rata__rata { transform: translateY(105%); }
