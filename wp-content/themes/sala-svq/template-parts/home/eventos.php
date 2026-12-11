@@ -43,6 +43,7 @@ $eventos = salasvq_get_eventos( array( 'limit' => $limite ) );
 						<span class="cartelera__show">
 							<span class="cartelera__cat"><?php echo esc_html( $evento['categoria']['label'] ); ?></span>
 							<span class="cartelera__titulo"><?php echo esc_html( $evento['titulo'] ); ?></span>
+						<?php if ( ! empty( $evento['lugar'] ) ) : ?><span class=\"cartelera__lugar\"><?php echo esc_html( $evento['lugar'] ); ?></span><?php endif; ?>
 							<?php if ( ! empty( $evento['subtitulo'] ) ) : ?>
 								<span class="cartelera__sub"><?php echo esc_html( $evento['subtitulo'] ); ?></span>
 							<?php endif; ?>

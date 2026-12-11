@@ -47,7 +47,7 @@ $canal_logo   = salasvq_option( 'logo_ticketeala' );
 						<span class="event-card__cat"><?php echo esc_html( $evento['categoria']['label'] ); ?></span>
 						<h2 class="ticket__titulo"><a href="<?php echo esc_url( $evento['url'] ); ?>"><?php echo esc_html( $evento['titulo'] ); ?></a></h2>
 						<p class="ticket__meta">
-							<?php echo esc_html( $evento['hora'] ); ?>
+							<?php echo esc_html( $evento['hora'] ); ?><?php echo ! empty( $evento['lugar'] ) ? ' · ' . esc_html( $evento['lugar'] ) : ''; ?>
 							<?php if ( $estado && 'entradas-disponibles' !== $estado_slug ) : ?>
 								· <strong><?php echo esc_html( $estado ); ?></strong>
 							<?php endif; ?>

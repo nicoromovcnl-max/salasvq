@@ -4794,3 +4794,4 @@ a.ticket__btn:hover {
 @media (max-width: 760px) {
 	.site-header__logo-img { width: 4.25rem; height: 4.25rem; }
 }
+.cartelera__lugar { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--yellow); margin-top: .2rem; }
