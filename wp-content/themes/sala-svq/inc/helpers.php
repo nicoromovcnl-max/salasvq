@@ -72,10 +72,11 @@ function salasvq_demo_categorias() {
 /**
  * Eventos demo. SOLO PLACEHOLDER — nunca presentar como programación real.
  */
-function salasvq_demo_eventos() {
-	return array(
+function salasvq_demo_eventos( $pasados = false ) {
+	$lista = array(
 		array(
 			'id'         => 'demo-1',
+			'offset'     => 6,
 			'titulo'     => 'Los Estanques',
 			'subtitulo'  => 'Concierto especial',
 			'categoria'  => array( 'slug' => 'musica', 'label' => 'Música', 'color' => 'yellow' ),
@@ -89,6 +90,7 @@ function salasvq_demo_eventos() {
 		),
 		array(
 			'id'         => 'demo-2',
+			'offset'     => 13,
 			'titulo'     => 'Galder Varas',
 			'subtitulo'  => 'Nuevo show',
 			'categoria'  => array( 'slug' => 'humor', 'label' => 'Humor', 'color' => 'pink' ),
@@ -102,6 +104,7 @@ function salasvq_demo_eventos() {
 		),
 		array(
 			'id'         => 'demo-3',
+			'offset'     => 20,
 			'titulo'     => 'Club SVQ',
 			'subtitulo'  => 'Vinilos toda la noche',
 			'categoria'  => array( 'slug' => 'sesiones', 'label' => 'Sesiones', 'color' => 'yellow' ),
@@ -115,6 +118,7 @@ function salasvq_demo_eventos() {
 		),
 		array(
 			'id'         => 'demo-4',
+			'offset'     => 27,
 			'titulo'     => 'Impro Sevilla',
 			'subtitulo'  => 'Historias que no existían',
 			'categoria'  => array( 'slug' => 'impro', 'label' => 'Impro', 'color' => 'black' ),
@@ -128,6 +132,7 @@ function salasvq_demo_eventos() {
 		),
 		array(
 			'id'         => 'demo-5',
+			'offset'     => 34,
 			'titulo'     => 'Ruido Local',
 			'subtitulo'  => 'Bandas emergentes de Sevilla',
 			'categoria'  => array( 'slug' => 'musica', 'label' => 'Música', 'color' => 'yellow' ),
@@ -141,6 +146,7 @@ function salasvq_demo_eventos() {
 		),
 		array(
 			'id'         => 'demo-6',
+			'offset'     => 41,
 			'titulo'     => 'La Tangente',
 			'subtitulo'  => 'Performance en vivo',
 			'categoria'  => array( 'slug' => 'escena', 'label' => 'Escena', 'color' => 'black' ),
@@ -152,7 +158,42 @@ function salasvq_demo_eventos() {
 			'imagen'     => salasvq_demo_photo( 'bar-interior-1', 'evento-6.svg' ),
 			'url'        => '#',
 		),
+		array(
+			'id' => 'demo-7', 'offset' => 48, 'titulo' => 'Noche de Micro Abierto', 'subtitulo' => 'Cómicos nuevos, cinco minutos cada uno',
+			'categoria' => array( 'slug' => 'humor', 'label' => 'Humor', 'color' => 'pink' ),
+			'hora' => '21:30 h', 'precio' => '6 €', 'estado' => 'Entradas disponibles',
+			'imagen' => salasvq_demo_photo( 'standup-mic-1', 'evento-2.svg' ), 'url' => '#',
+		),
+		array(
+			'id' => 'demo-8', 'offset' => 55, 'titulo' => 'Trío Alameda', 'subtitulo' => 'Jazz en formato íntimo',
+			'categoria' => array( 'slug' => 'musica', 'label' => 'Música', 'color' => 'yellow' ),
+			'hora' => '21:00 h', 'precio' => '15 €', 'estado' => 'Entradas disponibles',
+			'imagen' => salasvq_demo_photo( 'concert-crowd-1', 'evento-1.svg' ), 'url' => '#',
+		),
 	);
+
+	// Histórico de ejemplo: fechas ya pasadas, claramente marcadas como demo.
+	if ( $pasados ) {
+		$lista = array(
+			array( 'id' => 'demo-p1', 'offset' => -9, 'titulo' => 'Maryland', 'subtitulo' => 'Gira de presentación', 'categoria' => array( 'slug' => 'musica', 'label' => 'Música', 'color' => 'yellow' ), 'hora' => '21:00 h', 'precio' => '14 €', 'estado' => 'Celebrado', 'imagen' => salasvq_demo_photo( 'concert-crowd-1', 'evento-1.svg' ), 'url' => '#' ),
+			array( 'id' => 'demo-p2', 'offset' => -16, 'titulo' => 'Impro Sevilla', 'subtitulo' => 'Especial invierno', 'categoria' => array( 'slug' => 'impro', 'label' => 'Impro', 'color' => 'black' ), 'hora' => '20:30 h', 'precio' => '12 €', 'estado' => 'Celebrado', 'imagen' => salasvq_demo_photo( 'headphones-1', 'evento-4.svg' ), 'url' => '#' ),
+			array( 'id' => 'demo-p3', 'offset' => -23, 'titulo' => 'Club SVQ', 'subtitulo' => 'Aniversario', 'categoria' => array( 'slug' => 'sesiones', 'label' => 'Sesiones', 'color' => 'yellow' ), 'hora' => '23:00 h', 'precio' => '10 €', 'estado' => 'Celebrado', 'imagen' => salasvq_demo_photo( 'vinyl-shelf-1', 'evento-3.svg' ), 'url' => '#' ),
+			array( 'id' => 'demo-p4', 'offset' => -37, 'titulo' => 'Galder Varas', 'subtitulo' => 'Work in progress', 'categoria' => array( 'slug' => 'humor', 'label' => 'Humor', 'color' => 'pink' ), 'hora' => '20:30 h', 'precio' => '16 €', 'estado' => 'Celebrado', 'imagen' => salasvq_demo_photo( 'standup-mic-1', 'evento-2.svg' ), 'url' => '#' ),
+		);
+	}
+
+	// Fechas relativas a hoy para que la demo nunca quede caducada.
+	$meses = array( 'ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC' );
+	$hoy   = (int) current_time( 'timestamp' );
+	foreach ( $lista as &$ev ) {
+		$ts               = strtotime( ( $ev['offset'] >= 0 ? '+' : '' ) . $ev['offset'] . ' days', $hoy );
+		$ev['fecha_iso']  = gmdate( 'Y-m-d', $ts );
+		$ev['fecha_dia']  = gmdate( 'd', $ts );
+		$ev['fecha_mes']  = $meses[ (int) gmdate( 'n', $ts ) - 1 ];
+		unset( $ev['offset'] );
+	}
+	unset( $ev );
+	return $lista;
 }
 
 /**
@@ -207,13 +248,7 @@ function salasvq_get_eventos( $args = array() ) {
 		// En "pasados" no hay demo propio: los eventos demo representan
 		// próximas fechas, así que mostrarlos como "histórico" sería falso.
 		// Mejor un listado vacío real que una fecha pasada inventada.
-		if ( $es_pasado ) {
-			return array(
-				'items'   => array(),
-				'is_demo' => true,
-			);
-		}
-		$items = salasvq_demo_eventos();
+		$items = salasvq_demo_eventos( $es_pasado );
 		if ( ! empty( $args['categoria_slug'] ) && 'todos' !== $args['categoria_slug'] ) {
 			$items = array_values(
 				array_filter(
@@ -264,6 +299,7 @@ function salasvq_normalize_evento( $post ) {
 		'titulo'    => get_the_title( $post ),
 		'subtitulo' => get_field( 'subtitulo_evento', $post->ID ) ?: '',
 		'categoria' => $categoria,
+		'fecha_iso' => $timestamp ? gmdate( 'Y-m-d', $timestamp ) : '',
 		'fecha_dia' => $timestamp ? date_i18n( 'd', $timestamp ) : '',
 		'fecha_mes' => $timestamp ? mb_strtoupper( date_i18n( 'M', $timestamp ) ) : '',
 		'hora'      => get_field( 'hora_evento', $post->ID ) ?: '',

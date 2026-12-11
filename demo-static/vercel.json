@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    { "source": "/impro/", "destination": "/agenda/?cat=impro", "permanent": true },
+    { "source": "/humor/", "destination": "/agenda/?cat=humor", "permanent": true },
+    { "source": "/escena/", "destination": "/agenda/?cat=escena", "permanent": true },
+    { "source": "/musica/", "destination": "/agenda/?cat=musica", "permanent": true },
+    { "source": "/sesiones/", "destination": "/agenda/?cat=sesiones", "permanent": true }
+  ]
+}

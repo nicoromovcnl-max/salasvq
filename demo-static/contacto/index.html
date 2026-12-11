@@ -158,36 +158,80 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	</div>
 </section>
 
-<section class="section contacto-form-section">
-	<div class="contacto-form-section__intro">
-		<h2 class="section__titular section__titular--tight"><span>ESCRÍBENOS</span></h2>
-	</div>
-	<form class="contacto__form" action="index.html#" method="post" onsubmit="return false">
-		<div class="contacto__form-row">
-			<div>
-				<label class="sr-only" for="c-nombre">Nombre</label>
-				<input type="text" id="c-nombre" name="nombre" placeholder="Nombre" required>
-			</div>
-			<div>
-				<label class="sr-only" for="c-email">Email</label>
-				<input type="email" id="c-email" name="email" placeholder="Email" required>
-			</div>
+<section class="band band--light contacto-form-band">
+	<div class="band__inner contacto-form">
+		<div class="contacto-form__intro">
+			<p class="band__label">Escríbenos</p>
+			<h2 class="band__titular">¿Hablamos?</h2>
+			<p class="contacto-form__texto">Dudas sobre un show, alquilar la sala, prensa o una propuesta artística. Contestamos en menos de 48&nbsp;h laborables.</p>
+			<ul class="contacto-form__atajos">
+				<li><span>¿Problema con una entrada?</span> Indica el show y el email de compra.</li>
+				<li><span>¿Alquiler?</span> Cuéntanos fecha y aforo aproximado y te pasamos presupuesto.</li>
+			</ul>
 		</div>
-		<label class="sr-only" for="c-asunto">Tipo de consulta</label>
-		<select id="c-asunto" name="asunto" class="contacto__form-select">
-			<option value="">Tipo de consulta</option>
-			<option value="general">Consulta general</option>
-			<option value="alquiler">Alquiler de la sala</option>
-			<option value="prensa">Prensa</option>
-			<option value="colaboracion">Propuesta de colaboración</option>
-		</select>
-		<label class="sr-only" for="c-mensaje">Mensaje</label>
-		<textarea id="c-mensaje" name="mensaje" rows="5" placeholder="Mensaje" required></textarea>
-		<button type="submit" class="btn btn--yellow">
-			<span>Enviar mensaje</span>
-			<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>
-		</button>
-	</form>
+
+		<form class="cform" action="index.html#" method="post" novalidate data-cform>
+			<fieldset class="cform__asunto">
+				<legend class="cform__label">¿Sobre qué nos escribes?</legend>
+				<div class="cform__pills">
+											<label class="cform__pill"><input type="radio" name="asunto" value="general" checked><span>Consulta general</span></label>
+											<label class="cform__pill"><input type="radio" name="asunto" value="entradas"><span>Entradas</span></label>
+											<label class="cform__pill"><input type="radio" name="asunto" value="alquiler"><span>Alquiler de la sala</span></label>
+											<label class="cform__pill"><input type="radio" name="asunto" value="colaboracion"><span>Propuesta artística</span></label>
+											<label class="cform__pill"><input type="radio" name="asunto" value="prensa"><span>Prensa</span></label>
+									</div>
+			</fieldset>
+
+			<div class="cform__fila">
+				<div class="cform__campo">
+					<label class="cform__label" for="c-nombre">Nombre</label>
+					<input type="text" id="c-nombre" name="nombre" autocomplete="name" required>
+					<span class="cform__error">Dinos cómo te llamas.</span>
+				</div>
+				<div class="cform__campo">
+					<label class="cform__label" for="c-email">Email</label>
+					<input type="email" id="c-email" name="email" autocomplete="email" required>
+					<span class="cform__error">Necesitamos un email válido para responderte.</span>
+				</div>
+			</div>
+
+			<div class="cform__fila cform__extra" data-solo="alquiler" hidden>
+				<div class="cform__campo">
+					<label class="cform__label" for="c-fecha">Fecha que te interesa</label>
+					<input type="date" id="c-fecha" name="fecha">
+				</div>
+				<div class="cform__campo">
+					<label class="cform__label" for="c-aforo">Personas aprox.</label>
+					<input type="number" id="c-aforo" name="aforo" min="1" max="220" inputmode="numeric">
+				</div>
+			</div>
+
+			<div class="cform__fila cform__extra" data-solo="entradas" hidden>
+				<div class="cform__campo">
+					<label class="cform__label" for="c-show">¿Qué show?</label>
+					<input type="text" id="c-show" name="show">
+				</div>
+			</div>
+
+			<div class="cform__campo">
+				<label class="cform__label" for="c-mensaje">Mensaje <span class="cform__contador" data-contador>0 / 1000</span></label>
+				<textarea id="c-mensaje" name="mensaje" rows="5" maxlength="1000" required></textarea>
+				<span class="cform__error">Escribe al menos unas palabras.</span>
+			</div>
+
+			<label class="cform__privacidad">
+				<input type="checkbox" name="privacidad" required>
+				<span>He leído y acepto la política de privacidad.</span>
+			</label>
+			<span class="cform__error cform__error--priv">Tienes que aceptar la política de privacidad.</span>
+
+			<div class="cform__pie">
+				<button type="submit" class="cform__enviar">Enviar mensaje <span aria-hidden="true">&rarr;</span></button>
+				<p class="cform__alt">o directamente a <a href="mailto:hola@salasvq.demo">hola@salasvq.demo</a></p>
+			</div>
+			<p class="cform__ok" role="status" hidden>¡Recibido! Te contestamos en menos de 48&nbsp;h laborables.</p>
+		</form>
+	</div>
 </section>
 
 <section class="section contacto-faq">

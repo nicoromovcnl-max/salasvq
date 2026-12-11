@@ -17,3 +17,18 @@ require SALASVQ_DIR . '/inc/cpt-evento.php';
 require SALASVQ_DIR . '/inc/acf-fields.php';
 require SALASVQ_DIR . '/inc/acf-options.php';
 require SALASVQ_DIR . '/inc/section-router.php';
+
+/**
+ * La web no tiene secciones por categoría: /impro/, /musica/… llevan a la
+ * agenda ya filtrada por ese tipo de show.
+ */
+add_action(
+	'template_redirect',
+	function () {
+		if ( is_tax( 'categoria_evento' ) ) {
+			$term = get_queried_object();
+			wp_safe_redirect( add_query_arg( 'cat', $term->slug, home_url( '/agenda/' ) ), 301 );
+			exit;
+		}
+	}
+);

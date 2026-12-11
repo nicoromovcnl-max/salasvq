@@ -105,11 +105,38 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <section class="section entradas-lista">
 			<p class="demo-notice">Contenido de ejemplo — se sustituirá por eventos reales gestionados desde WordPress.</p>
 	
-			<ol class="ticket-list">
-							<li class="ticket">
+					<div class="entradas-toolbar" data-entradas-toolbar>
+			<div class="entradas-toolbar__grupo" role="group" aria-label="Filtrar por tipo de show">
+				<span class="entradas-toolbar__label">Tipo</span>
+				<button type="button" class="chip is-active" data-f-tipo="todos">Todos</button>
+									<button type="button" class="chip" data-f-tipo="musica">Música</button>
+									<button type="button" class="chip" data-f-tipo="humor">Humor</button>
+									<button type="button" class="chip" data-f-tipo="sesiones">Sesiones</button>
+									<button type="button" class="chip" data-f-tipo="impro">Impro</button>
+									<button type="button" class="chip" data-f-tipo="escena">Escena</button>
+							</div>
+			<div class="entradas-toolbar__grupo">
+				<label class="entradas-toolbar__label" for="f-mes">Mes</label>
+				<select id="f-mes" class="entradas-toolbar__select" data-f-mes>
+					<option value="todos">Todos los meses</option>
+											<option value="2026-12">Diciembre 2026</option>
+											<option value="2027-01">Enero 2027</option>
+											<option value="2027-02">Febrero 2027</option>
+									</select>
+				<label class="entradas-toolbar__check"><input type="checkbox" data-f-disponibles> Solo con entradas</label>
+			</div>
+			<div class="entradas-toolbar__vista" role="group" aria-label="Vista">
+				<button type="button" class="vista-btn is-active" data-vista="lista" aria-pressed="true">Lista</button>
+				<button type="button" class="vista-btn" data-vista="calendario" aria-pressed="false">Calendario</button>
+			</div>
+		</div>
+		<p class="entradas-vacio" data-entradas-vacio hidden>No hay shows con esos filtros.</p>
+
+		<ol class="ticket-list" data-vista-panel="lista">
+							<li class="ticket" data-tipo="musica" data-mes="2026-12" data-disponible="1">
 					<div class="ticket__fecha">
 						<span class="ticket__dia">17</span>
-						<span class="ticket__mes">OCT</span>
+						<span class="ticket__mes">DIC</span>
 					</div>
 					<div class="ticket__cuerpo">
 						<span class="event-card__cat">Música</span>
@@ -122,10 +149,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 													<a class="ticket__btn" href="index.html#" target="_blank" rel="noopener">Comprar &rarr;</a>
 											</div>
 				</li>
-							<li class="ticket">
+							<li class="ticket" data-tipo="humor" data-mes="2026-12" data-disponible="1">
 					<div class="ticket__fecha">
-						<span class="ticket__dia">25</span>
-						<span class="ticket__mes">OCT</span>
+						<span class="ticket__dia">24</span>
+						<span class="ticket__mes">DIC</span>
 					</div>
 					<div class="ticket__cuerpo">
 						<span class="event-card__cat">Humor</span>
@@ -138,10 +165,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 													<a class="ticket__btn" href="index.html#" target="_blank" rel="noopener">Comprar &rarr;</a>
 											</div>
 				</li>
-							<li class="ticket">
+							<li class="ticket" data-tipo="sesiones" data-mes="2026-12" data-disponible="1">
 					<div class="ticket__fecha">
-						<span class="ticket__dia">08</span>
-						<span class="ticket__mes">NOV</span>
+						<span class="ticket__dia">31</span>
+						<span class="ticket__mes">DIC</span>
 					</div>
 					<div class="ticket__cuerpo">
 						<span class="event-card__cat">Sesiones</span>
@@ -155,10 +182,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 													<a class="ticket__btn" href="index.html#" target="_blank" rel="noopener">Comprar &rarr;</a>
 											</div>
 				</li>
-							<li class="ticket">
+							<li class="ticket" data-tipo="impro" data-mes="2027-01" data-disponible="1">
 					<div class="ticket__fecha">
-						<span class="ticket__dia">16</span>
-						<span class="ticket__mes">NOV</span>
+						<span class="ticket__dia">07</span>
+						<span class="ticket__mes">ENE</span>
 					</div>
 					<div class="ticket__cuerpo">
 						<span class="event-card__cat">Impro</span>
@@ -171,10 +198,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 													<a class="ticket__btn" href="index.html#" target="_blank" rel="noopener">Comprar &rarr;</a>
 											</div>
 				</li>
-							<li class="ticket is-agotado">
+							<li class="ticket is-agotado" data-tipo="musica" data-mes="2027-01" data-disponible="0">
 					<div class="ticket__fecha">
-						<span class="ticket__dia">29</span>
-						<span class="ticket__mes">NOV</span>
+						<span class="ticket__dia">14</span>
+						<span class="ticket__mes">ENE</span>
 					</div>
 					<div class="ticket__cuerpo">
 						<span class="event-card__cat">Música</span>
@@ -188,10 +215,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 													<span class="ticket__btn ticket__btn--off">Agotado</span>
 											</div>
 				</li>
-							<li class="ticket">
+							<li class="ticket" data-tipo="escena" data-mes="2027-01" data-disponible="0">
 					<div class="ticket__fecha">
-						<span class="ticket__dia">13</span>
-						<span class="ticket__mes">DIC</span>
+						<span class="ticket__dia">21</span>
+						<span class="ticket__mes">ENE</span>
 					</div>
 					<div class="ticket__cuerpo">
 						<span class="event-card__cat">Escena</span>
@@ -205,7 +232,392 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 													<span class="ticket__btn ticket__btn--off">Próximamente</span>
 											</div>
 				</li>
+							<li class="ticket" data-tipo="humor" data-mes="2027-01" data-disponible="1">
+					<div class="ticket__fecha">
+						<span class="ticket__dia">28</span>
+						<span class="ticket__mes">ENE</span>
+					</div>
+					<div class="ticket__cuerpo">
+						<span class="event-card__cat">Humor</span>
+						<h2 class="ticket__titulo"><a href="index.html#">Noche de Micro Abierto</a></h2>
+						<p class="ticket__meta">
+							21:30 h													</p>
+					</div>
+					<div class="ticket__talon">
+						<span class="ticket__precio">6 €</span>
+													<a class="ticket__btn" href="index.html#" target="_blank" rel="noopener">Comprar &rarr;</a>
+											</div>
+				</li>
+							<li class="ticket" data-tipo="musica" data-mes="2027-02" data-disponible="1">
+					<div class="ticket__fecha">
+						<span class="ticket__dia">04</span>
+						<span class="ticket__mes">FEB</span>
+					</div>
+					<div class="ticket__cuerpo">
+						<span class="event-card__cat">Música</span>
+						<h2 class="ticket__titulo"><a href="index.html#">Trío Alameda</a></h2>
+						<p class="ticket__meta">
+							21:00 h													</p>
+					</div>
+					<div class="ticket__talon">
+						<span class="ticket__precio">15 €</span>
+													<a class="ticket__btn" href="index.html#" target="_blank" rel="noopener">Comprar &rarr;</a>
+											</div>
+				</li>
 					</ol>
+
+				<div class="calendario" data-vista-panel="calendario" hidden>
+			<div class="calendario__nav">
+				<button type="button" class="calendario__flecha" data-cal-prev aria-label="Mes anterior">&larr;</button>
+				<span class="calendario__mes" data-cal-titulo></span>
+				<button type="button" class="calendario__flecha" data-cal-next aria-label="Mes siguiente">&rarr;</button>
+			</div>
+							<div class="calendario__rejilla" data-cal-mes="2026-12" data-cal-nombre="Diciembre 2026" hidden>
+											<span class="calendario__dow">L</span>
+											<span class="calendario__dow">M</span>
+											<span class="calendario__dow">X</span>
+											<span class="calendario__dow">J</span>
+											<span class="calendario__dow">V</span>
+											<span class="calendario__dow">S</span>
+											<span class="calendario__dow">D</span>
+																<span class="calendario__dia is-vacio" aria-hidden="true"></span>
+																<div class="calendario__dia es-pasado">
+							<span class="calendario__num">1</span>
+													</div>
+											<div class="calendario__dia es-pasado">
+							<span class="calendario__num">2</span>
+													</div>
+											<div class="calendario__dia es-pasado">
+							<span class="calendario__num">3</span>
+													</div>
+											<div class="calendario__dia es-pasado">
+							<span class="calendario__num">4</span>
+													</div>
+											<div class="calendario__dia es-pasado">
+							<span class="calendario__num">5</span>
+													</div>
+											<div class="calendario__dia es-pasado">
+							<span class="calendario__num">6</span>
+													</div>
+											<div class="calendario__dia es-pasado">
+							<span class="calendario__num">7</span>
+													</div>
+											<div class="calendario__dia es-pasado">
+							<span class="calendario__num">8</span>
+													</div>
+											<div class="calendario__dia es-pasado">
+							<span class="calendario__num">9</span>
+													</div>
+											<div class="calendario__dia es-pasado">
+							<span class="calendario__num">10</span>
+													</div>
+											<div class="calendario__dia es-hoy">
+							<span class="calendario__num">11</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">12</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">13</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">14</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">15</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">16</span>
+													</div>
+											<div class="calendario__dia tiene-show">
+							<span class="calendario__num">17</span>
+															<a class="calendario__show" href="index.html#" target="_blank" rel="noopener" data-tipo="musica" data-disponible="1">
+									<span class="calendario__show-cat">Música · 21:00 h</span>
+									<span class="calendario__show-titulo">Los Estanques</span>
+									<span class="calendario__show-precio">16 €</span>
+								</a>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">18</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">19</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">20</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">21</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">22</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">23</span>
+													</div>
+											<div class="calendario__dia tiene-show">
+							<span class="calendario__num">24</span>
+															<a class="calendario__show" href="index.html#" target="_blank" rel="noopener" data-tipo="humor" data-disponible="1">
+									<span class="calendario__show-cat">Humor · 20:30 h</span>
+									<span class="calendario__show-titulo">Galder Varas</span>
+									<span class="calendario__show-precio">18 €</span>
+								</a>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">25</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">26</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">27</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">28</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">29</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">30</span>
+													</div>
+											<div class="calendario__dia tiene-show">
+							<span class="calendario__num">31</span>
+															<a class="calendario__show" href="index.html#" target="_blank" rel="noopener" data-tipo="sesiones" data-disponible="1">
+									<span class="calendario__show-cat">Sesiones · 23:00 h</span>
+									<span class="calendario__show-titulo">Club SVQ</span>
+									<span class="calendario__show-precio">10 €</span>
+								</a>
+													</div>
+																<span class="calendario__dia is-vacio" aria-hidden="true"></span>
+											<span class="calendario__dia is-vacio" aria-hidden="true"></span>
+											<span class="calendario__dia is-vacio" aria-hidden="true"></span>
+									</div>
+							<div class="calendario__rejilla" data-cal-mes="2027-01" data-cal-nombre="Enero 2027" hidden>
+											<span class="calendario__dow">L</span>
+											<span class="calendario__dow">M</span>
+											<span class="calendario__dow">X</span>
+											<span class="calendario__dow">J</span>
+											<span class="calendario__dow">V</span>
+											<span class="calendario__dow">S</span>
+											<span class="calendario__dow">D</span>
+																<span class="calendario__dia is-vacio" aria-hidden="true"></span>
+											<span class="calendario__dia is-vacio" aria-hidden="true"></span>
+											<span class="calendario__dia is-vacio" aria-hidden="true"></span>
+											<span class="calendario__dia is-vacio" aria-hidden="true"></span>
+																<div class="calendario__dia">
+							<span class="calendario__num">1</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">2</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">3</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">4</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">5</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">6</span>
+													</div>
+											<div class="calendario__dia tiene-show">
+							<span class="calendario__num">7</span>
+															<a class="calendario__show" href="index.html#" target="_blank" rel="noopener" data-tipo="impro" data-disponible="1">
+									<span class="calendario__show-cat">Impro · 20:30 h</span>
+									<span class="calendario__show-titulo">Impro Sevilla</span>
+									<span class="calendario__show-precio">12 €</span>
+								</a>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">8</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">9</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">10</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">11</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">12</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">13</span>
+													</div>
+											<div class="calendario__dia tiene-show">
+							<span class="calendario__num">14</span>
+															<a class="calendario__show is-agotado" href="index.html#" data-tipo="musica" data-disponible="0">
+									<span class="calendario__show-cat">Música · 21:00 h</span>
+									<span class="calendario__show-titulo">Ruido Local</span>
+									<span class="calendario__show-precio">Agotado</span>
+								</a>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">15</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">16</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">17</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">18</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">19</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">20</span>
+													</div>
+											<div class="calendario__dia tiene-show">
+							<span class="calendario__num">21</span>
+															<a class="calendario__show" href="index.html#" data-tipo="escena" data-disponible="0">
+									<span class="calendario__show-cat">Escena · 20:30 h</span>
+									<span class="calendario__show-titulo">La Tangente</span>
+									<span class="calendario__show-precio">14 €</span>
+								</a>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">22</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">23</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">24</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">25</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">26</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">27</span>
+													</div>
+											<div class="calendario__dia tiene-show">
+							<span class="calendario__num">28</span>
+															<a class="calendario__show" href="index.html#" target="_blank" rel="noopener" data-tipo="humor" data-disponible="1">
+									<span class="calendario__show-cat">Humor · 21:30 h</span>
+									<span class="calendario__show-titulo">Noche de Micro Abierto</span>
+									<span class="calendario__show-precio">6 €</span>
+								</a>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">29</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">30</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">31</span>
+													</div>
+														</div>
+							<div class="calendario__rejilla" data-cal-mes="2027-02" data-cal-nombre="Febrero 2027" hidden>
+											<span class="calendario__dow">L</span>
+											<span class="calendario__dow">M</span>
+											<span class="calendario__dow">X</span>
+											<span class="calendario__dow">J</span>
+											<span class="calendario__dow">V</span>
+											<span class="calendario__dow">S</span>
+											<span class="calendario__dow">D</span>
+																					<div class="calendario__dia">
+							<span class="calendario__num">1</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">2</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">3</span>
+													</div>
+											<div class="calendario__dia tiene-show">
+							<span class="calendario__num">4</span>
+															<a class="calendario__show" href="index.html#" target="_blank" rel="noopener" data-tipo="musica" data-disponible="1">
+									<span class="calendario__show-cat">Música · 21:00 h</span>
+									<span class="calendario__show-titulo">Trío Alameda</span>
+									<span class="calendario__show-precio">15 €</span>
+								</a>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">5</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">6</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">7</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">8</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">9</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">10</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">11</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">12</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">13</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">14</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">15</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">16</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">17</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">18</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">19</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">20</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">21</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">22</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">23</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">24</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">25</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">26</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">27</span>
+													</div>
+											<div class="calendario__dia">
+							<span class="calendario__num">28</span>
+													</div>
+														</div>
+					</div>
 	</section>
 
 <section class="section entradas-info">

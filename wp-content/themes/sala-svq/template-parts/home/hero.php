@@ -45,8 +45,7 @@ $proximo  = $proximos['items'][0] ?? null;
 
 	<div class="hero-rata__escena" data-hero-foco aria-hidden="true">
 		<div class="hero-rata__muro">
-			<div class="hero-rata__titular">LA SALA</div>
-			<div class="hero-rata__titular hero-rata__titular--contorno">LA SALA</div>
+			<div class="hero-rata__titular"><span class="hero-rata__letra">L</span><span class="hero-rata__letra">A</span> <span class="hero-rata__letra">S</span><span class="hero-rata__letra">A</span><span class="hero-rata__letra">L</span><span class="hero-rata__letra">A</span></div>
 			<div class="hero-rata__titular hero-rata__titular--calco">L<span class="hero-rata__a">A<span class="hero-rata__asoma"><span class="hero-rata__rata" style="background-image:url('<?php echo esc_url( SALASVQ_URI . '/assets/img/mascota/rata-asoma-sheet.png' ); ?>')"></span></span></span> SALA</div>
 		</div>
 		<div class="hero-rata__titular hero-rata__titular--svq">SVQ</div>
