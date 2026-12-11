@@ -1913,7 +1913,7 @@ body {
 .contacto-datos__item span {
 	display: block;
 	margin-bottom: 0.6rem;
-	color: var(--pink);
+	color: var(--yellow);
 }
 
 .contacto-datos__item p {
@@ -3362,21 +3362,16 @@ body {
 	letter-spacing: -0.01em;
 }
 
-/* Foco del cursor: copia encima recortada a un círculo que sigue al ratón;
-   dentro, las letras pasan a negro con trazo rojo grueso. */
-.hero-rata__titular--contorno {
-	position: absolute;
-	inset: 0;
-	z-index: 2;
-	color: transparent;
-	-webkit-text-stroke: 3px var(--yellow);
-	clip-path: circle(9rem at var(--mx) var(--my));
-	pointer-events: none;
+/* Hover por letra: la letra entera pasa a contorno rojo (sin cortes). */
+.hero-rata__letra {
+	display: inline-block;
+	-webkit-text-stroke: 3px transparent;
+	transition: color 0.25s ease, -webkit-text-stroke-color 0.25s ease;
 }
 
-.hero-rata__muro > .hero-rata__titular:first-child {
-	-webkit-mask-image: radial-gradient(circle 9rem at var(--mx) var(--my), transparent 99%, #000 100%);
-	mask-image: radial-gradient(circle 9rem at var(--mx) var(--my), transparent 99%, #000 100%);
+.hero-rata__letra:hover {
+	color: transparent;
+	-webkit-text-stroke-color: var(--yellow);
 }
 
 .hero-rata__titular--calco {
@@ -4161,3 +4156,360 @@ a.ticket__btn:hover {
 		background: linear-gradient(180deg, rgba(12, 12, 12, 0.35) 0%, rgba(12, 12, 12, 0.8) 45%, #0c0c0c 100%);
 	}
 }
+
+/* ==========================================================================
+   Entradas: barra de filtros + vista calendario
+   ========================================================================== */
+.entradas-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem 2rem;
+	padding: 1.1rem 0;
+	margin-bottom: 1.75rem;
+	border-top: 2px solid var(--paper);
+	border-bottom: 1px solid rgba(240, 235, 225, 0.2);
+}
+
+.entradas-toolbar__grupo {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 0.75rem;
+}
+
+.entradas-toolbar__label {
+	font-size: 0.72rem;
+	font-weight: 800;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--yellow);
+	margin-right: 0.25rem;
+}
+
+.chip {
+	font: inherit;
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--paper);
+	background: transparent;
+	border: 1.5px solid rgba(240, 235, 225, 0.35);
+	border-radius: 999px;
+	padding: 0.4em 0.95em;
+	cursor: pointer;
+	transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.chip:hover { border-color: var(--paper); }
+.chip.is-active { background: var(--paper); color: #0c0c0c; border-color: var(--paper); }
+
+.entradas-toolbar__select {
+	font: inherit;
+	font-size: 0.85rem;
+	font-weight: 700;
+	color: var(--paper);
+	background: #0c0c0c;
+	border: 1.5px solid rgba(240, 235, 225, 0.35);
+	border-radius: 999px;
+	padding: 0.45em 2.2em 0.45em 1em;
+	appearance: none;
+	background-image: linear-gradient(45deg, transparent 50%, var(--paper) 50%), linear-gradient(135deg, var(--paper) 50%, transparent 50%);
+	background-position: calc(100% - 1.1em) 55%, calc(100% - 0.75em) 55%;
+	background-size: 0.35em 0.35em;
+	background-repeat: no-repeat;
+}
+
+.entradas-toolbar__check {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45em;
+	font-size: 0.85rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.entradas-toolbar__check input { accent-color: var(--yellow); width: 1.05em; height: 1.05em; }
+
+.entradas-toolbar__vista {
+	display: inline-flex;
+	border: 2px solid var(--paper);
+}
+
+.vista-btn {
+	font: inherit;
+	font-family: var(--font-display);
+	font-size: 1.05rem;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: var(--paper);
+	background: transparent;
+	border: 0;
+	padding: 0.4em 1em;
+	cursor: pointer;
+}
+
+.vista-btn.is-active { background: var(--yellow); }
+
+.entradas-vacio { padding: 2rem 0; font-weight: 600; }
+
+.ticket[hidden],
+.calendario__show[hidden] { display: none !important; }
+
+.calendario__nav {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 1rem;
+}
+
+.calendario__mes {
+	font-family: var(--font-display);
+	font-size: clamp(1.8rem, 4vw, 3rem);
+	text-transform: uppercase;
+	line-height: 1;
+}
+
+.calendario__flecha {
+	font-size: 1.4rem;
+	width: 2.8rem;
+	height: 2.8rem;
+	color: var(--paper);
+	background: transparent;
+	border: 2px solid var(--paper);
+	cursor: pointer;
+}
+
+.calendario__flecha:hover:not(:disabled) { background: var(--paper); color: #0c0c0c; }
+.calendario__flecha:disabled { opacity: 0.25; cursor: default; }
+
+.calendario__rejilla {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: 2px;
+	background: rgba(240, 235, 225, 0.12);
+	border: 2px solid rgba(240, 235, 225, 0.12);
+}
+
+.calendario__rejilla[hidden] { display: none; }
+
+.calendario__dow {
+	background: #0c0c0c;
+	font-size: 0.72rem;
+	font-weight: 800;
+	letter-spacing: 0.14em;
+	text-align: center;
+	padding: 0.6rem 0;
+	color: rgba(240, 235, 225, 0.6);
+}
+
+.calendario__dia {
+	position: relative;
+	min-height: 7.5rem;
+	background: #121212;
+	padding: 0.45rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+}
+
+.calendario__dia.is-vacio { background: #0c0c0c; }
+.calendario__dia.es-pasado .calendario__num { opacity: 0.3; }
+.calendario__dia.tiene-show { background: #181818; }
+
+.calendario__num {
+	font-family: var(--font-display);
+	font-size: 1.15rem;
+	line-height: 1;
+}
+
+.calendario__dia.es-hoy .calendario__num {
+	display: inline-grid;
+	place-items: center;
+	width: 1.7rem;
+	height: 1.7rem;
+	background: var(--paper);
+	color: #0c0c0c;
+	border-radius: 50%;
+}
+
+.calendario__show {
+	display: grid;
+	gap: 0.1rem;
+	padding: 0.4rem 0.5rem;
+	background: var(--paper);
+	color: #0c0c0c;
+	text-decoration: none;
+	border-left: 4px solid var(--yellow);
+	transition: transform 0.15s;
+}
+
+.calendario__show:hover { transform: translateY(-2px); }
+
+.calendario__show-cat {
+	font-size: 0.62rem;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--yellow);
+}
+
+.calendario__show-titulo {
+	font-family: var(--font-display);
+	font-size: 1rem;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+.calendario__show-precio { font-size: 0.75rem; font-weight: 700; }
+
+.calendario__show.is-agotado { opacity: 0.55; }
+.calendario__show.is-agotado .calendario__show-titulo { text-decoration: line-through; }
+
+@media (max-width: 760px) {
+	.entradas-toolbar { flex-direction: column; align-items: flex-start; }
+	.calendario__dia { min-height: 3.4rem; padding: 0.3rem; }
+	.calendario__show { padding: 0; border: 0; background: var(--yellow); width: 0.6rem; height: 0.6rem; border-radius: 50%; }
+	.calendario__show > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+
+[data-vista-panel][hidden] { display: none !important; }
+
+/* ==========================================================================
+   Contacto — formulario
+   ========================================================================== */
+.contacto-form {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	gap: clamp(2rem, 5vw, 5rem);
+	align-items: start;
+}
+
+.contacto-form__texto { font-size: 1.15rem; line-height: 1.5; max-width: 34ch; margin: 1.25rem 0 2rem; }
+
+.contacto-form__atajos { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.contacto-form__atajos li { padding-left: 1rem; border-left: 4px solid var(--yellow); font-size: 0.95rem; line-height: 1.45; }
+.contacto-form__atajos span { display: block; font-weight: 800; }
+
+.cform {
+	display: grid;
+	gap: 1.4rem;
+	background: #0c0c0c;
+	color: var(--paper);
+	padding: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.cform__asunto { border: 0; margin: 0; padding: 0; }
+
+.cform__label {
+	display: flex;
+	justify-content: space-between;
+	font-size: 0.72rem;
+	font-weight: 800;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: rgba(240, 235, 225, 0.7);
+	margin-bottom: 0.55rem;
+	padding: 0;
+}
+
+.cform__contador { font-weight: 600; letter-spacing: 0.04em; }
+
+.cform__pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cform__pill input { position: absolute; opacity: 0; pointer-events: none; }
+.cform__pill span {
+	display: inline-block;
+	font-size: 0.85rem;
+	font-weight: 700;
+	padding: 0.5em 1em;
+	border: 1.5px solid rgba(240, 235, 225, 0.35);
+	border-radius: 999px;
+	cursor: pointer;
+	transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.cform__pill span:hover { border-color: var(--paper); }
+.cform__pill input:checked + span { background: var(--yellow); border-color: var(--yellow); color: #fff; }
+.cform__pill input:focus-visible + span { outline: 2px solid var(--pink); outline-offset: 2px; }
+
+.cform__fila { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+.cform__fila[hidden] { display: none; }
+
+.cform__campo input,
+.cform__campo textarea {
+	width: 100%;
+	font: inherit;
+	font-size: 1.05rem;
+	color: var(--paper);
+	background: transparent;
+	border: 0;
+	border-bottom: 2px solid rgba(240, 235, 225, 0.35);
+	padding: 0.55rem 0;
+	border-radius: 0;
+	transition: border-color 0.15s;
+	color-scheme: dark;
+}
+
+.cform__campo textarea { resize: vertical; min-height: 8rem; border: 2px solid rgba(240, 235, 225, 0.35); padding: 0.75rem; }
+.cform__campo input:focus,
+.cform__campo textarea:focus { outline: none; border-color: var(--paper); }
+
+.cform__error { display: none; margin-top: 0.4rem; font-size: 0.82rem; font-weight: 700; color: #ff5a5a; }
+.cform__campo.is-error .cform__error,
+.cform__privacidad.is-error + .cform__error--priv { display: block; }
+.cform__campo.is-error input,
+.cform__campo.is-error textarea { border-color: #ff5a5a; }
+
+.cform__privacidad { display: flex; gap: 0.6rem; align-items: center; font-size: 0.9rem; cursor: pointer; }
+.cform__privacidad input { accent-color: var(--yellow); width: 1.1rem; height: 1.1rem; }
+.cform__error--priv { margin-top: -0.9rem; }
+
+.cform__pie { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+
+.cform__enviar {
+	font-family: var(--font-display);
+	font-size: 1.5rem;
+	text-transform: uppercase;
+	color: #fff;
+	background: var(--yellow);
+	border: 0;
+	padding: 0.55em 1.2em;
+	cursor: pointer;
+	transition: transform 0.15s, background 0.15s;
+}
+.cform__enviar:hover { transform: translateY(-2px); background: #ff2e2e; }
+
+.cform__alt { margin: 0; font-size: 0.9rem; color: rgba(240, 235, 225, 0.7); }
+.cform__alt a { color: var(--paper); font-weight: 700; }
+
+.cform__ok {
+	margin: 0;
+	padding: 1rem 1.2rem;
+	background: var(--pink);
+	color: #0c0c0c;
+	font-weight: 800;
+}
+
+.cform.is-enviado .cform__enviar { opacity: 0.4; pointer-events: none; }
+
+@media (max-width: 860px) {
+	.contacto-form { grid-template-columns: 1fr; }
+	.cform__fila { grid-template-columns: 1fr; }
+}
+.contacto-datos__item p span { color: inherit; margin: 0.3em 0 0; }
+
+/* Rata con paraguas clicable: capas tela/cuerpo para plegar el paraguas. */
+.mascota-lluvia { pointer-events: auto; cursor: pointer; }
+.mascota-lluvia .mascota-faller__sprite { position: relative; }
+.mascota-lluvia__tela {
+	position: absolute !important;
+	inset: 0;
+	clip-path: inset(0 0 69% 0);
+	transform-origin: 63% 8%;
+	transition: transform 0.16s cubic-bezier(.5,0,.5,1);
+}
+.mascota-lluvia__cuerpo { clip-path: inset(30.5% 0 0 0); }
+.mascota-lluvia.is-picado .mascota-faller__sprite { animation-play-state: paused; }
+.mascota-lluvia.is-cerrado .mascota-lluvia__tela { transform: scale(0.16, 1.12); }
+.mascota-lluvia.is-picado:not(.is-cerrado) .mascota-faller__sprite { animation-play-state: running; }

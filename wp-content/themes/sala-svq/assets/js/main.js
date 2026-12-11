@@ -324,7 +324,7 @@
 	// Foco de escenario en el hero: la capa sólida de "LA SALA" tiene un
 	// agujero que sigue al cursor (variables --mx/--my) y deja ver el
 	// contorno de debajo.
-	// Lluvia de ratas con paraguas: cada 5–11 s cae una (máx. 3 a la vez)
+	// Ratas con paraguas: de vez en cuando (16–45 s, una a la vez)
 	// con posición, tamaño, velocidad y deriva distintos.
 	function initLluviaRatas() {
 		var tpl = document.querySelector(".mascota-faller .mascota-faller__sprite");
@@ -333,7 +333,7 @@
 		var vivas = 0;
 		function rnd(a, b) { return a + Math.random() * (b - a); }
 		function soltar() {
-			if (vivas < 3 && !document.hidden) {
+			if (vivas < 1 && !document.hidden) {
 				var movil = window.innerWidth < 640;
 				var s = Math.round(movil ? rnd(34, 58) : rnd(44, 110));
 				var el = document.createElement("div");
@@ -346,16 +346,129 @@
 				el.style.setProperty("--d", rnd(1, 4).toFixed(1) + "vw");
 				el.style.setProperty("--b", rnd(1.3, 1.8).toFixed(2) + "s");
 				if (s < 60) el.style.opacity = "0.85";
-				el.appendChild(tpl.cloneNode(true));
+				// Dos capas del mismo sprite: la tela del paraguas (arriba) y el
+				// cuerpo, para poder plegar el paraguas al hacer clic.
+				var tela = tpl.cloneNode(true); tela.classList.add("mascota-lluvia__tela");
+				var cuerpo = tpl.cloneNode(true); cuerpo.classList.add("mascota-lluvia__cuerpo");
+				el.appendChild(cuerpo); el.appendChild(tela);
+				var fuera = false;
+				function quitar() { if (!fuera) { fuera = true; el.remove(); vivas--; } }
 				el.addEventListener("animationend", function (e) {
-					if (e.target === el) { el.remove(); vivas--; }
+					if (e.target === el) quitar();
 				});
+				el.addEventListener("click", function () { picado(el, s, quitar); }, { once: true });
 				document.body.appendChild(el);
 				vivas++;
 			}
-			setTimeout(soltar, rnd(5000, 11000));
+			setTimeout(soltar, rnd(16000, 45000));
 		}
-		setTimeout(soltar, 2500);
+		setTimeout(soltar, rnd(5000, 12000));
+	}
+
+	// Clic en una rata: cierra el paraguas, cae en picado, lo reabre justo
+	// antes del suelo y aterriza con un pequeño rebote.
+	function picado(el, s, quitar) {
+		if (!el.animate) return;
+		var m = new DOMMatrixReadOnly(getComputedStyle(el).transform);
+		var op = getComputedStyle(el).opacity;
+		el.style.animation = "none";
+		el.style.transform = m.toString();
+		el.style.opacity = op;
+		el.classList.add("is-picado", "is-cerrado");
+		var x = m.m41, y = m.m42;
+		var suelo = window.innerHeight - s * (269 / 207) - 6;
+		if (suelo < y) suelo = y;
+		var dist = suelo - y;
+		var tCaida = Math.max(380, Math.min(900, dist * 1.1));
+		var cae = el.animate(
+			[
+				{ transform: "translate(" + x + "px," + y + "px) rotate(0deg)", easing: "cubic-bezier(.55,0,1,.45)" },
+				{ transform: "translate(" + x + "px," + (y - s * 0.15) + "px) rotate(-6deg)", offset: 0.12, easing: "cubic-bezier(.6,0,1,1)" },
+				{ transform: "translate(" + x + "px," + (y + dist * 0.82) + "px) rotate(4deg)" }
+			],
+			{ duration: tCaida, fill: "forwards" }
+		);
+		cae.onfinish = function () {
+			el.classList.remove("is-cerrado");
+			var y2 = y + dist * 0.82;
+			var aterriza = el.animate(
+				[
+					{ transform: "translate(" + x + "px," + y2 + "px) rotate(4deg)", easing: "cubic-bezier(.2,.7,.3,1)" },
+					{ transform: "translate(" + x + "px," + suelo + "px) rotate(0deg) scale(1.06,.92)", offset: 0.75 },
+					{ transform: "translate(" + x + "px," + suelo + "px) rotate(0deg) scale(1,1)" }
+				],
+				{ duration: 650, fill: "forwards" }
+			);
+			aterriza.onfinish = function () {
+				var fin = el.animate(
+					[{ opacity: 1 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }],
+					{ duration: 1800, fill: "forwards" }
+				);
+				fin.onfinish = quitar;
+			};
+		};
+	}
+
+	// Entradas: filtros (tipo, mes, disponibles) + vista lista/calendario.
+	function initEntradas() {
+		var bar = document.querySelector("[data-entradas-toolbar]");
+		if (!bar) return;
+		var tipo = "todos", mes = "todos", solo = false, vista = "lista";
+		var tickets = [].slice.call(document.querySelectorAll(".ticket-list .ticket"));
+		var shows = [].slice.call(document.querySelectorAll(".calendario__show"));
+		var rejillas = [].slice.call(document.querySelectorAll("[data-cal-mes]"));
+		var titulo = document.querySelector("[data-cal-titulo]");
+		var vacio = document.querySelector("[data-entradas-vacio]");
+		var idx = 0;
+
+		function pasa(el, conMes) {
+			if (tipo !== "todos" && el.dataset.tipo !== tipo) return false;
+			if (solo && el.dataset.disponible !== "1") return false;
+			if (conMes && mes !== "todos" && el.dataset.mes !== mes) return false;
+			return true;
+		}
+		function pintarCal() {
+			rejillas.forEach(function (r, i) { r.hidden = i !== idx; });
+			if (titulo && rejillas[idx]) titulo.textContent = rejillas[idx].dataset.calNombre;
+			var prev = document.querySelector("[data-cal-prev]"), next = document.querySelector("[data-cal-next]");
+			if (prev) prev.disabled = idx <= 0;
+			if (next) next.disabled = idx >= rejillas.length - 1;
+		}
+		function aplicar() {
+			var visibles = 0;
+			tickets.forEach(function (t) { var ok = pasa(t, true); t.hidden = !ok; if (ok) visibles++; });
+			shows.forEach(function (sh) { sh.hidden = !pasa(sh, false); });
+			if (mes !== "todos") {
+				rejillas.forEach(function (r, i) { if (r.dataset.calMes === mes) idx = i; });
+			}
+			pintarCal();
+			if (vacio) vacio.hidden = vista !== "lista" || visibles > 0;
+		}
+
+		bar.querySelectorAll("[data-f-tipo]").forEach(function (b) {
+			b.addEventListener("click", function () {
+				bar.querySelectorAll("[data-f-tipo]").forEach(function (x) { x.classList.toggle("is-active", x === b); });
+				tipo = b.dataset.fTipo; aplicar();
+			});
+		});
+		var sel = bar.querySelector("[data-f-mes]");
+		if (sel) sel.addEventListener("change", function () { mes = sel.value; aplicar(); });
+		var chk = bar.querySelector("[data-f-disponibles]");
+		if (chk) chk.addEventListener("change", function () { solo = chk.checked; aplicar(); });
+		bar.querySelectorAll("[data-vista]").forEach(function (b) {
+			b.addEventListener("click", function () {
+				vista = b.dataset.vista;
+				bar.querySelectorAll("[data-vista]").forEach(function (x) {
+					var on = x === b; x.classList.toggle("is-active", on); x.setAttribute("aria-pressed", on ? "true" : "false");
+				});
+				document.querySelectorAll("[data-vista-panel]").forEach(function (p) { p.hidden = p.dataset.vistaPanel !== vista; });
+				aplicar();
+			});
+		});
+		var prev = document.querySelector("[data-cal-prev]"), next = document.querySelector("[data-cal-next]");
+		if (prev) prev.addEventListener("click", function () { if (idx > 0) { idx--; pintarCal(); } });
+		if (next) next.addEventListener("click", function () { if (idx < rejillas.length - 1) { idx++; pintarCal(); } });
+		aplicar();
 	}
 
 	function initHeroFoco() {
@@ -521,14 +634,54 @@
 
 	// Preselecciona "Tipo de consulta" en el formulario de contacto cuando
 	// se llega con ?asunto=alquiler (enlace desde "Alquila la sala").
+	// Formulario de contacto: asunto en píldoras (con ?asunto= de la URL),
+	// campos extra según el asunto, contador y validación en línea.
 	function initContactoAsunto() {
-		var select = document.getElementById("c-asunto");
-		if (!select) return;
-		var params = new URLSearchParams(window.location.search);
-		var asunto = params.get("asunto");
-		if (asunto && select.querySelector('option[value="' + asunto + '"]')) {
-			select.value = asunto;
+		var form = document.querySelector("[data-cform]");
+		if (!form) return;
+		var radios = form.querySelectorAll('input[name="asunto"]');
+		var extras = form.querySelectorAll("[data-solo]");
+		function actualizar() {
+			var v = (form.querySelector('input[name="asunto"]:checked') || {}).value;
+			extras.forEach(function (e) { e.hidden = e.dataset.solo !== v; });
 		}
+		var inicial = new URLSearchParams(window.location.search).get("asunto");
+		radios.forEach(function (r) {
+			if (inicial && r.value === inicial) r.checked = true;
+			r.addEventListener("change", actualizar);
+		});
+		actualizar();
+
+		var ta = form.querySelector("textarea"), cont = form.querySelector("[data-contador]");
+		if (ta && cont) ta.addEventListener("input", function () { cont.textContent = ta.value.length + " / 1000"; });
+
+		function valido(el) {
+			if (el.type === "checkbox") return el.checked;
+			if (el.type === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+			if (el.tagName === "TEXTAREA") return el.value.trim().length >= 10;
+			return el.value.trim().length > 0;
+		}
+		function marcar(el) {
+			var ok = valido(el);
+			var cont = el.type === "checkbox" ? form.querySelector(".cform__privacidad") : el.closest(".cform__campo");
+			if (cont) cont.classList.toggle("is-error", !ok);
+			el.setAttribute("aria-invalid", ok ? "false" : "true");
+			return ok;
+		}
+		var req = form.querySelectorAll("[required]");
+		req.forEach(function (el) {
+			el.addEventListener("blur", function () { if (el.value || el.type === "checkbox") marcar(el); });
+			el.addEventListener("input", function () { if (el.getAttribute("aria-invalid") === "true") marcar(el); });
+			el.addEventListener("change", function () { if (el.type === "checkbox") marcar(el); });
+		});
+		form.addEventListener("submit", function (e) {
+			e.preventDefault();
+			var primero = null;
+			req.forEach(function (el) { if (!marcar(el) && !primero) primero = el; });
+			if (primero) { primero.focus(); return; }
+			form.classList.add("is-enviado");
+			form.querySelector(".cform__ok").hidden = false;
+		});
 	}
 
 	// Estado vacío cuando un filtro de Agenda no tiene eventos.
@@ -586,6 +739,7 @@
 		initHeroPixelReveal();
 		initHeroFoco();
 		initLluviaRatas();
+		initEntradas();
 		initTicketTear();
 	});
 })();
