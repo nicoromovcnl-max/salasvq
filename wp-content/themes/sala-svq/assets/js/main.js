@@ -359,13 +359,55 @@
 				el.addEventListener("animationend", function (e) {
 					if (e.target === el) quitar();
 				});
-				el.addEventListener("click", function () { picado(el, s, quitar); }, { once: true });
+				arrastrable(el, s, quitar);
 				document.body.appendChild(el);
 				vivas++;
 			}
 			setTimeout(soltar, rnd(16000, 45000));
 		}
 		setTimeout(soltar, rnd(5000, 12000));
+	}
+
+	// Arrastrar: se coge la rata y se sube o baja; al soltarla sigue
+	// cayendo con el paraguas abierto desde ahí. Un clic sin mover = picado.
+	function arrastrable(el, s, quitar) {
+		var cogida = false, movida = false, ox = 0, oy = 0, sx = 0, sy = 0, anim = null, picada = false;
+		function pos() { var m = new DOMMatrixReadOnly(getComputedStyle(el).transform); return [m.m41, m.m42]; }
+		el.style.touchAction = "none";
+		el.addEventListener("pointerdown", function (e) {
+			if (picada) return;
+			e.preventDefault();
+			var p = pos();
+			if (anim) anim.cancel();
+			el.style.animation = "none";
+			el.style.transform = "translate(" + p[0] + "px," + p[1] + "px)";
+			ox = e.clientX - p[0]; oy = e.clientY - p[1]; sx = e.clientX; sy = e.clientY;
+			cogida = true; movida = false;
+			el.classList.add("is-cogida");
+			el.setPointerCapture(e.pointerId);
+		});
+		el.addEventListener("pointermove", function (e) {
+			if (!cogida) return;
+			if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 6) movida = true;
+			el.style.transform = "translate(" + (e.clientX - ox) + "px," + (e.clientY - oy) + "px)";
+		});
+		function soltarla() {
+			if (!cogida) return;
+			cogida = false;
+			el.classList.remove("is-cogida");
+			if (!movida) { picada = true; picado(el, s, quitar); return; }
+			var p = pos(), salida = window.innerHeight + s * 1.6;
+			anim = el.animate(
+				[
+					{ transform: "translate(" + p[0] + "px," + p[1] + "px)" },
+					{ transform: "translate(" + p[0] + "px," + salida + "px)" }
+				],
+				{ duration: Math.max(1500, (salida - p[1]) * 16), easing: "linear", fill: "forwards" }
+			);
+			anim.onfinish = quitar;
+		}
+		el.addEventListener("pointerup", soltarla);
+		el.addEventListener("pointercancel", soltarla);
 	}
 
 	// Clic en una rata: cierra el paraguas, cae en picado, lo reabre justo
