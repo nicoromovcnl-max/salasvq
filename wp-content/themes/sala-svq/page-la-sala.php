@@ -9,35 +9,38 @@
 get_header();
 ?>
 
-<section class="lasala-hero" data-component="lasala-hero">
-	<div class="lasala-hero__media cutout-frame">
-		<img src="<?php echo esc_url( salasvq_demo_photo( 'bar-interior-2', 'la-sala-1.svg' ) ); ?>" alt="" id="lasala-hero-img">
-		<span class="tape-mark tape-mark--top" aria-hidden="true"></span>
-		<span class="tape-mark tape-mark--bottom" aria-hidden="true"></span>
+<section class="ls-hero" data-component="lasala-hero">
+	<img class="ls-hero__img" src="<?php echo esc_url( salasvq_demo_photo( 'bar-interior-2', 'la-sala-1.svg' ) ); ?>" alt="" id="lasala-hero-img">
+	<div class="ls-hero__copy">
+		<p class="band__label">Sala SVQ · Pumarejo, Sevilla</p>
+		<h1 class="ls-hero__titular">La Sala</h1>
+		<p class="ls-hero__texto">Música, humor, escena e impro en una nave del Pumarejo. Desde 2014, con el público a un metro del escenario.</p>
 	</div>
-	<div class="lasala-hero__copy">
-		<span class="mark mark--yellow">SALA SVQ · SEVILLA</span>
-		<h1 class="lasala-hero__titular">LA<br>SALA</h1>
-		<p class="lasala-hero__texto">Un espacio cultural en el corazón del Pumarejo. Música, humor, escena y sesiones conviven aquí sin demasiadas reglas desde hace más de una década.</p>
-		<span class="hand-note">— desde 2014</span>
+	<ul class="ls-cifras">
+		<li><strong>220</strong><span>personas de pie</span></li>
+		<li><strong>1&nbsp;m</strong><span>del público al escenario</span></li>
+		<li><strong>2014</strong><span>abriendo puertas</span></li>
+		<li><strong>32</strong><span>canales de mesa digital</span></li>
+	</ul>
+</section>
+
+<section class="band band--light ls-manifiesto">
+	<div class="band__inner ls-manifiesto__inner">
+		<p class="ls-manifiesto__cita">«El público está a un metro del escenario, y eso lo cambia&nbsp;todo.»</p>
+		<div class="ls-manifiesto__texto">
+			<p>Sala SVQ nació para ser un sitio de cercanía: aforo reducido, sonido cuidado y una programación que no distingue entre música, humor e improvisación.</p>
+			<p>Una nave industrial reconvertida: la barra a un lado, el escenario elevado apenas unos centímetros y una acústica que sirve igual para un trío acústico que para una sesión de vinilos hasta la madrugada.</p>
+		</div>
 	</div>
 </section>
 
-<section class="section lasala-detalle">
-	<h2 class="section__titular section__titular--tight"><span>UN ESCENARIO</span><span>PEQUEÑO</span></h2>
-	<p class="lasala-detalle__texto">Sala SVQ nació para ser un sitio de cercanía: aforo reducido, sonido cuidado y una programación que no distingue entre música, humor e improvisación. Aquí el público está a un metro del escenario, y eso cambia cómo se vive un concierto o un monólogo.</p>
-	<p class="lede lasala-detalle__pull">«El público está a un metro del escenario, y eso lo cambia todo.»</p>
-	<p class="lasala-detalle__texto">El espacio combina una estructura de nave industrial reconvertida con detalles propios: la barra a un lado, el escenario elevado apenas unos centímetros, y una acústica pensada tanto para un trío acústico como para una sesión de vinilos hasta la madrugada.</p>
-</section>
-
-<section class="lasala-palabras" data-component="lasala-palabras">
-	<span class="eyebrow lasala-palabras__eyebrow">02 — LO QUE PASA AQUÍ</span>
-	<ul class="lasala-palabras__lista">
-		<li><a href="/musica/">MÚSICA</a></li>
-		<li><a href="/humor/">HUMOR</a></li>
-		<li><a href="/escena/">ESCENA</a></li>
-		<li><a href="/impro/">IMPRO</a></li>
-		<li><a href="/sesiones/">SESIONES</a></li>
+<section class="ls-programa" aria-label="Lo que pasa aquí">
+	<ul class="ls-programa__lista">
+		<li><a href="/agenda/?cat=musica">Conciertos</a></li>
+		<li><a href="/agenda/?cat=humor">Monólogos</a></li>
+		<li><a href="/agenda/?cat=impro">Impro</a></li>
+		<li><a href="/agenda/?cat=escena">Escena</a></li>
+		<li><a href="/agenda/?cat=sesiones">Sesiones</a></li>
 	</ul>
 </section>
 
@@ -66,57 +69,53 @@ get_header();
 	</figure>
 </section>
 
-<section class="section lasala-datos">
-	<h2 class="section__titular section__titular--inline">FICHA TÉCNICA</h2>
-	<div class="lasala-datos__grid">
-		<div class="lasala-datos__item">
-			<span class="lasala-datos__num" aria-hidden="true">01</span>
-			<span class="lasala-datos__label">Aforo</span>
-			<p class="lasala-datos__valor">220</p>
-			<p class="lasala-datos__desc">personas de pie · 120 sentadas</p>
+<section class="ls-ficha" id="ficha-tecnica">
+	<div class="ls-ficha__inner">
+		<header class="ls-ficha__head">
+			<p class="band__label">Para artistas, técnicos y promotores</p>
+			<h2 class="ls-ficha__titular">Ficha<br>técnica</h2>
+			<a class="btn btn--outline" href="/contacto/?asunto=colaboracion">Pedir rider completo <span aria-hidden="true">&rarr;</span></a>
+		</header>
+		<div class="ls-ficha__aforo">
+			<span class="ls-ficha__big">220</span>
+			<span class="ls-ficha__big-label">aforo de pie</span>
+			<span class="ls-ficha__big ls-ficha__big--sec">120</span>
+			<span class="ls-ficha__big-label">sentadas</span>
 		</div>
-		<div class="lasala-datos__item">
-			<span class="lasala-datos__num" aria-hidden="true">02</span>
-			<span class="lasala-datos__label">Equipamiento</span>
-			<p class="lasala-datos__desc">PA line array, mesa digital de 32 canales, iluminación DMX, backline básico bajo petición.</p>
-		</div>
-		<div class="lasala-datos__item">
-			<span class="lasala-datos__num" aria-hidden="true">03</span>
-			<span class="lasala-datos__label">Ubicación</span>
-			<p class="lasala-datos__desc">C. Aniceto Sáenz, 1 — junto a la Plaza del Pumarejo, a 10 min de la Alameda.<br><a href="/contacto/#como-llegar" class="lasala-datos__link">Ver mapa y cómo llegar →</a></p>
-		</div>
-		<div class="lasala-datos__item">
-			<span class="lasala-datos__num" aria-hidden="true">04</span>
-			<span class="lasala-datos__label">Barra</span>
-			<p class="lasala-datos__desc">Cócteles de autor, cervezas artesanas locales y buena selección sin alcohol.</p>
-		</div>
+		<dl class="ls-ficha__tabla">
+			<div><dt>Sonido</dt><dd>PA line array · mesa digital de 32 canales</dd></div>
+			<div><dt>Luces</dt><dd>Iluminación DMX</dd></div>
+			<div><dt>Backline</dt><dd>Básico, bajo petición</dd></div>
+			<div><dt>Escenario</dt><dd>Elevado, a un metro del público</dd></div>
+			<div><dt>Barra</dt><dd>Cócteles de autor, cerveza artesana local, opciones sin alcohol</dd></div>
+			<div><dt>Acceso</dt><dd>Entrada principal sin escalones</dd></div>
+			<div><dt>Dirección</dt><dd>C. Aniceto Sáenz, 1 · junto a la Plaza del Pumarejo · <a href="/contacto/#como-llegar">cómo llegar &rarr;</a></dd></div>
+		</dl>
 	</div>
 </section>
 
-<section class="alquiler" data-component="alquiler" id="alquila-la-sala">
-	<div class="alquiler__inner">
-		<h2 class="alquiler__titular">ALQUILA<br>LA SALA</h2>
-
-		<p class="alquiler__pregunta">¿Tienes un proyecto, una presentación,<br>una fiesta o un evento?</p>
-		<p class="alquiler__texto">Sala SVQ también puede convertirse en tu espacio.</p>
-
-		<ul class="alquiler__lista">
-			<li>Conciertos</li>
-			<li>Eventos privados</li>
-			<li>Presentaciones</li>
-			<li>Rodajes</li>
-			<li>Sesiones</li>
-			<li>Fiestas</li>
-			<li>Empresas</li>
-			<li>Actividades culturales</li>
-		</ul>
-
-		<a class="btn btn--yellow alquiler__cta" href="/contacto/?asunto=alquiler">
-			<span>Solicitar información</span>
-			<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8"/></svg>
-		</a>
-		<span class="hand-note hand-note--light">¡te esperamos!</span>
+<section class="ls-alquiler" data-component="alquiler" id="alquila-la-sala">
+	<div class="ls-alquiler__inner">
+		<div class="ls-alquiler__copy">
+			<p class="ls-alquiler__kicker">Tu evento, nuestra sala</p>
+			<h2 class="ls-alquiler__titular">Alquila<br>la sala</h2>
+			<p class="ls-alquiler__texto">Presentaciones, fiestas, rodajes, eventos de empresa o tu propio ciclo. Te damos la sala, el equipo técnico y la barra; tú pones la idea.</p>
+			<a class="ls-alquiler__cta" href="/contacto/?asunto=alquiler">Pedir presupuesto <span aria-hidden="true">&rarr;</span></a>
+			<p class="ls-alquiler__nota">Respuesta en menos de 48&nbsp;h laborables.</p>
+		</div>
+		<div class="ls-alquiler__lado">
+			<ul class="ls-alquiler__formatos">
+				<li>Conciertos</li><li>Eventos privados</li><li>Presentaciones</li><li>Rodajes</li>
+				<li>Fiestas</li><li>Empresas</li><li>Ciclos culturales</li><li>Sesiones</li>
+			</ul>
+			<ol class="ls-alquiler__pasos">
+				<li><span><strong>Cuéntanos</strong> fecha, formato y aforo aproximado.</span></li>
+				<li><span><strong>Te enviamos</strong> presupuesto con técnica y barra incluidas.</span></li>
+				<li><span><strong>Lo montamos</strong> contigo y abrimos puertas.</span></li>
+			</ol>
+		</div>
 	</div>
+	<div class="ls-alquiler__rata" aria-hidden="true" style="background-image:url('<?php echo esc_url( SALASVQ_URI . '/assets/img/mascota/rata-paraguas-cerrado.png' ); ?>')"></div>
 </section>
 
 <?php get_footer(); ?>

@@ -4501,15 +4501,205 @@ a.ticket__btn:hover {
 
 /* Rata con paraguas clicable: capas tela/cuerpo para plegar el paraguas. */
 .mascota-lluvia { pointer-events: auto; cursor: pointer; }
-.mascota-lluvia .mascota-faller__sprite { position: relative; }
-.mascota-lluvia__tela {
-	position: absolute !important;
+.mascota-lluvia { position: fixed; }
+.mascota-lluvia__cerrada {
+	position: absolute;
 	inset: 0;
-	clip-path: inset(0 0 69% 0);
-	transform-origin: 63% 8%;
-	transition: transform 0.16s cubic-bezier(.5,0,.5,1);
+	opacity: 0;
+	background: url("../img/mascota/rata-paraguas-cerrado.png") 0 0 / 200% 100% no-repeat;
+	animation: mascota-patalea 0.18s steps(1) infinite;
 }
-.mascota-lluvia__cuerpo { clip-path: inset(30.5% 0 0 0); }
-.mascota-lluvia.is-picado .mascota-faller__sprite { animation-play-state: paused; }
-.mascota-lluvia.is-cerrado .mascota-lluvia__tela { transform: scale(0.16, 1.12); }
-.mascota-lluvia.is-picado:not(.is-cerrado) .mascota-faller__sprite { animation-play-state: running; }
+@keyframes mascota-patalea {
+	0%   { background-position: 0 0; }
+	50%  { background-position: 100% 0; }
+}
+.mascota-lluvia__abierta { transition: transform 0.12s ease-in, opacity 0.08s 0.08s; transform-origin: 63% 30%; }
+.mascota-lluvia.is-cerrado .mascota-lluvia__abierta { transform: scaleX(0.55); opacity: 0; }
+.mascota-lluvia.is-cerrado .mascota-lluvia__cerrada { opacity: 1; transition: opacity 0.05s 0.1s; }
+
+/* ==========================================================================
+   CTAs unificados: más peso, bordes de 2px y contraste garantizado
+   (antes "Ver agenda" era un borde negro fino sobre fondo oscuro).
+   ========================================================================== */
+.btn {
+	border-width: 2px;
+	font-weight: 800;
+	font-size: 0.92rem;
+	letter-spacing: 0.08em;
+	padding: 1em 1.7em;
+}
+.btn--yellow,
+.btn--yellow:visited {
+	background: var(--yellow);
+	border-color: var(--yellow);
+	color: #fff;
+}
+.btn--yellow:hover {
+	background: var(--paper);
+	border-color: var(--paper);
+	color: var(--black);
+}
+.btn--outline,
+.btn--outline:visited {
+	border-color: var(--paper);
+	color: var(--paper);
+}
+.btn--outline:hover {
+	background: var(--paper);
+	color: var(--black);
+}
+.band--light .btn--outline { border-color: var(--black); color: var(--black); }
+.band--light .btn--outline:hover { background: var(--black); color: var(--paper); }
+.btn--black:hover {
+	background: var(--paper);
+	border-color: var(--paper);
+	color: var(--black);
+}
+.band--light .btn--yellow:hover { background: var(--black); border-color: var(--black); color: var(--paper); }
+.btn:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+/* Picado: desenfoque de movimiento vertical (estela) mientras va cerrada. */
+.mascota-lluvia.is-cerrado .mascota-lluvia__cerrada { filter: url(main.css%3Fver=0.1.0.css); }
+
+/* ==========================================================================
+   La Sala — hero con cifras, manifiesto, ficha técnica y alquiler
+   ========================================================================== */
+.ls-hero {
+	position: relative;
+	min-height: min(78vh, 760px);
+	display: grid;
+	align-content: end;
+	padding: 0 var(--gutter);
+	overflow: hidden;
+	isolation: isolate;
+}
+.ls-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.ls-hero::before {
+	content: ""; position: absolute; inset: 0; z-index: -1;
+	background: linear-gradient(180deg, rgba(12,12,12,.2) 0%, rgba(12,12,12,.55) 45%, #0c0c0c 92%);
+}
+.ls-hero__copy { max-width: var(--container); width: 100%; margin: 0 auto; padding-bottom: 2.5rem; }
+.ls-hero__titular {
+	font-family: var(--font-display);
+	font-size: clamp(4.5rem, 15vw, 13rem);
+	line-height: .82;
+	text-transform: uppercase;
+	margin: .3rem 0 1.2rem;
+}
+.ls-hero__texto { font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.45; max-width: 40ch; margin: 0; }
+
+.ls-cifras {
+	list-style: none; margin: 0 calc(var(--gutter) * -1); padding: 0;
+	display: grid; grid-template-columns: repeat(4, 1fr);
+	background: var(--yellow); color: #fff;
+}
+.ls-cifras li { padding: 1.4rem var(--gutter); border-left: 2px solid rgba(0,0,0,.25); display: grid; gap: .2rem; }
+.ls-cifras li:first-child { border-left: 0; }
+.ls-cifras strong { font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: .9; font-weight: 400; }
+.ls-cifras span { font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+
+.ls-manifiesto__inner { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+.ls-manifiesto__cita {
+	font-family: var(--font-display);
+	font-size: clamp(2.4rem, 5.2vw, 4.8rem);
+	line-height: .92; text-transform: uppercase; margin: 0;
+}
+.ls-manifiesto__texto p { font-size: 1.1rem; line-height: 1.55; margin: 0 0 1rem; }
+
+.ls-programa { background: #0c0c0c; border-block: 2px solid var(--paper); overflow: hidden; }
+.ls-programa__lista {
+	list-style: none; margin: 0 auto; padding: 1.2rem var(--gutter); max-width: var(--container);
+	display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1.5rem;
+	font-family: var(--font-display); font-size: clamp(1.8rem, 4.4vw, 3.8rem); line-height: 1; text-transform: uppercase;
+}
+.ls-programa__lista li:nth-child(even) a { color: transparent; -webkit-text-stroke: 1.5px var(--paper); }
+.ls-programa__lista a { transition: color .2s, -webkit-text-stroke-color .2s; }
+.ls-programa__lista a:hover { color: var(--yellow); -webkit-text-stroke-color: var(--yellow); }
+
+/* Ficha técnica: lámina crema tipo hoja de rider, cifras enormes */
+.ls-ficha { background: var(--paper); color: #0c0c0c; padding: clamp(3.5rem, 8vw, 7rem) var(--gutter); }
+.ls-ficha__inner {
+	max-width: var(--container); margin: 0 auto;
+	display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: clamp(2rem, 5vw, 5rem);
+	grid-template-areas: "head tabla" "aforo tabla";
+}
+.ls-ficha__head { grid-area: head; }
+.ls-ficha__titular { font-family: var(--font-display); font-size: clamp(3.4rem, 9vw, 7.5rem); line-height: .82; text-transform: uppercase; margin: .4rem 0 1.6rem; }
+.ls-ficha .btn--outline { border-color: #0c0c0c; color: #0c0c0c; }
+.ls-ficha .btn--outline:hover { background: #0c0c0c; color: var(--paper); }
+.ls-ficha__aforo {
+	grid-area: aforo; align-self: end;
+	display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0 .8rem;
+	border-top: 6px solid var(--yellow); padding-top: 1rem;
+}
+.ls-ficha__big { font-family: var(--font-display); font-size: clamp(5rem, 12vw, 10rem); line-height: .85; color: var(--yellow); }
+.ls-ficha__big--sec { font-size: clamp(2.6rem, 6vw, 4.6rem); color: #0c0c0c; }
+.ls-ficha__big-label { font-size: .85rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.ls-ficha__tabla { grid-area: tabla; margin: 0; border-top: 3px solid #0c0c0c; }
+.ls-ficha__tabla > div {
+	display: grid; grid-template-columns: 9rem 1fr; gap: 1rem;
+	padding: 1.15rem 0; border-bottom: 1.5px solid rgba(12,12,12,.2);
+	transition: background .15s, padding .15s;
+}
+.ls-ficha__tabla > div:hover { background: rgba(252,20,20,.06); padding-left: .6rem; }
+.ls-ficha__tabla dt { font-family: var(--font-display); font-size: 1.5rem; text-transform: uppercase; line-height: 1; color: var(--yellow); }
+.ls-ficha__tabla dd { margin: 0; font-size: 1.08rem; font-weight: 600; line-height: 1.4; }
+.ls-ficha__tabla a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Alquila la sala: bloque rojo a sangre, titular gigante, pasos */
+.ls-alquiler {
+	position: relative; overflow: hidden;
+	background: var(--yellow); color: #fff;
+	padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+}
+.ls-alquiler::before {
+	content: "ALQUILA ALQUILA ALQUILA ALQUILA ALQUILA";
+	position: absolute; left: -2%; top: 50%; transform: translateY(-50%) rotate(-6deg);
+	font-family: var(--font-display); font-size: 22vw; line-height: 1; white-space: nowrap;
+	color: transparent; -webkit-text-stroke: 2px rgba(0,0,0,.14); pointer-events: none;
+}
+.ls-alquiler__inner {
+	position: relative; max-width: var(--container); margin: 0 auto;
+	display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center;
+}
+.ls-alquiler__kicker { font-weight: 800; letter-spacing: .16em; text-transform: uppercase; font-size: .8rem; margin: 0; }
+.ls-alquiler__titular {
+	font-family: var(--font-display); font-size: clamp(4.2rem, 12vw, 10.5rem); line-height: .8;
+	text-transform: uppercase; margin: .6rem 0 1.4rem; color: #0c0c0c;
+}
+.ls-alquiler__texto { font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.45; max-width: 36ch; margin: 0 0 2rem; }
+.ls-alquiler__cta {
+	display: inline-flex; gap: .6em; align-items: center;
+	font-family: var(--font-display); font-size: clamp(1.6rem, 2.6vw, 2.2rem); text-transform: uppercase;
+	background: #0c0c0c; color: #fff; padding: .55em 1.1em;
+	box-shadow: 8px 8px 0 var(--paper);
+	transition: transform .15s, box-shadow .15s;
+}
+.ls-alquiler__cta:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--paper); }
+.ls-alquiler__nota { font-size: .85rem; font-weight: 700; margin: 1.1rem 0 0; opacity: .9; }
+.ls-alquiler__lado { background: #0c0c0c; color: var(--paper); padding: clamp(1.5rem, 3vw, 2.5rem); }
+.ls-alquiler__formatos {
+	list-style: none; margin: 0 0 1.8rem; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem;
+}
+.ls-alquiler__formatos li {
+	font-size: .82rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+	border: 1.5px solid rgba(240,235,225,.45); border-radius: 999px; padding: .4em .9em;
+}
+.ls-alquiler__pasos { list-style: none; margin: 0; padding: 0; counter-reset: paso; display: grid; gap: 1rem; }
+.ls-alquiler__pasos li { counter-increment: paso; display: grid; grid-template-columns: 3rem 1fr; gap: .8rem; align-items: start; font-size: 1rem; line-height: 1.4; }
+.ls-alquiler__pasos li::before { content: counter(paso, decimal-leading-zero); font-family: var(--font-display); font-size: 2.2rem; line-height: .9; color: var(--yellow); }
+.ls-alquiler__pasos strong { display: block; font-family: var(--font-display); font-size: 1.35rem; font-weight: 400; text-transform: uppercase; }
+.ls-alquiler__rata {
+	position: absolute; right: 2%; top: 1.5rem; width: 90px; aspect-ratio: 207/269;
+	background-size: 200% 100%; background-repeat: no-repeat; transform: rotate(14deg);
+	animation: mascota-patalea .5s steps(1) infinite;
+}
+
+@media (max-width: 860px) {
+	.ls-cifras { grid-template-columns: repeat(2, 1fr); }
+	.ls-cifras li:nth-child(3) { border-left: 0; }
+	.ls-manifiesto__inner, .ls-alquiler__inner { grid-template-columns: 1fr; }
+	.ls-ficha__inner { grid-template-columns: 1fr; grid-template-areas: "head" "aforo" "tabla"; }
+	.ls-ficha__tabla > div { grid-template-columns: 1fr; gap: .3rem; }
+	.ls-alquiler__rata { width: 60px; top: .8rem; }
+}
+.ls-hero .band__label { color: var(--paper); text-shadow: 0 1px 10px rgba(0,0,0,.8); }

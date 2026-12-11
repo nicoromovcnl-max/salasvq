@@ -348,9 +348,11 @@
 				if (s < 60) el.style.opacity = "0.85";
 				// Dos capas del mismo sprite: la tela del paraguas (arriba) y el
 				// cuerpo, para poder plegar el paraguas al hacer clic.
-				var tela = tpl.cloneNode(true); tela.classList.add("mascota-lluvia__tela");
-				var cuerpo = tpl.cloneNode(true); cuerpo.classList.add("mascota-lluvia__cuerpo");
-				el.appendChild(cuerpo); el.appendChild(tela);
+				// Abierta (sprite de balanceo) + cerrada (tu dibujo, 2 frames de
+				// patas agitándose) que solo se ve durante el picado.
+				var abierta = tpl.cloneNode(true); abierta.classList.add("mascota-lluvia__abierta");
+				var cerrada = document.createElement("div"); cerrada.className = "mascota-lluvia__cerrada";
+				el.appendChild(abierta); el.appendChild(cerrada);
 				var fuera = false;
 				function quitar() { if (!fuera) { fuera = true; el.remove(); vivas--; } }
 				el.addEventListener("animationend", function (e) {
@@ -379,7 +381,7 @@
 		var suelo = window.innerHeight - s * (269 / 207) - 6;
 		if (suelo < y) suelo = y;
 		var dist = suelo - y;
-		var tCaida = Math.max(380, Math.min(900, dist * 1.1));
+		var tCaida = Math.max(260, Math.min(560, dist * 0.6));
 		var cae = el.animate(
 			[
 				{ transform: "translate(" + x + "px," + y + "px) rotate(0deg)", easing: "cubic-bezier(.55,0,1,.45)" },

@@ -54,7 +54,7 @@ $proximo  = $proximos['items'][0] ?? null;
 	<div class="hero-rata__pie">
 		<div class="hero-rata__intro">
 			<p class="hero__kicker"><?php echo esc_html( $kicker ); ?></p>
-			<a class="btn btn--outline" href="<?php echo esc_url( $cta_url ); ?>">
+			<a class="btn btn--yellow" href="<?php echo esc_url( $cta_url ); ?>">
 				<span><?php echo esc_html( $cta_texto ); ?></span>
 				<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h11M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg>
 			</a>

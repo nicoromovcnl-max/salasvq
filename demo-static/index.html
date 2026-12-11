@@ -112,7 +112,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	<div class="hero-rata__pie">
 		<div class="hero-rata__intro">
 			<p class="hero__kicker">Sala de conciertos, humor y escena · Pumarejo, Sevilla</p>
-			<a class="btn btn--outline" href="agenda/index.html">
+			<a class="btn btn--yellow" href="agenda/index.html">
 				<span>Ver agenda</span>
 				<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h11M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg>
 			</a>
@@ -406,6 +406,15 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <div class="mascota-faller" aria-hidden="true">
 	<div class="mascota-faller__sprite" style="background-image:url('wp-content/themes/sala-svq/assets/img/mascota/rata-paraguas-sheet.png')"></div>
 </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+	<filter id="rata-motion-blur" x="-20%" y="-60%" width="140%" height="220%">
+		<feGaussianBlur in="SourceGraphic" stdDeviation="0 14" result="estela"/>
+		<feOffset in="estela" dy="-18" result="estelaArriba"/>
+		<feColorMatrix in="estelaArriba" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .55 0" result="estelaSuave"/>
+		<feGaussianBlur in="SourceGraphic" stdDeviation="0 2.5" result="cuerpo"/>
+		<feMerge><feMergeNode in="estelaSuave"/><feMergeNode in="cuerpo"/></feMerge>
+	</filter>
+</svg>
 
 	<script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/sala-svq/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
