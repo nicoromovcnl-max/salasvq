@@ -4508,17 +4508,16 @@ a.ticket__btn:hover {
 .mascota-lluvia__cerrada {
 	position: absolute;
 	inset: 0;
-	opacity: 0;
+	visibility: hidden;
 	background: url("../img/mascota/rata-paraguas-cerrado.png") 0 0 / 200% 100% no-repeat;
-	animation: mascota-patalea 0.18s steps(1) infinite;
+	animation: mascota-patalea 0.32s steps(1) infinite;
 }
 @keyframes mascota-patalea {
 	0%   { background-position: 0 0; }
 	50%  { background-position: 100% 0; }
 }
-.mascota-lluvia__abierta { transition: transform 0.12s ease-in, opacity 0.08s 0.08s; transform-origin: 63% 30%; }
-.mascota-lluvia.is-cerrado .mascota-lluvia__abierta { transform: scaleX(0.55); opacity: 0; }
-.mascota-lluvia.is-cerrado .mascota-lluvia__cerrada { opacity: 1; transition: opacity 0.05s 0.1s; }
+.mascota-lluvia.is-cerrado .mascota-lluvia__abierta { visibility: hidden; }
+.mascota-lluvia.is-cerrado .mascota-lluvia__cerrada { visibility: visible; }
 
 /* ==========================================================================
    CTAs unificados: más peso, bordes de 2px y contraste garantizado
@@ -4561,7 +4560,13 @@ a.ticket__btn:hover {
 .band--light .btn--yellow:hover { background: var(--black); border-color: var(--black); color: var(--paper); }
 .btn:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
 /* Picado: desenfoque de movimiento vertical (estela) mientras va cerrada. */
-.mascota-lluvia.is-cerrado .mascota-lluvia__cerrada { filter: url(main.css%3Fver=0.1.0.css); }
+.mascota-lluvia__estela {
+	position: absolute; inset: 0; opacity: 0; pointer-events: none;
+	background: url("../img/mascota/rata-paraguas-cerrado.png") 0 0 / 200% 100% no-repeat;
+	transform: translateY(-14%) scaleY(1.12);
+	filter: blur(3px);
+}
+.mascota-lluvia.is-cerrado .mascota-lluvia__estela { opacity: .28; }
 
 /* ==========================================================================
    La Sala — hero con cifras, manifiesto, ficha técnica y alquiler
@@ -4727,4 +4732,66 @@ a.ticket__btn:hover {
 	.hist__anio { grid-template-columns: 1fr; gap: .8rem; }
 	.hist__anio-num { position: static; }
 	.hist__muro { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+}
+.hist__ejemplo { position: absolute; z-index: 1; top: .6rem; left: .6rem; font-size: .62rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; background: rgba(12,12,12,.8); color: var(--paper); padding: .25em .5em; }
+.hist__cartel.is-ejemplo img { opacity: .55; }
+.hist__cartel:not(.is-ejemplo) img { filter: none; }
+
+/* ==========================================================================
+   Explorador (filtros + vista) — bloque negro propio, tipografía de cartel
+   ========================================================================== */
+.explorador {
+	background: #0c0c0c;
+	color: var(--paper);
+	border-top: 6px solid var(--yellow);
+	margin: 0 0 2rem;
+	box-shadow: 8px 8px 0 var(--yellow);
+}
+.explorador__tipos {
+	display: flex; flex-wrap: wrap;
+	border-bottom: 1.5px solid rgba(240,235,225,.15);
+}
+.explorador__tipo {
+	position: relative;
+	font: inherit; font-family: var(--font-display);
+	font-size: clamp(1.4rem, 2.6vw, 2.2rem); line-height: 1; text-transform: uppercase;
+	color: rgba(240,235,225,.55); background: transparent; border: 0;
+	border-right: 1.5px solid rgba(240,235,225,.15);
+	padding: .55em .8em .5em; cursor: pointer;
+	transition: color .15s, background .15s;
+}
+.explorador__tipo sup { font-family: var(--font-sans); font-size: .42em; font-weight: 800; vertical-align: top; margin-left: .15em; color: var(--yellow); }
+.explorador__tipo:hover { color: var(--paper); }
+.explorador__tipo.is-active { background: var(--yellow); color: #fff; }
+.explorador__tipo.is-active sup { color: #0c0c0c; }
+.explorador__barra {
+	display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem;
+	padding: .9rem 1.1rem;
+}
+.explorador__mes select {
+	font: inherit; font-size: .85rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+	color: var(--paper); background-color: transparent;
+	border: 2px solid var(--paper); border-radius: 0;
+	padding: .5em 2.4em .5em .9em; appearance: none; cursor: pointer;
+	background-image: linear-gradient(45deg, transparent 50%, var(--paper) 50%), linear-gradient(135deg, var(--paper) 50%, transparent 50%);
+	background-position: calc(100% - 1.15em) 55%, calc(100% - .8em) 55%;
+	background-size: .35em .35em; background-repeat: no-repeat; color-scheme: dark;
+}
+.explorador__switch { display: inline-flex; align-items: center; gap: .6rem; font-size: .85rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.explorador__switch input { position: absolute; opacity: 0; }
+.explorador__switch-ui { width: 2.6rem; height: 1.4rem; border: 2px solid var(--paper); border-radius: 999px; position: relative; transition: background .15s; }
+.explorador__switch-ui::after { content: ""; position: absolute; top: 2px; left: 2px; width: calc(1.4rem - 8px); height: calc(1.4rem - 8px); border-radius: 50%; background: var(--paper); transition: transform .2s var(--ease); }
+.explorador__switch input:checked + .explorador__switch-ui { background: var(--yellow); border-color: var(--yellow); }
+.explorador__switch input:checked + .explorador__switch-ui::after { transform: translateX(1.2rem); background: #fff; }
+.explorador__switch input:focus-visible + .explorador__switch-ui { outline: 2px solid var(--pink); outline-offset: 2px; }
+.explorador__vista { margin-left: auto; display: inline-flex; border: 2px solid var(--paper); }
+.explorador__vista .vista-btn { display: inline-flex; align-items: center; gap: .45em; font-size: 1.05rem; padding: .45em 1em; color: var(--paper); }
+.explorador__vista .vista-btn.is-active { background: var(--paper); color: #0c0c0c; }
+.cartelera__fila[hidden] { display: none !important; }
+.cartelera .calendario { color: var(--paper); background: #0c0c0c; padding: 1.25rem; }
+@media (max-width: 760px) {
+	.explorador { box-shadow: 5px 5px 0 var(--yellow); }
+	.explorador__tipo { font-size: 1.25rem; }
+	.explorador__vista { margin-left: 0; width: 100%; }
+	.explorador__vista .vista-btn { flex: 1; justify-content: center; }
 }

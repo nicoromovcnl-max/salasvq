@@ -352,7 +352,8 @@
 				// patas agitándose) que solo se ve durante el picado.
 				var abierta = tpl.cloneNode(true); abierta.classList.add("mascota-lluvia__abierta");
 				var cerrada = document.createElement("div"); cerrada.className = "mascota-lluvia__cerrada";
-				el.appendChild(abierta); el.appendChild(cerrada);
+				var estela = document.createElement("div"); estela.className = "mascota-lluvia__estela";
+				el.appendChild(abierta); el.appendChild(estela); el.appendChild(cerrada);
 				var fuera = false;
 				function quitar() { if (!fuera) { fuera = true; el.remove(); vivas--; } }
 				el.addEventListener("animationend", function (e) {
@@ -381,31 +382,27 @@
 		var suelo = window.innerHeight - s * (269 / 207) - 6;
 		if (suelo < y) suelo = y;
 		var dist = suelo - y;
-		var tCaida = Math.max(550, Math.min(1100, dist * 1.25));
+		// Caída sutil: acelera poco a poco (no a plomo), sin giros ni saltos.
+		var tCaida = Math.max(1100, Math.min(2200, dist * 2.6));
+		var yAbre = y + dist * 0.8;
 		var cae = el.animate(
 			[
-				{ transform: "translate(" + x + "px," + y + "px) rotate(0deg)", easing: "cubic-bezier(.55,0,1,.45)" },
-				{ transform: "translate(" + x + "px," + (y - s * 0.15) + "px) rotate(-6deg)", offset: 0.12, easing: "cubic-bezier(.6,0,1,1)" },
-				{ transform: "translate(" + x + "px," + (y + dist * 0.82) + "px) rotate(4deg)" }
+				{ transform: "translate(" + x + "px," + y + "px)" },
+				{ transform: "translate(" + x + "px," + yAbre + "px)" }
 			],
-			{ duration: tCaida, fill: "forwards" }
+			{ duration: tCaida, easing: "cubic-bezier(.45,.05,.75,.6)", fill: "forwards" }
 		);
 		cae.onfinish = function () {
 			el.classList.remove("is-cerrado");
-			var y2 = y + dist * 0.82;
 			var aterriza = el.animate(
 				[
-					{ transform: "translate(" + x + "px," + y2 + "px) rotate(4deg)", easing: "cubic-bezier(.2,.7,.3,1)" },
-					{ transform: "translate(" + x + "px," + suelo + "px) rotate(0deg) scale(1.06,.92)", offset: 0.75 },
-					{ transform: "translate(" + x + "px," + suelo + "px) rotate(0deg) scale(1,1)" }
+					{ transform: "translate(" + x + "px," + yAbre + "px)" },
+					{ transform: "translate(" + x + "px," + suelo + "px)" }
 				],
-				{ duration: 650, fill: "forwards" }
+				{ duration: 1400, easing: "cubic-bezier(.15,.6,.3,1)", fill: "forwards" }
 			);
 			aterriza.onfinish = function () {
-				var fin = el.animate(
-					[{ opacity: 1 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }],
-					{ duration: 1800, fill: "forwards" }
-				);
+				var fin = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: 900, fill: "forwards" });
 				fin.onfinish = quitar;
 			};
 		};
@@ -416,7 +413,7 @@
 		var bar = document.querySelector("[data-entradas-toolbar]");
 		if (!bar) return;
 		var tipo = "todos", mes = "todos", solo = false, vista = "lista";
-		var tickets = [].slice.call(document.querySelectorAll(".ticket-list .ticket"));
+		var tickets = [].slice.call(document.querySelectorAll('[data-vista-panel="lista"] > li'));
 		var shows = [].slice.call(document.querySelectorAll(".calendario__show"));
 		var rejillas = [].slice.call(document.querySelectorAll("[data-cal-mes]"));
 		var titulo = document.querySelector("[data-cal-titulo]");
@@ -447,6 +444,11 @@
 			if (vacio) vacio.hidden = vista !== "lista" || visibles > 0;
 		}
 
+		var inicialCat = new URLSearchParams(window.location.search).get("cat");
+		if (inicialCat && bar.querySelector('[data-f-tipo="' + inicialCat + '"]')) {
+			tipo = inicialCat;
+			bar.querySelectorAll("[data-f-tipo]").forEach(function (x) { x.classList.toggle("is-active", x.dataset.fTipo === tipo); });
+		}
 		bar.querySelectorAll("[data-f-tipo]").forEach(function (b) {
 			b.addEventListener("click", function () {
 				bar.querySelectorAll("[data-f-tipo]").forEach(function (x) { x.classList.toggle("is-active", x === b); });
