@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <aside class="avisame">
 	<div class="avisame__texto">
 		<p class="avisame__kicker">Más fechas en camino</p>
-		<p class="avisame__titular">Que no se te escape el próximo show</p>
+		<p class="avisame__titular">Que no se te escape<br>el próximo show</p>
 		<p class="avisame__sub">Te escribimos solo cuando salgan entradas nuevas. Nada de spam.</p>
 	</div>
 	<form class="avisame__form" action="/enviar.php" method="post" data-envio>
