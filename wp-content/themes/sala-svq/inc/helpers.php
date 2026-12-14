@@ -92,6 +92,19 @@ function salasvq_ticketeala_eventos() {
 			'entradas'  => 'https://ticketeala.com/eventos/tu-decides/',
 		),
 		array(
+			'id'        => 'tk-combustion',
+			'titulo'    => 'Combustión espontánea',
+			'subtitulo' => 'Con Diego Ingold, Almudena Zurita y Martín H.',
+			'categoria' => array( 'slug' => 'humor', 'label' => 'Comedia', 'color' => 'pink' ),
+			'fecha_iso' => '2026-11-01',
+			'hora'      => '19:00 h',
+			'precio'    => '10 €',
+			'estado'    => 'Celebrado',
+			'imagen'    => SALASVQ_URI . '/assets/img/carteles/combustion-espontanea.jpg',
+			'url'       => 'https://ticketeala.com/eventos/combution-espontanea/',
+			'entradas'  => 'https://ticketeala.com/eventos/combution-espontanea/',
+		),
+		array(
 			'id'        => 'tk-equiliquando',
 			'titulo'    => 'Equiliquando',
 			'subtitulo' => 'Magia & humor',
@@ -104,14 +117,6 @@ function salasvq_ticketeala_eventos() {
 			'url'       => 'https://ticketeala.com/eventos/equiliquando-%c2%b7-magia-humor/',
 			'entradas'  => 'https://ticketeala.com/eventos/equiliquando-%c2%b7-magia-humor/',
 		),
-		array( 'id' => 'tk-birra', 'titulo' => 'El Sentido de la Birra', 'subtitulo' => 'Ricardo Moya · entrevistas en directo', 'categoria' => array( 'slug' => 'humor', 'label' => 'Comedia', 'color' => 'pink' ), 'fecha_iso' => '2026-12-11', 'hora' => '21:00 h', 'precio' => '20 €', 'estado' => 'Entradas disponibles', 'imagen' => SALASVQ_URI . '/assets/img/carteles/birra.png', 'url' => 'https://ticketeala.com/eventos/el-sentido-de-la-birra-ricardo-moya-2/', 'entradas' => 'https://ticketeala.com/eventos/el-sentido-de-la-birra-ricardo-moya-2/', 'lugar' => 'Teatro Távora' ),
-		array( 'id' => 'tk-cuentame', 'titulo' => 'Cuéntame tus mierdas', 'subtitulo' => 'Monólogo e improvisación', 'categoria' => array( 'slug' => 'humor', 'label' => 'Comedia', 'color' => 'pink' ), 'fecha_iso' => '2027-01-22', 'hora' => '20:30 h', 'precio' => '12 €', 'estado' => 'Entradas disponibles', 'imagen' => SALASVQ_URI . '/assets/img/carteles/cuentame.jpg', 'url' => 'https://ticketeala.com/eventos/cuentame-tus-mierdas/', 'entradas' => 'https://ticketeala.com/eventos/cuentame-tus-mierdas/', 'lugar' => 'Teatro La Bohemia' ),
-		array( 'id' => 'tk-improv-1', 'titulo' => 'IMPROV · La Tetera Impro', 'subtitulo' => 'Impro teatral por estilos y desafíos', 'categoria' => array( 'slug' => 'impro', 'label' => 'Teatro', 'color' => 'pink' ), 'fecha_iso' => '2027-01-24', 'hora' => '19:00 h', 'precio' => '15 €', 'estado' => 'Entradas disponibles', 'imagen' => SALASVQ_URI . '/assets/img/carteles/improv.png', 'url' => 'https://ticketeala.com/eventos/improv-%c2%b7-la-tetera-impro/', 'entradas' => 'https://ticketeala.com/eventos/improv-%c2%b7-la-tetera-impro/', 'lugar' => 'Teatro La Bohemia' ),
-		array( 'id' => 'tk-sombrero', 'titulo' => 'Sombrero de Tres Picos', 'subtitulo' => 'Un ballet a dos voces · Cía. Las Hermanas', 'categoria' => array( 'slug' => 'escena', 'label' => 'Teatro', 'color' => 'pink' ), 'fecha_iso' => '2027-02-12', 'hora' => '20:00 h', 'precio' => '18 €', 'estado' => 'Entradas disponibles', 'imagen' => SALASVQ_URI . '/assets/img/carteles/sombrero.jpg', 'url' => 'https://ticketeala.com/eventos/sombrero-de-tres-picos/', 'entradas' => 'https://ticketeala.com/eventos/sombrero-de-tres-picos/', 'lugar' => 'Teatro La Bohemia' ),
-		array( 'id' => 'tk-improv-2', 'titulo' => 'IMPROV · La Tetera Impro', 'subtitulo' => 'Edición de febrero', 'categoria' => array( 'slug' => 'impro', 'label' => 'Teatro', 'color' => 'pink' ), 'fecha_iso' => '2027-02-21', 'hora' => '19:00 h', 'precio' => '15 €', 'estado' => 'Entradas disponibles', 'imagen' => SALASVQ_URI . '/assets/img/carteles/improv.png', 'url' => 'https://ticketeala.com/eventos/improv-%c2%b7-la-tetera-impro-2/', 'entradas' => 'https://ticketeala.com/eventos/improv-%c2%b7-la-tetera-impro-2/', 'lugar' => 'Teatro La Bohemia' ),
-		array( 'id' => 'tk-improv-3', 'titulo' => 'IMPROV · La Tetera Impro', 'subtitulo' => 'Edición de marzo', 'categoria' => array( 'slug' => 'impro', 'label' => 'Teatro', 'color' => 'pink' ), 'fecha_iso' => '2027-03-14', 'hora' => '19:00 h', 'precio' => '15 €', 'estado' => 'Entradas disponibles', 'imagen' => SALASVQ_URI . '/assets/img/carteles/improv.png', 'url' => 'https://ticketeala.com/eventos/improv-%c2%b7-la-tetera-impro-3/', 'entradas' => 'https://ticketeala.com/eventos/improv-%c2%b7-la-tetera-impro-3/', 'lugar' => 'Teatro La Bohemia' ),
-		array( 'id' => 'tk-improv-4', 'titulo' => 'IMPROV · La Tetera Impro', 'subtitulo' => 'Edición de mayo', 'categoria' => array( 'slug' => 'impro', 'label' => 'Teatro', 'color' => 'pink' ), 'fecha_iso' => '2027-05-16', 'hora' => '19:00 h', 'precio' => '15 €', 'estado' => 'Entradas disponibles', 'imagen' => SALASVQ_URI . '/assets/img/carteles/improv.png', 'url' => 'https://ticketeala.com/eventos/improv-%c2%b7-la-tetera-impro-4/', 'entradas' => 'https://ticketeala.com/eventos/improv-%c2%b7-la-tetera-impro-4/', 'lugar' => 'Teatro La Bohemia' ),
-		array( 'id' => 'tk-improv-5', 'titulo' => 'IMPROV · La Tetera Impro', 'subtitulo' => 'Edición de junio', 'categoria' => array( 'slug' => 'impro', 'label' => 'Teatro', 'color' => 'pink' ), 'fecha_iso' => '2027-06-06', 'hora' => '19:00 h', 'precio' => '15 €', 'estado' => 'Entradas disponibles', 'imagen' => SALASVQ_URI . '/assets/img/carteles/improv.png', 'url' => 'https://ticketeala.com/eventos/improv-%c2%b7-la-tetera-impro-5/', 'entradas' => 'https://ticketeala.com/eventos/improv-%c2%b7-la-tetera-impro-5/', 'lugar' => 'Teatro La Bohemia' ),
 	);
 	$meses = array( 'ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC' );
 	foreach ( $lista as &$ev ) {
@@ -323,10 +328,6 @@ function salasvq_get_eventos( $args = array() ) {
 		);
 		if ( $es_pasado ) {
 			usort( $items, function ( $a, $b ) { return strcmp( $b['fecha_iso'], $a['fecha_iso'] ); } );
-			foreach ( salasvq_demo_eventos( true ) as $ej ) {
-				$ej['ejemplo'] = true;
-				$items[]       = $ej;
-			}
 		}
 		if ( ! empty( $args['categoria_slug'] ) && 'todos' !== $args['categoria_slug'] ) {
 			$items = array_values(
@@ -340,7 +341,7 @@ function salasvq_get_eventos( $args = array() ) {
 		}
 		return array(
 			'items'   => array_slice( $items, 0, $args['limit'] ),
-			'is_demo' => $es_pasado,
+			'is_demo' => false,
 		);
 	}
 
