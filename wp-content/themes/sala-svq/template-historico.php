@@ -16,11 +16,11 @@ $eventos = salasvq_get_eventos(
 	)
 );
 ?>
-<section class="hist-hero">
-	<div class="hist-hero__inner">
-		<p class="band__label">Archivo</p>
-		<h1 class="hist-hero__titular">Histórico</h1>
-		<p class="hist-hero__texto">Todo lo que ha pasado por La Sala. Cartel a cartel.</p>
+<section class="page-hero">
+	<div class="page-hero__inner">
+		<p class="page-hero__kicker">Archivo</p>
+		<h1 class="page-hero__titular">Histórico</h1>
+		<p class="page-hero__texto">Todo lo que ha pasado por La Sala, cartel a cartel.</p>
 	</div>
 </section>
 

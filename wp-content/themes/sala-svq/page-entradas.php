@@ -12,11 +12,11 @@ $eventos      = salasvq_get_eventos( array( 'limit' => 30 ) );
 $general_url  = salasvq_option( 'url_ticketeala', salasvq_option( 'entradas_url', '#' ) );
 $canal_logo   = salasvq_option( 'logo_ticketeala' );
 ?>
-<section class="entradas-hero">
-	<div class="entradas-hero__inner">
-		<p class="hero__kicker">Canal oficial de venta: Ticketeala</p>
-		<h1 class="entradas-hero__titular">ENTRADAS</h1>
-		<p class="entradas-hero__texto">Elige el show y compra directamente en el canal oficial. Si se agota, no hay más venta: desconfía de la reventa.</p>
+<section class="page-hero">
+	<div class="page-hero__inner">
+		<p class="page-hero__kicker">Canal oficial: Ticketeala</p>
+		<h1 class="page-hero__titular">Entradas</h1>
+		<p class="page-hero__texto">Elige el show y compra en el canal oficial. Si se agota, no hay más venta: desconfía de la reventa.</p>
 	</div>
 </section>
 
@@ -78,14 +78,6 @@ $canal_logo   = salasvq_option( 'logo_ticketeala' );
 		<div>
 			<dt>Dónde se compran</dt>
 			<dd>Solo en Ticketeala, nuestro canal oficial. La entrada llega al email y se enseña en el móvil en la puerta.</dd>
-		</div>
-		<div>
-			<dt>Taquilla</dt>
-			<dd>[Pendiente: confirmar si hay venta en taquilla el mismo día y desde qué hora.]</dd>
-		</div>
-		<div>
-			<dt>Cambios y devoluciones</dt>
-			<dd>[Pendiente: política de devoluciones si se cancela o aplaza un show.]</dd>
 		</div>
 		<div>
 			<dt>Dudas</dt>

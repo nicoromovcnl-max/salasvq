@@ -21,14 +21,11 @@ $filtros = array_merge(
 	)
 );
 ?>
-<section class="agenda-hero" data-component="agenda-hero">
-	<div class="agenda-hero__inner">
-		<span class="agenda-hero__kicker">CARTELERA <?php echo esc_html( gmdate( 'Y' ) . ' — ' . ( gmdate( 'Y' ) + 1 ) ); ?></span>
-		<h1 class="agenda-hero__titular">AGENDA</h1>
-		<p class="agenda-hero__texto">Conciertos, monólogos, improvisación y otras propuestas culturales en el corazón de Sevilla.</p>
-	</div>
-	<div class="agenda-hero__media">
-		<img src="<?php echo esc_url( salasvq_demo_photo( 'bar-interior-2', 'la-sala-1.svg' ) ); ?>" alt="">
+<section class="page-hero">
+	<div class="page-hero__inner">
+		<p class="page-hero__kicker">Cartelera</p>
+		<h1 class="page-hero__titular">Agenda</h1>
+		<p class="page-hero__texto">Todo lo que viene a La Sala: comedia, impro, música y escena. Entradas solo en Ticketeala, nuestro canal oficial.</p>
 	</div>
 </section>
 

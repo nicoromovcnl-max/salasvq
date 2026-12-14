@@ -885,14 +885,6 @@
 		initEmptyFilterState();
 		initContactoAsunto();
 		initStickyBuy();
-		initRevealOnLoad();
-		initImageTilt();
-		initCursorLabel();
-		initMagneticButtons();
-		initStaggerReveal();
-		initHeroParallax();
-		initFlashlightText();
-		initHeroPixelReveal();
 		initHeroFoco();
 		initLluviaRatas();
 		initEnvios();

@@ -189,7 +189,7 @@ function salasvq_acf_options_fields() {
 									'label' => 'Titular',
 									'name'  => 'titular',
 									'type'  => 'text',
-									'default_value' => "UN ESPACIO\nPARA LO\nINESPERADO",
+									'default_value' => "Tu evento,\nen nuestro escenario",
 								),
 								array(
 									'key'   => 'field_cta_texto',

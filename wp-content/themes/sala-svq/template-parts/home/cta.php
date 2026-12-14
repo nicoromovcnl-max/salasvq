@@ -12,10 +12,10 @@ if ( isset( $args ) && is_array( $args ) ) {
 	extract( $args, EXTR_SKIP );
 }
 
-$kicker    = $section['kicker'] ?? 'SVQ';
-$titular   = $section['titular'] ?? "UN ESPACIO\nPARA LO\nINESPERADO";
-$cta_texto = $section['cta_texto'] ?? 'Entradas';
-$cta_url   = ! empty( $section['cta_url'] ) ? $section['cta_url'] : home_url( '/entradas/' );
+$kicker    = $section['kicker'] ?? 'Alquila la sala';
+$titular   = $section['titular'] ?? "Tu evento,\nen nuestro escenario";
+$cta_texto = $section['cta_texto'] ?? 'Pedir presupuesto';
+$cta_url   = ! empty( $section['cta_url'] ) ? $section['cta_url'] : home_url( '/la-sala/#alquila-la-sala' );
 $lineas    = array_filter( array_map( 'trim', explode( "\n", $titular ) ) );
 ?>
 <section class="cta-strip" data-component="cta-strip">

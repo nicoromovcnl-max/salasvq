@@ -40,7 +40,7 @@ if ( empty( $imagenes ) ) {
 				foreach ( $imagenes as $img ) :
 					?>
 					<figure class="gallery__item" <?php echo $rep > 0 ? 'aria-hidden="true"' : ''; ?>>
-						<img src="<?php echo esc_url( $img ); ?>" alt="" loading="lazy">
+						<img src="<?php echo esc_url( $img ); ?>" alt="" loading="eager" decoding="async">
 					</figure>
 					<?php
 				endforeach;

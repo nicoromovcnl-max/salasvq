@@ -11,56 +11,29 @@ $referencia = salasvq_option( 'direccion_referencia', 'Junto a la Plaza del Puma
 $maps_query = rawurlencode( $direccion . ', ' . $direccion2 );
 ?>
 
-<section class="contacto-cover" data-component="contacto-hero">
-	<div class="contacto-cover__media cutout-frame">
-		<img src="<?php echo esc_url( salasvq_demo_photo( 'bar-interior-2', 'la-sala-1.svg' ) ); ?>" alt="Fachada de Sala SVQ">
-		<span class="tape-mark tape-mark--top" aria-hidden="true"></span>
-	</div>
-
-	<div class="contacto-cover__copy">
-		<span class="eyebrow">SEVILLA · PUMAREJO</span>
-		<h1 class="contacto-cover__titular">CONTACTO</h1>
-		<p class="lede contacto-cover__texto">Si tienes alguna duda, propuesta, quieres colaborar o simplemente venir a tomar algo, escríbenos. Nos encantará leerte.</p>
-		<span class="mark mark--yellow">SEVILLA SIEMPRE RESPONDE</span>
-		<span class="hand-note">¡escríbenos ya!</span>
-	</div>
-
-	<span class="contacto-cover__stamp" aria-hidden="true">37.397° N, 5.987° W</span>
-</section>
-
-<section class="section contacto-datos">
-	<div class="contacto-datos__grid">
-		<div class="contacto-datos__item">
-			<span class="meta-mono">01 — DIRECCIÓN</span>
-			<p><?php echo esc_html( $direccion ); ?><br><?php echo esc_html( $direccion2 ); ?><br><span class="contacto-info__nota"><?php echo esc_html( $referencia ); ?></span></p>
-		</div>
-		<div class="contacto-datos__item">
-			<span class="meta-mono">02 — EMAIL</span>
-			<p><a href="mailto:hola@salasvq.demo">hola@salasvq.demo</a><br><span class="contacto-info__nota">Respondemos en menos de 24 h.</span></p>
-		</div>
-		<div class="contacto-datos__item">
-			<span class="meta-mono">03 — TELÉFONO</span>
-			<p>+34 955 123 456<br><span class="contacto-info__nota">De martes a domingo, desde las 17:00 h.</span></p>
-		</div>
-		<div class="contacto-datos__item">
-			<span class="meta-mono">04 — HORARIO</span>
-			<p>Según eventos.<br><span class="contacto-info__nota">Consulta la agenda.</span></p>
-		</div>
+<section class="page-hero">
+	<div class="page-hero__inner">
+		<p class="page-hero__kicker">Sevilla · Pumarejo</p>
+		<h1 class="page-hero__titular">Contacto</h1>
+		<p class="page-hero__texto">Dudas sobre un show, alquilar la sala, prensa o una propuesta artística. Te leemos.</p>
 	</div>
 </section>
 
-<section class="contacto-mapa" data-component="contacto-mapa" id="como-llegar">
-	<div class="contacto-mapa__label">
-		<span class="eyebrow">CÓMO LLEGAR</span>
-	</div>
-	<div class="contacto-mapa__frame cutout-frame">
+<section class="contacto-info">
+	<dl class="contacto-info__datos">
+		<div><dt>Dirección</dt><dd><?php echo esc_html( $direccion ); ?>, <?php echo esc_html( $direccion2 ); ?><span><?php echo esc_html( $referencia ); ?></span></dd></div>
+		<div><dt>Email</dt><dd><a href="mailto:<?php echo esc_attr( salasvq_option( 'email', 'hola@salasvq.demo' ) ); ?>"><?php echo esc_html( salasvq_option( 'email', 'hola@salasvq.demo' ) ); ?></a><span>Respondemos en menos de 48 h laborables.</span></dd></div>
+		<div><dt>Horario</dt><dd>Según programación<span><a href="<?php echo esc_url( home_url( '/agenda/' ) ); ?>">Ver la agenda &rarr;</a></span></dd></div>
+	</dl>
+<div class="contacto-mapa" id="como-llegar">
+	<div class="contacto-mapa__frame">
 		<iframe
 			src="https://www.google.com/maps?q=<?php echo esc_attr( $maps_query ); ?>&output=embed"
 			width="100%" height="100%" style="border:0;filter:grayscale(1) contrast(1.15);" loading="lazy"
 			referrerpolicy="no-referrer-when-downgrade" title="Mapa Sala SVQ"></iframe>
-		<span class="contacto-mapa__pin">SALA SVQ</span>
 	</div>
 	<div class="contacto-mapa__llegar">
+		<p class="contacto-mapa__titulo">Cómo llegar</p>
 		<ul class="contacto-mapa__lista">
 			<li><strong>A pie</strong> — A 10 min de la Alameda de Hércules y 15 min del centro.</li>
 			<li><strong>Autobús</strong> — Líneas C3, C4, 27 (parada Plaza del Pumarejo).</li>
@@ -72,6 +45,7 @@ $maps_query = rawurlencode( $direccion . ', ' . $direccion2 );
 			<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h11M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg>
 		</a>
 	</div>
+</div>
 </section>
 
 <section class="band band--light contacto-form-band">
