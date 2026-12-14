@@ -4836,3 +4836,4 @@ a.ticket__btn:hover {
 }
 .avisame__form button:hover { background: var(--paper); border-color: var(--paper); color: #0c0c0c; }
 @media (max-width: 760px) { .avisame { grid-template-columns: 1fr; } }
+.avisame__titular { text-wrap: balance; }
