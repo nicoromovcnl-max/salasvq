@@ -86,7 +86,9 @@ $maps_query = rawurlencode( $direccion . ', ' . $direccion2 );
 			</ul>
 		</div>
 
-		<form class="cform" action="#" method="post" novalidate data-cform>
+		<form class="cform" action="/enviar.php" method="post" novalidate data-cform>
+			<input type="hidden" name="tipo" value="contacto">
+			<input type="text" name="web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 			<fieldset class="cform__asunto">
 				<legend class="cform__label">¿Sobre qué nos escribes?</legend>
 				<div class="cform__pills">
@@ -153,7 +155,7 @@ $maps_query = rawurlencode( $direccion . ', ' . $direccion2 );
 				<button type="submit" class="cform__enviar">Enviar mensaje <span aria-hidden="true">&rarr;</span></button>
 				<p class="cform__alt">o directamente a <a href="mailto:<?php echo esc_attr( salasvq_option( 'email', 'hola@salasvq.demo' ) ); ?>"><?php echo esc_html( salasvq_option( 'email', 'hola@salasvq.demo' ) ); ?></a></p>
 			</div>
-			<p class="cform__ok" role="status" hidden>¡Recibido! Te contestamos en menos de 48&nbsp;h laborables.</p>
+			<p class="cform__ok" role="status" hidden></p>
 		</form>
 	</div>
 </section>

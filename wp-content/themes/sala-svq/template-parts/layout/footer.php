@@ -62,12 +62,15 @@ $url_chandrio     = salasvq_option( 'url_chandrio', '#' );
 
 		<div class="site-footer__newsletter">
 			<p>Suscríbete a la newsletter</p>
-			<form class="newsletter-form" action="#" method="post">
+			<form class="newsletter-form" action="/enviar.php" method="post" data-envio>
+				<input type="hidden" name="tipo" value="newsletter">
+				<input type="text" name="web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 				<label class="sr-only" for="newsletter-email">Tu email</label>
 				<input type="email" id="newsletter-email" name="email" placeholder="Tu email" required>
 				<button type="submit" aria-label="Suscribirse">
 					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>
 				</button>
+				<p class="envio-msg" role="status" hidden></p>
 			</form>
 		</div>
 	</div>

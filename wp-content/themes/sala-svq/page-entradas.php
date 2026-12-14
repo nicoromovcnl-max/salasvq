@@ -68,6 +68,7 @@ $canal_logo   = salasvq_option( 'logo_ticketeala' );
 		</ol>
 
 		<?php get_template_part( 'template-parts/event/explorador-calendario', null, array( 'eventos' => $eventos['items'], 'general_url' => $general_url ) ); ?>
+		<?php get_template_part( 'template-parts/event/avisame' ); ?>
 	<?php endif; ?>
 </section>
 

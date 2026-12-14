@@ -756,6 +756,33 @@
 
 	// Preselecciona "Tipo de consulta" en el formulario de contacto cuando
 	// se llega con ?asunto=alquiler (enlace desde "Alquila la sala").
+	// Envío real a /enviar.php (hosting con PHP). Si no hay servidor, lo dice
+	// y da el email directo: nunca finge que se ha enviado.
+	function enviarForm(form) {
+		var url = form.getAttribute("action") || "/enviar.php";
+		return fetch(url, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+			.then(function (res) { return res.json().catch(function () { throw new Error(); }); })
+			.catch(function () {
+				return { ok: false, mensaje: "Ahora mismo no se ha podido enviar. Escríbenos a hola@salasvq.demo." };
+			});
+	}
+
+	function initEnvios() {
+		document.querySelectorAll("form[data-envio]").forEach(function (form) {
+			var msg = form.querySelector(".envio-msg");
+			form.addEventListener("submit", function (e) {
+				e.preventDefault();
+				var btn = form.querySelector("button[type=submit]");
+				if (btn) btn.disabled = true;
+				enviarForm(form).then(function (r) {
+					if (msg) { msg.textContent = r.mensaje; msg.hidden = false; msg.classList.toggle("is-error", !r.ok); }
+					if (r.ok) form.reset();
+					if (btn) btn.disabled = false;
+				});
+			});
+		});
+	}
+
 	// Formulario de contacto: asunto en píldoras (con ?asunto= de la URL),
 	// campos extra según el asunto, contador y validación en línea.
 	function initContactoAsunto() {
@@ -801,8 +828,15 @@
 			var primero = null;
 			req.forEach(function (el) { if (!marcar(el) && !primero) primero = el; });
 			if (primero) { primero.focus(); return; }
-			form.classList.add("is-enviado");
-			form.querySelector(".cform__ok").hidden = false;
+			var ok = form.querySelector(".cform__ok");
+			var btn = form.querySelector(".cform__enviar");
+			btn.disabled = true;
+			enviarForm(form).then(function (r) {
+				ok.textContent = r.mensaje;
+				ok.classList.toggle("is-error", !r.ok);
+				ok.hidden = false;
+				if (r.ok) form.classList.add("is-enviado"); else btn.disabled = false;
+			});
 		});
 	}
 
@@ -861,6 +895,7 @@
 		initHeroPixelReveal();
 		initHeroFoco();
 		initLluviaRatas();
+		initEnvios();
 		initRataAsoma();
 		initRataFooter();
 		initEntradas();

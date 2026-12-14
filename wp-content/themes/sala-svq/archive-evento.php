@@ -71,6 +71,7 @@ $filtros = array_merge(
 	</ol>
 
 	<?php get_template_part( 'template-parts/event/explorador-calendario', null, array( 'eventos' => $eventos['items'], 'general_url' => salasvq_option( 'url_ticketeala', salasvq_option( 'entradas_url', '#' ) ) ) ); ?>
+	<?php get_template_part( 'template-parts/event/avisame' ); ?>
 
 	<?php if ( empty( $eventos['is_demo'] ) ) : ?>
 		<div class="agenda-list__pagination">

@@ -25,6 +25,7 @@ cp "$THEME"/assets/img/mascota/*.png $T/mascota/
 cp "$THEME"/assets/img/brand/logo-bn.svg $T/brand/
 cp "$THEME"/assets/img/carteles/* $T/carteles/
 cp "$THEME"/assets/img/grano.png $T/
+cp "$THEME"/static/enviar.php ./enviar.php
 
 # Quita de <head> todo lo que apunta al WordPress local (API, feeds, emoji).
 python3 - <<'PY'
@@ -58,3 +59,12 @@ HT
 
 cd "$ROOT" && rm -f sala-svq-web.zip && (cd "$OUT" && zip -qr "$ROOT/sala-svq-web.zip" . -x 'vercel.json')
 echo "Listo: $OUT y $ROOT/sala-svq-web.zip"
+
+# Rama web-ftp: solo la web lista para subir. En GitHub, "Code → Download ZIP"
+# de esa rama da siempre la última versión.
+if [ "${PUBLICAR_RAMA:-1}" = "1" ]; then
+  git add -A demo-static && git commit -q -m "Regenera web estática" || true
+  git subtree split --prefix=demo-static -b web-ftp-tmp >/dev/null
+  git push -q -f origin web-ftp-tmp:web-ftp && git branch -D web-ftp-tmp >/dev/null
+  echo "Rama web-ftp actualizada"
+fi

@@ -59,5 +59,6 @@ $eventos = salasvq_get_eventos( array( 'limit' => $limite ) );
 				</li>
 			<?php endforeach; ?>
 		</ol>
+		<?php get_template_part( 'template-parts/event/avisame' ); ?>
 	</div>
 </section>
