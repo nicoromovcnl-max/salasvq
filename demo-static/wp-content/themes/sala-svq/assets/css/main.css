@@ -4837,3 +4837,18 @@ a.ticket__btn:hover {
 .avisame__form button:hover { background: var(--paper); border-color: var(--paper); color: #0c0c0c; }
 @media (max-width: 760px) { .avisame { grid-template-columns: 1fr; } }
 .avisame__titular { text-wrap: balance; }
+
+/* Más fechas en camino integrado en la cartelera: sin caja ni borde de
+   puntos; hereda el color de la franja y cierra la lista como una fila más. */
+.avisame {
+	background: transparent;
+	color: inherit;
+	border: 0;
+	padding: clamp(1rem, 2vw, 1.5rem) 0 0;
+	margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+.avisame__sub { opacity: .7; }
+.avisame__form input[type=email] { color: inherit; border-color: currentColor; }
+.avisame__form input[type=email]::placeholder { color: currentColor; opacity: .5; }
+.band--light .avisame__form button:hover { background: #0c0c0c; border-color: #0c0c0c; color: var(--paper); }
+.band--light .envio-msg:not(.is-error) { color: var(--yellow); }
