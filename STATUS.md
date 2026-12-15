@@ -22,8 +22,11 @@ _Actualizado: 15/12/2026_
 - **Diseño:** caja y ritmo vertical comunes, cabeceras interiores unificadas, fuera efectos de plantilla. Rendimiento: de 22 a 60 fps en la home (CPU ralentizada 6×).
 - **Marca:** rojo `#fc1414` + cian `#83fbf2` sobre negro, logo en blanco y negro. Footer con logos de Ticketeala (canal oficial) y Chandrío Group («Un espacio de»).
 
+- **Legal:** páginas Aviso legal, Política de privacidad y Política de cookies (`page-legal.php` + `template-parts/legal/`), enlaces en el footer, banner de cookies (el mapa de Google no se carga sin aceptar) y casilla de privacidad enlazada en el formulario.
+
 ## Pendiente — necesita algo de vosotros
 
+0. **Datos legales:** razón social, CIF, domicilio, datos registrales, email y teléfono → rellenar `salasvq_legal()` en `inc/helpers.php` (ahora salen marcados en rojo como [PENDIENTE]). También el proveedor de hosting/correo en Privacidad.
 1. **Email real** para recibir formularios: cambiar `$DESTINO` en `enviar.php` (ahora `hola@salasvq.demo`, que no existe). También aparece en Contacto.
 2. **Histórico completo:** Instagram no se puede leer sin sesión. Hace falta la exportación de Instagram (Publicaciones, JSON) o un zip de carteles nombrados `AAAA-MM-DD Título.jpg`.
 3. **Fotos reales de la sala** (10–15: público, escenario, barra) para sustituir las de stock en galería, La Sala y Contacto.

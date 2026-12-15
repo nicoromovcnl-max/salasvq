@@ -434,3 +434,38 @@ function salasvq_get_categorias() {
 		'is_demo' => false,
 	);
 }
+
+/**
+ * Datos legales del titular. Los que estén vacíos se muestran como
+ * [PENDIENTE: …] en las páginas legales para que no pasen desapercibidos.
+ */
+function salasvq_legal( $clave ) {
+	$datos = array(
+		'titular'   => '',               // Razón social (p. ej. Chandrío Group S.L.)
+		'cif'       => '',               // CIF / NIF
+		'domicilio' => '',               // Domicilio social
+		'registro'  => '',               // Datos registrales (Registro Mercantil…)
+		'email'     => '',               // Email de contacto legal / protección de datos
+		'telefono'  => '',
+		'dominio'   => 'lasalasvq.com',
+		'fecha'     => '15 de diciembre de 2026',
+	);
+	$etiquetas = array(
+		'titular' => 'razón social', 'cif' => 'CIF', 'domicilio' => 'domicilio social',
+		'registro' => 'datos registrales', 'email' => 'email legal', 'telefono' => 'teléfono',
+	);
+	if ( ! empty( $datos[ $clave ] ) ) {
+		return $datos[ $clave ];
+	}
+	return '[PENDIENTE: ' . ( $etiquetas[ $clave ] ?? $clave ) . ']';
+}
+
+/** Imprime un dato legal resaltado si está pendiente. */
+function salasvq_legal_e( $clave ) {
+	$v = salasvq_legal( $clave );
+	if ( 0 === strpos( $v, '[PENDIENTE' ) ) {
+		echo '<mark class="legal__pendiente">' . esc_html( $v ) . '</mark>';
+	} else {
+		echo esc_html( $v );
+	}
+}

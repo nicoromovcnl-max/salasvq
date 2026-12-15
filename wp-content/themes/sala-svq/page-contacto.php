@@ -27,8 +27,9 @@ $maps_query = rawurlencode( $direccion . ', ' . $direccion2 );
 	</dl>
 <div class="contacto-mapa" id="como-llegar">
 	<div class="contacto-mapa__frame">
+		<div class="contacto-mapa__aviso" data-cookies-aviso><p>El mapa de Google usa cookies de terceros.</p><button type="button" class="btn btn--outline" data-cookies-si>Aceptar y ver mapa</button></div>
 		<iframe
-			src="https://www.google.com/maps?q=<?php echo esc_attr( $maps_query ); ?>&output=embed"
+			data-cookies-src="https://www.google.com/maps?q=<?php echo esc_attr( $maps_query ); ?>&output=embed"
 			width="100%" height="100%" style="border:0;filter:grayscale(1) contrast(1.15);" loading="lazy"
 			referrerpolicy="no-referrer-when-downgrade" title="Mapa Sala SVQ"></iframe>
 	</div>
@@ -121,7 +122,7 @@ $maps_query = rawurlencode( $direccion . ', ' . $direccion2 );
 
 			<label class="cform__privacidad">
 				<input type="checkbox" name="privacidad" required>
-				<span>He leído y acepto la política de privacidad.</span>
+				<span>He leído y acepto la <a href="<?php echo esc_url( home_url( '/privacidad/' ) ); ?>" target="_blank">política de privacidad</a>.</span>
 			</label>
 			<span class="cform__error cform__error--priv">Tienes que aceptar la política de privacidad.</span>
 

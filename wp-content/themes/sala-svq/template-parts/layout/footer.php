@@ -92,6 +92,12 @@ $url_chandrio     = salasvq_option( 'url_chandrio', '#' );
 
 	<div class="site-footer__bottom">
 		<p>© <?php echo esc_html( gmdate( 'Y' ) ); ?> Sala SVQ. Todos los derechos reservados.</p>
+		<nav class="site-footer__legal" aria-label="Legal">
+			<a href="<?php echo esc_url( home_url( '/aviso-legal/' ) ); ?>">Aviso legal</a>
+			<a href="<?php echo esc_url( home_url( '/privacidad/' ) ); ?>">Privacidad</a>
+			<a href="<?php echo esc_url( home_url( '/cookies/' ) ); ?>">Cookies</a>
+			<button type="button" data-cookies-abrir>Configurar cookies</button>
+		</nav>
 
 		<?php
 		// Solo se muestra cada red si hay una URL real configurada: un icono
@@ -117,3 +123,11 @@ $url_chandrio     = salasvq_option( 'url_chandrio', '#' );
 
 	<div class="site-footer__mascota-runner" aria-hidden="true" style="background-image:url('<?php echo esc_url( SALASVQ_URI . '/assets/img/mascota/rata-walk-sheet.png' ); ?>')"></div>
 </footer>
+
+<div class="cookies" data-cookies role="dialog" aria-live="polite" aria-label="Cookies" hidden>
+	<p class="cookies__texto">Usamos solo lo imprescindible. El mapa de Google en Contacto instala cookies de terceros: ¿lo cargamos? <a href="<?php echo esc_url( home_url( '/cookies/' ) ); ?>">Más info</a></p>
+	<div class="cookies__botones">
+		<button type="button" class="cookies__btn" data-cookies-no>Rechazar</button>
+		<button type="button" class="cookies__btn cookies__btn--si" data-cookies-si>Aceptar</button>
+	</div>
+</div>
