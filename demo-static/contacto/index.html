@@ -121,7 +121,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 			<p class="contacto-form__texto">Dudas sobre un show, alquilar la sala, prensa o una propuesta artística. Contestamos en menos de 48&nbsp;h laborables.</p>
 			<ul class="contacto-form__atajos">
 				<li><span>¿Problema con una entrada?</span> Indica el show y el email de compra.</li>
-				<li><span>¿Alquiler?</span> Cuéntanos fecha y aforo aproximado y te pasamos presupuesto.</li>
+				<li><span>¿Alquiler?</span> Cuéntanos fecha y cuántas personas esperas y te pasamos presupuesto.</li>
 			</ul>
 		</div>
 
@@ -159,7 +159,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 				</div>
 				<div class="cform__campo">
 					<label class="cform__label" for="c-aforo">Personas aprox.</label>
-					<input type="number" id="c-aforo" name="aforo" min="1" max="220" inputmode="numeric">
+					<input type="number" id="c-aforo" name="aforo" min="1" inputmode="numeric">
 				</div>
 			</div>
 
@@ -196,15 +196,11 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	<div class="faq-list">
 		<details class="faq-item">
 			<summary>¿Cómo puedo comprar entradas?</summary>
-			<p>Desde la ficha de cada evento en la <a href="../agenda/index.html">agenda</a>, o directamente en taquilla el día del concierto si quedan disponibles.</p>
+			<p>Desde la ficha de cada evento en la <a href="../agenda/index.html">agenda</a>, o directamente en taquilla el día del show si quedan disponibles.</p>
 		</details>
 		<details class="faq-item">
 			<summary>¿Se puede reservar la sala para un evento privado?</summary>
 			<p>Sí — mira la sección <a href="../la-sala/index.html#alquila-la-sala">Alquila la sala</a> más arriba y escríbenos contándonos qué necesitas.</p>
-		</details>
-		<details class="faq-item">
-			<summary>¿Cuál es el aforo?</summary>
-			<p>220 personas de pie, 120 en configuración con sillas para formatos más íntimos (monólogos, presentaciones).</p>
 		</details>
 		<details class="faq-item">
 			<summary>¿Hay acceso para personas con movilidad reducida?</summary>
@@ -248,14 +244,19 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 		</div>
 	</div>
 
-	<div class="site-footer__ventas">
-		<span class="site-footer__ventas-label">Canal oficial de venta de entradas</span>
-		<a class="site-footer__partner" href="index.html#" target="_blank" rel="noopener">
-							<span class="site-footer__partner-text">Ticketeala</span>
-					</a>
-		<a class="site-footer__partner" href="index.html#" target="_blank" rel="noopener">
-							<span class="site-footer__partner-text">Chandrio Group</span>
-					</a>
+	<div class="site-footer__marcas">
+		<div class="site-footer__marca">
+			<span class="site-footer__marca-label">Canal oficial de venta de entradas</span>
+			<a href="https://ticketeala.com/" target="_blank" rel="noopener">
+				<img src="../wp-content/themes/sala-svq/assets/img/partners/ticketeala.png" alt="Ticketeala" class="site-footer__marca-logo site-footer__marca-logo--ticketeala" width="600" height="103">
+			</a>
+		</div>
+		<div class="site-footer__marca">
+			<span class="site-footer__marca-label">Un espacio de</span>
+			<a href="index.html#">
+				<img src="../wp-content/themes/sala-svq/assets/img/partners/chandrio.png" alt="Chandrío Group" class="site-footer__marca-logo site-footer__marca-logo--chandrio" width="600" height="125">
+			</a>
+		</div>
 	</div>
 
 	<div class="site-footer__bottom">
