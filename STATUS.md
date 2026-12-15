@@ -36,10 +36,11 @@ La URL local está fijada en `wp-config.php` (`WP_HOME`/`WP_SITEURL` = http://12
 
 - **Legal:** páginas Aviso legal, Política de privacidad y Política de cookies (`page-legal.php` + `template-parts/legal/`), enlaces en el footer, banner de cookies (el mapa de Google no se carga sin aceptar) y casilla de privacidad enlazada en el formulario.
 
+- **Email:** info@lasalasvq.com en Contacto, formularios (`enviar.php`) y páginas legales.
+
 ## Pendiente — necesita algo de vosotros
 
-0. **Datos legales:** razón social, CIF, domicilio, datos registrales, email y teléfono → rellenar `salasvq_legal()` en `inc/helpers.php` (ahora salen marcados en rojo como [PENDIENTE]). También el proveedor de hosting/correo en Privacidad.
-1. **Email real** para recibir formularios: cambiar `$DESTINO` en `enviar.php` (ahora `hola@salasvq.demo`, que no existe). También aparece en Contacto.
+0. **Datos legales:** razón social, CIF, domicilio, datos registrales y teléfono (email ya puesto: info@lasalasvq.com) → rellenar `salasvq_legal()` en `inc/helpers.php` (ahora salen marcados en rojo como [PENDIENTE]). También el proveedor de hosting/correo en Privacidad.
 2. **Histórico completo:** Instagram no se puede leer sin sesión. Hace falta la exportación de Instagram (Publicaciones, JSON) o un zip de carteles nombrados `AAAA-MM-DD Título.jpg`.
 3. **Fotos reales de la sala** (10–15: público, escenario, barra) para sustituir las de stock en galería, La Sala y Contacto.
 4. **Más fechas** en Ticketeala: ahora la agenda tiene un solo show.

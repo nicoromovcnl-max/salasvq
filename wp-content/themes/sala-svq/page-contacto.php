@@ -22,7 +22,7 @@ $maps_query = rawurlencode( $direccion . ', ' . $direccion2 );
 <section class="contacto-info">
 	<dl class="contacto-info__datos">
 		<div><dt>Dirección</dt><dd><?php echo esc_html( $direccion ); ?>, <?php echo esc_html( $direccion2 ); ?><span><?php echo esc_html( $referencia ); ?></span></dd></div>
-		<div><dt>Email</dt><dd><a href="mailto:<?php echo esc_attr( salasvq_option( 'email', 'hola@salasvq.demo' ) ); ?>"><?php echo esc_html( salasvq_option( 'email', 'hola@salasvq.demo' ) ); ?></a><span>Respondemos en menos de 48 h laborables.</span></dd></div>
+		<div><dt>Email</dt><dd><a href="mailto:<?php echo esc_attr( salasvq_option( 'email', 'info@lasalasvq.com' ) ); ?>"><?php echo esc_html( salasvq_option( 'email', 'info@lasalasvq.com' ) ); ?></a><span>Respondemos en menos de 48 h laborables.</span></dd></div>
 		<div><dt>Horario</dt><dd>Según programación<span><a href="<?php echo esc_url( home_url( '/agenda/' ) ); ?>">Ver la agenda &rarr;</a></span></dd></div>
 	</dl>
 <div class="contacto-mapa" id="como-llegar">
@@ -128,7 +128,7 @@ $maps_query = rawurlencode( $direccion . ', ' . $direccion2 );
 
 			<div class="cform__pie">
 				<button type="submit" class="cform__enviar">Enviar mensaje <span aria-hidden="true">&rarr;</span></button>
-				<p class="cform__alt">o directamente a <a href="mailto:<?php echo esc_attr( salasvq_option( 'email', 'hola@salasvq.demo' ) ); ?>"><?php echo esc_html( salasvq_option( 'email', 'hola@salasvq.demo' ) ); ?></a></p>
+				<p class="cform__alt">o directamente a <a href="mailto:<?php echo esc_attr( salasvq_option( 'email', 'info@lasalasvq.com' ) ); ?>"><?php echo esc_html( salasvq_option( 'email', 'info@lasalasvq.com' ) ); ?></a></p>
 			</div>
 			<p class="cform__ok" role="status" hidden></p>
 		</form>

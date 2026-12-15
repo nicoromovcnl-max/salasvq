@@ -445,7 +445,7 @@ function salasvq_legal( $clave ) {
 		'cif'       => '',               // CIF / NIF
 		'domicilio' => '',               // Domicilio social
 		'registro'  => '',               // Datos registrales (Registro Mercantil…)
-		'email'     => '',               // Email de contacto legal / protección de datos
+		'email'     => 'info@lasalasvq.com',
 		'telefono'  => '',
 		'dominio'   => 'lasalasvq.com',
 		'fecha'     => '15 de diciembre de 2026',
