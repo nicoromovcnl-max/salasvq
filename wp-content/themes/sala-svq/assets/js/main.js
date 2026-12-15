@@ -793,7 +793,7 @@
 		return fetch(url, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
 			.then(function (res) { return res.json().catch(function () { throw new Error(); }); })
 			.catch(function () {
-				return { ok: false, mensaje: "Ahora mismo no se ha podido enviar. Escríbenos a hola@salasvq.demo." };
+				return { ok: false, mensaje: "Ahora mismo no se ha podido enviar. Escríbenos a info@lasalasvq.com." };
 			});
 	}
 

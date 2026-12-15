@@ -5,7 +5,7 @@
  *
  * CONFIGURA AQUÍ el email que recibe los mensajes:
  */
-$DESTINO   = 'hola@salasvq.demo';
+$DESTINO   = 'info@lasalasvq.com';
 $REMITENTE = 'web@' . preg_replace( '/^www\./', '', $_SERVER['HTTP_HOST'] ?? 'localhost' );
 $LISTA_CSV = __DIR__ . '/../suscriptores-salasvq.csv'; // fuera de la carpeta pública si se puede
 
