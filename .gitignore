@@ -1,2 +1,16 @@
 sala-svq-web.zip
 suscriptores-salasvq.csv
+
+# WordPress local (núcleo, base de datos y plugins): no se versiona; solo el tema
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/index.php
+/license.txt
+/readme.html
+/xmlrpc.php
+/router.php
+/wp-content/*
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/sala-svq/

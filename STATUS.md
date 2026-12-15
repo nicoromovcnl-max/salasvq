@@ -2,6 +2,18 @@
 
 _Actualizado: 15/12/2026_
 
+## Arrancar en local
+
+La carpeta del proyecto es a la vez el repositorio git y una instalación de WordPress con SQLite (sin MySQL).
+
+1. Requisitos: PHP 8.x con `pdo_sqlite` (en Mac viene con `brew install php`).
+2. `cd salasvq && php -S 127.0.0.1:8080 router.php`
+3. Abrir http://127.0.0.1:8080 — admin en http://127.0.0.1:8080/wp-admin (usuario `admin`, contraseña `admin123`, solo local).
+4. El tema está en `wp-content/themes/sala-svq/`.
+5. Para generar la web estática / FTP: con el servidor en marcha, `scripts/build-static.sh` (crea `demo-static/` y `sala-svq-web.zip`; con `PUBLICAR_RAMA=0` no toca la rama `web-ftp`).
+
+La URL local está fijada en `wp-config.php` (`WP_HOME`/`WP_SITEURL` = http://127.0.0.1:8080): si usas otro puerto, cámbiala ahí.
+
 ## Dónde está la web
 
 | Qué | Dónde |
