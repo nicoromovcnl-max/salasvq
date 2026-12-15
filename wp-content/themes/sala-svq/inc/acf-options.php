@@ -53,7 +53,7 @@ function salasvq_acf_options_fields() {
 									'name'  => 'texto',
 									'type'  => 'textarea',
 									'rows'  => 3,
-									'default_value' => 'Un espacio cercano y sin filtros para la música, el humor, la improvisación y otras formas de encuentro en el corazón de Sevilla.',
+									'default_value' => 'Un espacio cercano y sin filtros para el humor, la improvisación, el teatro y la música en el corazón de Sevilla.',
 								),
 								array(
 									'key'   => 'field_hero_cta_texto',
@@ -125,7 +125,7 @@ function salasvq_acf_options_fields() {
 									'name'  => 'texto',
 									'type'  => 'textarea',
 									'rows'  => 4,
-									'default_value' => 'Un espacio cultural en el corazón de Sevilla donde la música, el humor, la improvisación y las artes escénicas conviven sin demasiadas reglas.',
+									'default_value' => 'Un espacio cultural en el corazón de Sevilla donde el humor, la improvisación, el teatro y la música conviven sin demasiadas reglas.',
 								),
 								array(
 									'key'   => 'field_lasala_cta_texto',

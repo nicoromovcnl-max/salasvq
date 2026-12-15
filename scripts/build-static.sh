@@ -25,6 +25,7 @@ cp "$THEME"/assets/img/mascota/*.png $T/mascota/
 cp "$THEME"/assets/img/brand/logo-bn.svg $T/brand/
 cp "$THEME"/assets/img/carteles/* $T/carteles/
 cp "$THEME"/assets/img/grano.png $T/
+mkdir -p $T/partners && cp "$THEME"/assets/img/partners/*.png $T/partners/
 cp "$THEME"/static/enviar.php ./enviar.php
 
 # Quita de <head> todo lo que apunta al WordPress local (API, feeds, emoji).

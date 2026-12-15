@@ -15,12 +15,12 @@ _Actualizado: 15/12/2026_
 
 ## Hecho
 
-- **Páginas:** Home, Agenda (lista + calendario, filtros), Entradas (filtros, calendario, efecto de arrancar el talón), Histórico (muro de carteles por año), La Sala (cifras, ficha técnica, alquiler), Contacto (datos, mapa, formulario).
+- **Páginas:** Home, Agenda (lista + calendario, filtros), Entradas (filtros, calendario, efecto de arrancar el talón), Histórico (muro de carteles por año), La Sala (año de apertura, programa, alquiler; sin ficha técnica ni aforo), Contacto (datos, mapa, formulario).
 - **Eventos reales de Ticketeala, solo de La Sala:** Tu decides (26/12/2026, a la venta); Equiliquando (04/12/2026) y Combustión espontánea (01/11/2026) en Histórico. Copiados a mano en `inc/helpers.php` (`salasvq_ticketeala_eventos`).
 - **Formularios que envían de verdad:** contacto, newsletter y "Más fechas en camino" → `enviar.php` (requiere hosting con PHP). Altas guardadas en `suscriptores-salasvq.csv` fuera de la carpeta pública.
 - **Mascota:** rata que asoma por la A (clic = se esconde), ratas con paraguas (se pueden arrastrar; clic = cierra el paraguas, cae en picado y frena), rata del footer (se puede coger).
 - **Diseño:** caja y ritmo vertical comunes, cabeceras interiores unificadas, fuera efectos de plantilla. Rendimiento: de 22 a 60 fps en la home (CPU ralentizada 6×).
-- **Marca:** rojo `#fc1414` + cian `#83fbf2` sobre negro, logo en blanco y negro.
+- **Marca:** rojo `#fc1414` + cian `#83fbf2` sobre negro, logo en blanco y negro. Footer con logos de Ticketeala (canal oficial) y Chandrío Group («Un espacio de»).
 
 ## Pendiente — necesita algo de vosotros
 

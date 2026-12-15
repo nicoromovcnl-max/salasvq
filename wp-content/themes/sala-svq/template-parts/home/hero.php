@@ -15,7 +15,7 @@ if ( isset( $args ) && is_array( $args ) ) {
 	extract( $args, EXTR_SKIP );
 }
 
-$kicker    = $section['kicker'] ?? 'Sala de conciertos, humor y escena · Pumarejo, Sevilla';
+$kicker    = $section['kicker'] ?? 'El café teatro de Sevilla · humor, teatro y música · Pumarejo';
 $cta_texto = $section['cta_texto'] ?? 'Ver agenda';
 $cta_url   = ! empty( $section['cta_url'] ) ? $section['cta_url'] : home_url( '/agenda/' );
 

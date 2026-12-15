@@ -56,7 +56,7 @@ $maps_query = rawurlencode( $direccion . ', ' . $direccion2 );
 			<p class="contacto-form__texto">Dudas sobre un show, alquilar la sala, prensa o una propuesta artística. Contestamos en menos de 48&nbsp;h laborables.</p>
 			<ul class="contacto-form__atajos">
 				<li><span>¿Problema con una entrada?</span> Indica el show y el email de compra.</li>
-				<li><span>¿Alquiler?</span> Cuéntanos fecha y aforo aproximado y te pasamos presupuesto.</li>
+				<li><span>¿Alquiler?</span> Cuéntanos fecha y cuántas personas esperas y te pasamos presupuesto.</li>
 			</ul>
 		</div>
 
@@ -102,7 +102,7 @@ $maps_query = rawurlencode( $direccion . ', ' . $direccion2 );
 				</div>
 				<div class="cform__campo">
 					<label class="cform__label" for="c-aforo">Personas aprox.</label>
-					<input type="number" id="c-aforo" name="aforo" min="1" max="220" inputmode="numeric">
+					<input type="number" id="c-aforo" name="aforo" min="1" inputmode="numeric">
 				</div>
 			</div>
 
@@ -139,15 +139,11 @@ $maps_query = rawurlencode( $direccion . ', ' . $direccion2 );
 	<div class="faq-list">
 		<details class="faq-item">
 			<summary>¿Cómo puedo comprar entradas?</summary>
-			<p>Desde la ficha de cada evento en la <a href="/agenda/">agenda</a>, o directamente en taquilla el día del concierto si quedan disponibles.</p>
+			<p>Desde la ficha de cada evento en la <a href="/agenda/">agenda</a>, o directamente en taquilla el día del show si quedan disponibles.</p>
 		</details>
 		<details class="faq-item">
 			<summary>¿Se puede reservar la sala para un evento privado?</summary>
 			<p>Sí — mira la sección <a href="/la-sala/#alquila-la-sala">Alquila la sala</a> más arriba y escríbenos contándonos qué necesitas.</p>
-		</details>
-		<details class="faq-item">
-			<summary>¿Cuál es el aforo?</summary>
-			<p>220 personas de pie, 120 en configuración con sillas para formatos más íntimos (monólogos, presentaciones).</p>
 		</details>
 		<details class="faq-item">
 			<summary>¿Hay acceso para personas con movilidad reducida?</summary>

@@ -13,7 +13,7 @@ if ( isset( $args ) && is_array( $args ) ) {
 }
 
 $titular   = $section['titular'] ?? "LA\nSALA";
-$texto     = $section['texto'] ?? 'Un espacio cultural en el corazón de Sevilla donde la música, el humor, la improvisación y las artes escénicas conviven sin demasiadas reglas.';
+$texto     = $section['texto'] ?? 'Un espacio cultural en el corazón de Sevilla donde el humor, la improvisación, el teatro y la música conviven sin demasiadas reglas.';
 $cta_texto = $section['cta_texto'] ?? 'Conoce la sala';
 $cta_url   = ! empty( $section['cta_url'] ) ? $section['cta_url'] : home_url( '/la-sala/' );
 $imagen    = ! empty( $section['imagen'] ) ? $section['imagen'] : salasvq_demo_photo( 'bar-interior-1', 'la-sala-2.svg' );
@@ -22,11 +22,11 @@ $lineas    = array_filter( array_map( 'trim', explode( "\n", $titular ) ) );
 ?>
 <section class="section la-sala" data-component="image-text-section">
 	<ul class="la-sala__programa" aria-label="Qué pasa en la sala">
-		<li>Conciertos</li>
 		<li>Monólogos</li>
 		<li>Impro</li>
-		<li>Sesiones</li>
 		<li>Teatro</li>
+		<li>Sesiones</li>
+		<li>Conciertos</li>
 	</ul>
 	<figure class="la-sala__media la-sala__media--main">
 		<img src="<?php echo esc_url( $imagen2 ); ?>" alt="" loading="lazy">

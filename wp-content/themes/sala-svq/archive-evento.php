@@ -25,7 +25,7 @@ $filtros = array_merge(
 	<div class="page-hero__inner">
 		<p class="page-hero__kicker">Cartelera</p>
 		<h1 class="page-hero__titular">Agenda</h1>
-		<p class="page-hero__texto">Todo lo que viene a La Sala: comedia, impro, música y escena. Entradas solo en Ticketeala, nuestro canal oficial.</p>
+		<p class="page-hero__texto">Todo lo que viene a La Sala: comedia, impro, teatro y música. Entradas solo en Ticketeala, nuestro canal oficial.</p>
 	</div>
 </section>
 

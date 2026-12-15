@@ -17,7 +17,7 @@ $youtube  = salasvq_option( 'url_youtube', '#' );
 $logo     = salasvq_option( 'logo', SALASVQ_URI . '/assets/img/brand/logo-bn.svg' );
 
 $logo_ticketeala = salasvq_option( 'logo_ticketeala' );
-$url_ticketeala   = salasvq_option( 'url_ticketeala', '#' );
+$url_ticketeala   = salasvq_option( 'url_ticketeala', 'https://ticketeala.com/' );
 $logo_chandrio    = salasvq_option( 'logo_chandrio' );
 $url_chandrio     = salasvq_option( 'url_chandrio', '#' );
 ?>
@@ -75,22 +75,19 @@ $url_chandrio     = salasvq_option( 'url_chandrio', '#' );
 		</div>
 	</div>
 
-	<div class="site-footer__ventas">
-		<span class="site-footer__ventas-label">Canal oficial de venta de entradas</span>
-		<a class="site-footer__partner" href="<?php echo esc_url( $url_ticketeala ); ?>" target="_blank" rel="noopener">
-			<?php if ( $logo_ticketeala ) : ?>
-				<img src="<?php echo esc_url( $logo_ticketeala ); ?>" alt="Ticketeala">
-			<?php else : ?>
-				<span class="site-footer__partner-text">Ticketeala</span>
-			<?php endif; ?>
-		</a>
-		<a class="site-footer__partner" href="<?php echo esc_url( $url_chandrio ); ?>" target="_blank" rel="noopener">
-			<?php if ( $logo_chandrio ) : ?>
-				<img src="<?php echo esc_url( $logo_chandrio ); ?>" alt="Chandrio Group">
-			<?php else : ?>
-				<span class="site-footer__partner-text">Chandrio Group</span>
-			<?php endif; ?>
-		</a>
+	<div class="site-footer__marcas">
+		<div class="site-footer__marca">
+			<span class="site-footer__marca-label">Canal oficial de venta de entradas</span>
+			<a href="<?php echo esc_url( $url_ticketeala ); ?>" target="_blank" rel="noopener">
+				<img src="<?php echo esc_url( $logo_ticketeala ?: SALASVQ_URI . '/assets/img/partners/ticketeala.png' ); ?>" alt="Ticketeala" class="site-footer__marca-logo site-footer__marca-logo--ticketeala" width="600" height="103">
+			</a>
+		</div>
+		<div class="site-footer__marca">
+			<span class="site-footer__marca-label">Un espacio de</span>
+			<a href="<?php echo esc_url( $url_chandrio ); ?>"<?php echo '#' !== $url_chandrio ? ' target="_blank" rel="noopener"' : ''; ?>>
+				<img src="<?php echo esc_url( $logo_chandrio ?: SALASVQ_URI . '/assets/img/partners/chandrio.png' ); ?>" alt="Chandrío Group" class="site-footer__marca-logo site-footer__marca-logo--chandrio" width="600" height="125">
+			</a>
+		</div>
 	</div>
 
 	<div class="site-footer__bottom">
