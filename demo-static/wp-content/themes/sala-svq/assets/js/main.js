@@ -756,6 +756,36 @@
 
 	// Preselecciona "Tipo de consulta" en el formulario de contacto cuando
 	// se llega con ?asunto=alquiler (enlace desde "Alquila la sala").
+	// Cookies: solo hay de terceros en el mapa de Google. Sin aceptar, el
+	// iframe no se carga. La elección se guarda 12 meses en localStorage.
+	function initCookies() {
+		var banner = document.querySelector("[data-cookies]");
+		var KEY = "salasvq_cookies";
+		function leer() {
+			try { var v = JSON.parse(localStorage.getItem(KEY)); if (v && v.t > Date.now() - 31536e6) return v.ok; } catch (e) {}
+			return null;
+		}
+		function guardar(ok) { try { localStorage.setItem(KEY, JSON.stringify({ ok: ok, t: Date.now() })); } catch (e) {} }
+		function aplicar(ok) {
+			document.querySelectorAll("iframe[data-cookies-src]").forEach(function (f) {
+				if (ok) { if (!f.src) f.src = f.getAttribute("data-cookies-src"); } else { f.removeAttribute("src"); }
+				f.hidden = !ok;
+			});
+			document.querySelectorAll("[data-cookies-aviso]").forEach(function (a) { a.hidden = !!ok; });
+		}
+		function decidir(ok) { guardar(ok); aplicar(ok); if (banner) banner.hidden = true; }
+		var actual = leer();
+		aplicar(actual === true);
+		if (banner && actual === null) banner.hidden = false;
+		document.addEventListener("click", function (e) {
+			var t = e.target.closest("[data-cookies-si],[data-cookies-no],[data-cookies-abrir]");
+			if (!t) return;
+			if (t.hasAttribute("data-cookies-si")) decidir(true);
+			else if (t.hasAttribute("data-cookies-no")) decidir(false);
+			else if (banner) banner.hidden = false;
+		});
+	}
+
 	// Envío real a /enviar.php (hosting con PHP). Si no hay servidor, lo dice
 	// y da el email directo: nunca finge que se ha enviado.
 	function enviarForm(form) {
@@ -888,6 +918,7 @@
 		initHeroFoco();
 		initLluviaRatas();
 		initEnvios();
+		initCookies();
 		initRataAsoma();
 		initRataFooter();
 		initEntradas();
